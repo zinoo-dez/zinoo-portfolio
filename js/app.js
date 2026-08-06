@@ -252,4 +252,32 @@ document.addEventListener('DOMContentLoaded', () => {
   if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
   }
+
+  /* --------------------------------------------------------------------------
+     LIGHT/DARK MODE TOGGLE LOGIC
+     -------------------------------------------------------------------------- */
+  const btnDark = document.getElementById('mode-dark');
+  const btnLight = document.getElementById('mode-light');
+
+  function setAppearanceMode(mode) {
+    if (mode === 'light') {
+      document.documentElement.setAttribute('data-theme', 'light');
+      if (btnLight) btnLight.classList.add('active');
+      if (btnDark) btnDark.classList.remove('active');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+      if (btnDark) btnDark.classList.add('active');
+      if (btnLight) btnLight.classList.remove('active');
+    }
+    localStorage.setItem('zinoo_portfolio_mode', mode);
+  }
+
+  if (btnDark && btnLight) {
+    btnDark.addEventListener('click', () => setAppearanceMode('dark'));
+    btnLight.addEventListener('click', () => setAppearanceMode('light'));
+  }
+
+  // Load saved mode on load
+  const savedMode = localStorage.getItem('zinoo_portfolio_mode') || 'dark';
+  setAppearanceMode(savedMode);
 });
