@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ZinOo - Modern Full-Stack Developer & Software Engineer Portfolio">
+  <meta name="keywords"
+    content="Full-Stack Developer, Portfolio, React, Next.js, Node.js, Software Engineer, Web Development">
+  <title>ZinOo | Senior Full-Stack Developer Portfolio</title>
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/favicon.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <!-- Line Awesome Icons CDN -->
+  <link rel="stylesheet"
+    href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+
+  <!-- GSAP Animation Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Main Grid App Container -->
+  <div class="app-container">
+
+    <!-- 1. LEFT STICKY PROFILE SIDEBAR -->
+    <aside class="left-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <i class="las la-code"></i> ZinOo<span>.</span>
+        </div>
+        <div class="status-badge">
+          <span class="status-dot"></span> Available
+        </div>
+      </div>
+
+      <div class="profile-img-wrap">
+        <img src="images/profile.jpg?v=20260806" alt="Zin Oo - Developer Avatar">
+      </div>
+
+      <div class="profile-details">
+        <h1 class="profile-name">Zin Oo</h1>
+        <p class="profile-title">Senior Full-Stack Engineer</p>
+        <p class="profile-location">
+          <i class="las la-map-marker-alt"></i> Yangon, Myanmar (Remote)
+        </p>
+
+        <div class="social-links">
+          <a href="https://github.com/zinoo-dez" target="_blank" class="social-btn" aria-label="GitHub"><i
+              class="lab la-github"></i></a>
+          <a href="https://www.linkedin.com/in/zin-oo-609889238/" target="_blank" class="social-btn"
+            aria-label="LinkedIn"><i class="lab la-linkedin-in"></i></a>
+          <a href="https://x.com/ZinooDev" target="_blank" class="social-btn" aria-label="Twitter"><i
+              class="lab la-twitter"></i></a>
+          <a href="https://t.me/zinoodev" target="_blank" class="social-btn" aria-label="Telegram"><i
+              class="lab la-telegram-plane"></i></a>
+        </div>
+      </div>
+
+      <a href="#contact" class="sidebar-action-btn">
+        <i class="las la-paper-plane"></i> Hire Me!
+      </a>
+    </aside>
+
+    <!-- 2. MAIN CONTENT AREA -->
+    <main class="main-content">
+
+      <!-- SECTION: HERO (#home) -->
+      <section id="home" class="content-section hero-content scroll-anim">
+        <div class="section-tag">
+          <i class="las la-home"></i> Introduction
+        </div>
+        <h1 class="hero-heading">
+          Say Hi from <span class="highlight">Zin Oo</span>,<br>
+          Full-Stack Architect & Digital Builder
+        </h1>
+        <p class="hero-subtext">
+          I design, engineer, and deploy end-to-end web applications, resilient backend microservices, and
+          high-performance user interfaces that turn complex business ideas into seamless digital experiences.
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-num" data-count="5">0+</div>
+            <div class="stat-label">Years of Experience</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" data-count="38">0+</div>
+            <div class="stat-label">Completed Projects</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" data-count="24">0+</div>
+            <div class="stat-label">Global Clients</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: ABOUT (#about) -->
+      <section id="about" class="content-section scroll-anim">
+        <div class="section-tag">
+          <i class="lar la-user"></i> About Me
+        </div>
+        <h2 class="section-title">Crafting <span>Code</span> with Purpose & Precision</h2>
+
+        <div class="about-box">
+          <p class="about-text">
+            Ever since writing my first line of code in Python and JavaScript, I’ve been fascinated by how technology
+            can solve real-world problems. Over the past 5+ years, I have engineered full-stack enterprise solutions,
+            scalable SaaS platforms, and cloud infrastructure for startups and global teams.
+          </p>
+          <div class="info-list">
+            <div class="info-item">
+              <span class="info-label">Specialization</span>
+              <span class="info-value">Full-Stack Web & Cloud Architecture</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Experience</span>
+              <span class="info-value">5+ Years (Mid-Senior)</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Degree</span>
+              <span class="info-value">B.Sc Computer Science</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Availability</span>
+              <span class="info-value">Open for Full-Time & Contract</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: RESUME (#resume) -->
+      <section id="resume" class="content-section scroll-anim">
+        <div class="section-tag">
+          <i class="las la-briefcase"></i> Resume & Timeline
+        </div>
+        <h2 class="section-title">Education & <span>Career Journey</span></h2>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date">2023 - PRESENT</div>
+            <h3 class="timeline-role">Lead Full-Stack Engineer</h3>
+            <p class="timeline-company">Nexus Tech Labs • Remote</p>
+            <p class="timeline-desc">
+              Led a team of 6 engineers building scalable Next.js and Node.js microservices. Reduced page load times by
+              45% and scaled backend PostgreSQL queries handling 1M+ daily API requests.
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">2021 - 2023</div>
+            <h3 class="timeline-role">Senior Software Developer</h3>
+            <p class="timeline-company">CloudShift Solutions • Yangon</p>
+            <p class="timeline-desc">
+              Developed real-time financial dashboards using React, Redux Toolkit, and GraphQL. Integrated AWS Lambda
+              serverless pipelines and Docker container deployments.
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">2019 - 2021</div>
+            <h3 class="timeline-role">Backend Developer</h3>
+            <p class="timeline-company">InnoSoft Systems</p>
+            <p class="timeline-desc">
+              Designed secure RESTful APIs with Python FastAPI and Express.js. Built OAuth2 authentication, MongoDB
+              schema architectures, and Stripe payment gateway integrations.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: SERVICES (#services) -->
+      <section id="services" class="content-section scroll-anim">
+        <div class="section-tag">
+          <i class="las la-stream"></i> My Expertise
+        </div>
+        <h2 class="section-title">Services I <span>Provide</span></h2>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div>
+              <div class="service-icon"><i class="las la-laptop-code"></i></div>
+              <h3 class="service-title">Full-Stack Web Apps</h3>
+              <p class="service-desc">
+                Building responsive, lightning-fast web applications using React, Next.js, TypeScript, and modern CSS
+                systems.
+              </p>
+            </div>
+            <span class="service-projects-count">18+ Projects</span>
+          </div>
+
+          <div class="service-card">
+            <div>
+              <div class="service-icon"><i class="las la-server"></i></div>
+              <h3 class="service-title">API & Microservices</h3>
+              <p class="service-desc">
+                Designing robust RESTful & GraphQL APIs with Node.js, Express, Go, and Python FastAPI for scalable
+                architectures.
+              </p>
+            </div>
+            <span class="service-projects-count">24+ Projects</span>
+          </div>
+
+          <div class="service-card">
+            <div>
+              <div class="service-icon"><i class="las la-database"></i></div>
+              <h3 class="service-title">Database Architecture</h3>
+              <p class="service-desc">
+                Optimizing relational (PostgreSQL, MySQL) and NoSQL (MongoDB, Redis) databases for high-speed query
+                performance.
+              </p>
+            </div>
+            <span class="service-projects-count">15+ Architecture Specs</span>
+          </div>
+
+          <div class="service-card">
+            <div>
+              <div class="service-icon"><i class="las la-cloud-upload-alt"></i></div>
+              <h3 class="service-title">DevOps & Cloud</h3>
+              <p class="service-desc">
+                Deploying automated CI/CD pipelines via GitHub Actions, Docker containers, Kubernetes, AWS, Vercel, and
+                Cloudflare.
+              </p>
+            </div>
+            <span class="service-projects-count">12+ Environments</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: SKILLS (#skills) -->
+      <section id="skills" class="content-section scroll-anim">
+        <div class="section-tag">
+          <i class="las la-shapes"></i> Technical Arsenal
+        </div>
+        <h2 class="section-title">My <span>Skills & Stack</span></h2>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <div class="skill-icon"><i class="lab la-react"></i></div>
+            <div class="skill-name">React / Next.js</div>
+            <div class="skill-percent">95%</div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon"><i class="lab la-node-js"></i></div>
+            <div class="skill-name">Node.js / Express</div>
+            <div class="skill-percent">92%</div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon"><i class="las la-code-branch"></i></div>
+            <div class="skill-name">TypeScript</div>
+            <div class="skill-percent">90%</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon"><i class="lab la-php"></i></div>
+            <div class="skill-name">PHP / Laravel</div>
+            <div class="skill-percent">85%</div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon"><i class="lab la-python"></i></div>
+            <div class="skill-name">Python / FastAPI</div>
+            <div class="skill-percent">88%</div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon"><i class="las la-database"></i></div>
+            <div class="skill-name">PostgreSQL / Mongo</div>
+            <div class="skill-percent">89%</div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon"><i class="lab la-docker"></i></div>
+            <div class="skill-name">Docker / K8s</div>
+            <div class="skill-percent">82%</div>
+          </div>
+
+
+
+          <div class="skill-card">
+            <div class="skill-icon"><i class="lab la-git-alt"></i></div>
+            <div class="skill-name">Git & CI/CD</div>
+            <div class="skill-percent">94%</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: PORTFOLIO (#portfolio) -->
+      <section id="portfolio" class="content-section scroll-anim">
+        <div class="section-tag">
+          <i class="las la-grip-vertical"></i> Portfolio Works
+        </div>
+        <h2 class="section-title">Featured <span>Projects</span></h2>
+
+        <!-- Filter Controls -->
+        <div class="portfolio-filter">
+          <button class="filter-btn active" data-filter="all">All Projects</button>
+          <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
+          <button class="filter-btn" data-filter="frontend">Frontend</button>
+          <button class="filter-btn" data-filter="backend">Backend/API</button>
+          <button class="filter-btn" data-filter="ai">AI/Cloud</button>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <div class="project-card" data-category="fullstack ai">
+            <div class="project-thumb">
+              <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80"
+                alt="AI Platform">
+              <div class="project-tags">
+                <span class="tag-pill">Next.js 14</span>
+                <span class="tag-pill">Tailwind</span>
+                <span class="tag-pill">OpenAI API</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Synthetix AI - Content Generation SaaS</h3>
+              <p class="project-desc">
+                An AI-driven SaaS platform providing automated text, image, and code generation with subscription
+                billing via Stripe and real-time websockets.
+              </p>
+              <div class="project-links">
+                <a href="#" class="project-link-btn"><i class="las la-external-link-alt"></i> Live Demo</a>
+                <a href="#" class="project-link-btn"><i class="lab la-github"></i> GitHub Repo</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="project-card" data-category="fullstack">
+            <div class="project-thumb">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
+                alt="E-Commerce Engine">
+              <div class="project-tags">
+                <span class="tag-pill">React</span>
+                <span class="tag-pill">Node.js</span>
+                <span class="tag-pill">PostgreSQL</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">ShopPulse - Real-time E-Commerce Engine</h3>
+              <p class="project-desc">
+                High-volume online marketplace engine supporting multi-vendor inventory management, instant checkout,
+                and analytics dashboard.
+              </p>
+              <div class="project-links">
+                <a href="#" class="project-link-btn"><i class="las la-external-link-alt"></i> Live Demo</a>
+                <a href="#" class="project-link-btn"><i class="lab la-github"></i> GitHub Repo</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="project-card" data-category="backend ai">
+            <div class="project-thumb">
+              <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80"
+                alt="Microservices Architecture">
+              <div class="project-tags">
+                <span class="tag-pill">Go</span>
+                <span class="tag-pill">Docker</span>
+                <span class="tag-pill">gRPC</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">HyperFlow - High-Throughput API Gateway</h3>
+              <p class="project-desc">
+                A distributed API Gateway handling rate limiting, JWT validation, and load balancing across
+                microservices cluster.
+              </p>
+              <div class="project-links">
+                <a href="#" class="project-link-btn"><i class="las la-external-link-alt"></i> Documentation</a>
+                <a href="#" class="project-link-btn"><i class="lab la-github"></i> GitHub Repo</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 4 -->
+          <div class="project-card" data-category="frontend">
+            <div class="project-thumb">
+              <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80"
+                alt="Crypto Analytics UI">
+              <div class="project-tags">
+                <span class="tag-pill">TypeScript</span>
+                <span class="tag-pill">D3.js</span>
+                <span class="tag-pill">WebSockets</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">CryptoPulse - Trading Terminal Dashboard</h3>
+              <p class="project-desc">
+                Interactive real-time cryptocurrency charting dashboard with dark mode UI, order book visualization, and
+                custom indicator alerts.
+              </p>
+              <div class="project-links">
+                <a href="#" class="project-link-btn"><i class="las la-external-link-alt"></i> Live Demo</a>
+                <a href="#" class="project-link-btn"><i class="lab la-github"></i> GitHub Repo</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: TESTIMONIALS (#testimonials) -->
+      <section id="testimonials" class="content-section scroll-anim">
+        <div class="section-tag">
+          <i class="lar la-comment"></i> Client Reviews
+        </div>
+        <h2 class="section-title">Trusted by <span>Tech Leaders</span></h2>
+
+        <div class="testimonials-slider">
+          <div class="testimonial-card">
+            <i class="las la-quote-left quote-icon"></i>
+            <p class="testimonial-text">
+              "Zin Oo transformed our monolithic architecture into a lightning-fast microservices setup. His deep
+              mastery of full-stack development and clean code practices saved us months of dev time!"
+            </p>
+            <div class="client-info">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
+                alt="Client Avatar" class="client-avatar">
+              <div>
+                <h4 class="client-name">Marcus Vance</h4>
+                <p class="client-role">CTO, Nexus Tech Labs</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <i class="las la-quote-left quote-icon"></i>
+            <p class="testimonial-text">
+              "Working with Zin Oo was an absolute pleasure. He delivered our e-commerce platform ahead of schedule with
+              flawless responsiveness and robust security features."
+            </p>
+            <div class="client-info">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80"
+                alt="Client Avatar" class="client-avatar">
+              <div>
+                <h4 class="client-name">Elena Rostova</h4>
+                <p class="client-role">Product Manager, ShopPulse</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: CONTACT (#contact) -->
+      <section id="contact" class="content-section scroll-anim">
+        <div class="section-tag">
+          <i class="las la-envelope"></i> Get In Touch
+        </div>
+        <h2 class="section-title">Let's Work <span>Together!</span></h2>
+
+        <div class="contact-box">
+          <p class="section-desc">
+            Have a project in mind or looking to hire a Full-Stack Software Engineer? Send me a message and let's create
+            something extraordinary.
+          </p>
+
+          <form id="contact-form" class="contact-form" novalidate>
+            <div id="form-alert" class="form-alert"></div>
+
+            <div class="form-group">
+              <label for="full-name">Full Name <span>*</span></label>
+              <input type="text" id="full-name" name="name" class="form-control" placeholder="e.g. John Doe" required>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address <span>*</span></label>
+              <input type="email" id="email" name="email" class="form-control" placeholder="e.g. john@example.com"
+                required>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" class="form-control" placeholder="+95 9...">
+            </div>
+
+            <div class="form-group">
+              <label for="budget">Project Budget (USD)</label>
+              <select id="budget" name="budget" class="form-control">
+                <option value="1k-3k">$1,000 - $3,000</option>
+                <option value="3k-5k">$3,000 - $5,000</option>
+                <option value="5k+">$5,000+</option>
+                <option value="fulltime">Full-time Position</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="message">Your Message <span>*</span></label>
+              <textarea id="message" name="message" class="form-control"
+                placeholder="Tell me about your project or job offer..." required></textarea>
+            </div>
+
+            <!-- Honeypot spam filter (hidden from real users) -->
+            <input type="text" name="_gotcha" style="display:none">
+
+            <button type="submit" class="submit-btn">
+              <i class="las la-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 3. RIGHT FLOATING NAVIGATION RAIL -->
+    <nav class="right-nav">
+      <div class="nav-item">
+        <a href="#home" class="nav-link active" data-tooltip="Home"><i class="las la-home"></i></a>
+      </div>
+      <div class="nav-item">
+        <a href="#about" class="nav-link" data-tooltip="About"><i class="lar la-user"></i></a>
+      </div>
+      <div class="nav-item">
+        <a href="#resume" class="nav-link" data-tooltip="Resume"><i class="las la-briefcase"></i></a>
+      </div>
+      <div class="nav-item">
+        <a href="#services" class="nav-link" data-tooltip="Services"><i class="las la-stream"></i></a>
+      </div>
+      <div class="nav-item">
+        <a href="#skills" class="nav-link" data-tooltip="Skills"><i class="las la-shapes"></i></a>
+      </div>
+      <div class="nav-item">
+        <a href="#portfolio" class="nav-link" data-tooltip="Portfolio"><i class="las la-grip-vertical"></i></a>
+      </div>
+      <div class="nav-item">
+        <a href="#testimonials" class="nav-link" data-tooltip="Testimonials"><i class="lar la-comment"></i></a>
+      </div>
+      <div class="nav-item">
+        <a href="#contact" class="nav-link" data-tooltip="Contact"><i class="las la-envelope"></i></a>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- 4. DYNAMIC COLOR SWITCHER WIDGET -->
+  <div class="color-switcher">
+    <button id="switcher-toggle" class="switcher-toggle" aria-label="Theme Settings">
+      <i class="las la-cog"></i>
+    </button>
+    <div id="switcher-panel" class="switcher-panel">
+      <div class="switcher-title">Theme Accent Color</div>
+      <div class="color-options">
+        <span class="color-dot active" data-color="green" style="background-color: #28e98c;"
+          title="Neon Emerald"></span>
+        <span class="color-dot" data-color="blue" style="background-color: #3b82f6;" title="Electric Blue"></span>
+        <span class="color-dot" data-color="violet" style="background-color: #a855f7;" title="Radiant Violet"></span>
+        <span class="color-dot" data-color="gold" style="background-color: #eab308;" title="Sun Gold"></span>
+        <span class="color-dot" data-color="rose" style="background-color: #ff4757;" title="Coral Rose"></span>
+        <span class="color-dot" data-color="cyan" style="background-color: #00f2fe;" title="Vibrant Cyan"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Scripts -->
+  <script src="js/particles.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

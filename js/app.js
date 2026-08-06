@@ -1,0 +1,255 @@
+/* ==========================================================================
+   DRAKE-INSPIRED FULL-STACK DEVELOPER PORTFOLIO - MAIN INTERACTION LOGIC
+   ========================================================================== */
+
+document.addEventListener('DOMContentLoaded', () => {
+  /* --------------------------------------------------------------------------
+     1. COLOR PALETTE SWITCHER LOGIC
+     -------------------------------------------------------------------------- */
+  const switcherToggle = document.getElementById('switcher-toggle');
+  const switcherPanel = document.getElementById('switcher-panel');
+  const colorDots = document.querySelectorAll('.color-dot');
+
+  // Toggle Color Switcher Box
+  if (switcherToggle && switcherPanel) {
+    switcherToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      switcherPanel.classList.toggle('open');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!switcherPanel.contains(e.target) && e.target !== switcherToggle) {
+        switcherPanel.classList.remove('open');
+      }
+    });
+  }
+
+  // Color Palette Definitions (Hex & RGB)
+  const colors = {
+    green: { hex: '#28e98c', rgb: '40, 233, 140', hover: '#21ce7b' },
+    blue: { hex: '#3b82f6', rgb: '59, 130, 246', hover: '#2563eb' },
+    violet: { hex: '#a855f7', rgb: '168, 85, 247', hover: '#9333ea' },
+    gold: { hex: '#eab308', rgb: '234, 179, 8', hover: '#ca8a04' },
+    rose: { hex: '#ff4757', rgb: '255, 71, 87', hover: '#ff3043' },
+    cyan: { hex: '#00f2fe', rgb: '0, 242, 254', hover: '#00c6ff' }
+  };
+
+  function setThemeColor(colorKey) {
+    const selected = colors[colorKey] || colors.green;
+    document.documentElement.style.setProperty('--primary-color', selected.hex);
+    document.documentElement.style.setProperty('--primary-rgb', selected.rgb);
+    document.documentElement.style.setProperty('--primary-hover', selected.hover);
+
+    // Save in localStorage
+    localStorage.setItem('zinoo_portfolio_theme', colorKey);
+
+    // Update active state on dots
+    colorDots.forEach(dot => {
+      if (dot.getAttribute('data-color') === colorKey) {
+        dot.classList.add('active');
+      } else {
+        dot.classList.remove('active');
+      }
+    });
+  }
+
+  // Load Saved Theme
+  const savedTheme = localStorage.getItem('zinoo_portfolio_theme') || 'green';
+  setThemeColor(savedTheme);
+
+  colorDots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      const colorKey = dot.getAttribute('data-color');
+      setThemeColor(colorKey);
+    });
+  });
+
+  /* --------------------------------------------------------------------------
+     2. SCROLLSPY & FLOATING NAVIGATION HIGHLIGHTING
+     -------------------------------------------------------------------------- */
+  const sections = document.querySelectorAll('.content-section');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  function updateActiveNav() {
+    let currentSectionId = '';
+    const scrollPos = window.scrollY + 200;
+
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop;
+      const sectionHeight = section.offsetHeight;
+      if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+        currentSectionId = section.getAttribute('id');
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${currentSectionId}`) {
+        link.classList.add('active');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', updateActiveNav);
+  updateActiveNav(); // Initial call
+
+  /* --------------------------------------------------------------------------
+     3. PORTFOLIO FILTER LOGIC
+     -------------------------------------------------------------------------- */
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projectCards = document.querySelectorAll('.project-card');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const filterValue = btn.getAttribute('data-filter');
+
+      projectCards.forEach(card => {
+        const category = card.getAttribute('data-category');
+        if (filterValue === 'all' || category.includes(filterValue)) {
+          card.style.display = 'flex';
+          card.style.animation = 'fadeInUp 0.5s ease forwards';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  /* --------------------------------------------------------------------------
+     4. ANIMATED COUNTER STATISTICS ON SCROLL
+     -------------------------------------------------------------------------- */
+  const statNumbers = document.querySelectorAll('.stat-num');
+  let animatedStats = false;
+
+  function animateCounters() {
+    const statsSection = document.querySelector('.stats-grid');
+    if (!statsSection) return;
+
+    const sectionTop = statsSection.getBoundingClientRect().top;
+    const windowHeight = window.innerHeight;
+
+    if (sectionTop < windowHeight && !animatedStats) {
+      animatedStats = true;
+      statNumbers.forEach(stat => {
+        const target = parseInt(stat.getAttribute('data-count'), 10);
+        let current = 0;
+        const increment = Math.ceil(target / 40);
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) {
+            stat.textContent = target + '+';
+            clearInterval(timer);
+          } else {
+            stat.textContent = current + '+';
+          }
+        }, 35);
+      });
+    }
+  }
+
+  window.addEventListener('scroll', animateCounters);
+  animateCounters(); // Initial check
+
+  /* --------------------------------------------------------------------------
+     5. CONTACT FORM — Formspree Real Integration
+     -------------------------------------------------------------------------- */
+  const contactForm = document.getElementById('contact-form');
+  const formAlert  = document.getElementById('form-alert');
+  const FORMSPREE_URL = 'https://formspree.io/f/mkodlvog';
+
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // --- Client-side validation ---
+      const name    = contactForm.querySelector('[name="name"]');
+      const email   = contactForm.querySelector('[name="email"]');
+      const message = contactForm.querySelector('[name="message"]');
+
+      if (!name.value.trim() || !email.value.trim() || !message.value.trim()) {
+        showAlert('error', '<i class="las la-exclamation-circle"></i> Please fill in all required fields.');
+        return;
+      }
+
+      // --- Loading state ---
+      const submitBtn = contactForm.querySelector('.submit-btn');
+      const originalHTML = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="las la-circle-notch la-spin"></i> Sending...';
+      submitBtn.style.opacity = '0.75';
+
+      try {
+        const formData = new FormData(contactForm);
+
+        const response = await fetch(FORMSPREE_URL, {
+          method: 'POST',
+          body: formData,
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          // ✅ SUCCESS
+          showAlert('success', '<i class="las la-check-circle"></i> Message sent! I\'ll get back to you shortly.');
+          contactForm.reset();
+        } else {
+          // ❌ Server error from Formspree
+          const data = await response.json().catch(() => ({}));
+          const msg = data?.errors?.map(e => e.message).join(', ') || 'Something went wrong. Please try again.';
+          showAlert('error', `<i class="las la-exclamation-triangle"></i> ${msg}`);
+        }
+      } catch (err) {
+        // ❌ Network error
+        showAlert('error', '<i class="las la-wifi"></i> Network error. Please check your connection and try again.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalHTML;
+        submitBtn.style.opacity = '';
+      }
+    });
+  }
+
+  function showAlert(type, html) {
+    if (!formAlert) return;
+    formAlert.className = `form-alert ${type}`;
+    formAlert.innerHTML = html;
+    formAlert.style.display = 'block';
+
+    // Auto-hide success after 7s
+    if (type === 'success') {
+      setTimeout(() => {
+        formAlert.style.opacity = '0';
+        formAlert.style.transition = 'opacity 0.5s ease';
+        setTimeout(() => {
+          formAlert.style.display = 'none';
+          formAlert.style.opacity = '';
+        }, 500);
+      }, 7000);
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     6. SCROLL REVEAL — IntersectionObserver
+     -------------------------------------------------------------------------- */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.scroll-anim').forEach((el, i) => {
+    // Stagger delay for sibling elements in a grid
+    el.style.transitionDelay = `${i * 60}ms`;
+    revealObserver.observe(el);
+  });
+
+  // GSAP enhancement (if available)
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+  }
+});
