@@ -128,15 +128,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const statsSection = document.querySelector('.stats-grid');
     if (!statsSection) return;
 
-    const sectionTop = statsSection.getBoundingClientRect().top;
-    const windowHeight = window.innerHeight;
+    const rect = statsSection.getBoundingClientRect();
+    const windowHeight = window.innerHeight || document.documentElement.clientHeight;
 
-    if (sectionTop < windowHeight && !animatedStats) {
+    if (rect.top <= windowHeight && rect.bottom >= 0 && !animatedStats) {
       animatedStats = true;
       statNumbers.forEach(stat => {
         const target = parseInt(stat.getAttribute('data-count'), 10);
+        if (isNaN(target)) return;
         let current = 0;
-        const increment = Math.ceil(target / 40);
+        const increment = Math.max(1, Math.ceil(target / 25));
         const timer = setInterval(() => {
           current += increment;
           if (current >= target) {
@@ -145,13 +146,16 @@ document.addEventListener('DOMContentLoaded', () => {
           } else {
             stat.textContent = current + '+';
           }
-        }, 35);
+        }, 40);
       });
     }
   }
 
   window.addEventListener('scroll', animateCounters);
-  animateCounters(); // Initial check
+  window.addEventListener('resize', animateCounters);
+  setTimeout(animateCounters, 100);
+  setTimeout(animateCounters, 600);
+  animateCounters();
 
   /* --------------------------------------------------------------------------
      5. CONTACT FORM — Formspree Real Integration
