@@ -814,6 +814,24 @@ button, input, textarea, select {
   letter-spacing: 0.3px;
 }
 
+.tag-pill.badge-public {
+  background: rgba(var(--primary-rgb), 0.22);
+  border-color: rgba(var(--primary-rgb), 0.5);
+  color: var(--primary-color);
+  font-weight: 700;
+  box-shadow: 0 0 14px rgba(var(--primary-rgb), 0.3);
+}
+
+.project-community-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-top: 2px;
+}
+
 .project-body {
   padding: var(--space-3) var(--space-3) var(--space-4);
   display: flex;

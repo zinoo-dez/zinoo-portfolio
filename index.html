@@ -97,7 +97,7 @@
             <div class="stat-label">Years of Experience</div>
           </div>
           <div class="stat-card">
-            <div class="stat-num" data-count="38">0+</div>
+            <div class="stat-num" data-count="44">0+</div>
             <div class="stat-label">Completed Projects</div>
           </div>
           <div class="stat-card">
@@ -308,13 +308,182 @@
         <!-- Filter Controls -->
         <div class="portfolio-filter">
           <button class="filter-btn active" data-filter="all">All Projects</button>
+          <button class="filter-btn" data-filter="community">Public & Learning Tools</button>
           <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
+          <button class="filter-btn" data-filter="ai">AI / Cloud</button>
+          <button class="filter-btn" data-filter="backend">Backend / API</button>
           <button class="filter-btn" data-filter="frontend">Frontend</button>
-          <button class="filter-btn" data-filter="backend">Backend/API</button>
-          <button class="filter-btn" data-filter="ai">AI/Cloud</button>
         </div>
 
         <div class="projects-grid">
+
+          <!-- Public Project 1: Abc AI -->
+          <div class="project-card" data-category="community ai fullstack">
+            <div class="project-thumb">
+              <img src="images/project_ai_abc.png" alt="Abc AI Platform">
+              <div class="project-tags">
+                <span class="tag-pill badge-public"><i class="las la-globe"></i> Public Tool</span>
+                <span class="tag-pill">Next.js 16</span>
+                <span class="tag-pill">AI Architecture</span>
+                <span class="tag-pill">LLMOps</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <span class="project-community-meta"><i class="las la-graduation-cap"></i> Community Learning Hub</span>
+              <h3 class="project-title">Abc AI - Production-Grade AI Engineering Guide</h3>
+              <p class="project-desc">
+                အများပြည်သူ အခမဲ့ လေ့လာနိုင်ရန် တည်ဆောက်ထားသော AI Engineering Platform။ Data Deduplication၊ QLoRA Math၊ Multi-Agent Graphs နှင့် vLLM Serving စသည့် Production AI Architecture အပြည့်အစုံကို လေ့လာနိုင်ပါသည်။
+              </p>
+              <div class="project-links">
+                <a href="https://ai-abc.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                  <i class="las la-external-link-alt"></i> Live App
+                </a>
+                <a href="https://ai-abc.vercel.app/#modules" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                  <i class="las la-book-open"></i> Curriculum
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Public Project 2: GoStep -->
+          <div class="project-card" data-category="community backend frontend">
+            <div class="project-thumb">
+              <img src="images/project_gostep.png" alt="GoStep Interactive Learning Platform">
+              <div class="project-tags">
+                <span class="tag-pill badge-public"><i class="las la-globe"></i> Public Tool</span>
+                <span class="tag-pill">Go Lang</span>
+                <span class="tag-pill">Interactive Tutorial</span>
+                <span class="tag-pill">Goroutines</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <span class="project-community-meta"><i class="las la-code"></i> Interactive Code Playground</span>
+              <h3 class="project-title">GoStep - Step-by-Step Go Programming Hub</h3>
+              <p class="project-desc">
+                Go programming သဘောတရားများကို တစ်ဆင့်ပြီးတစ်ဆင့် လွယ်ကူစွာ လေ့လာစမ်းသပ်နိုင်သော ပညာဒါန Platform။ Goroutines၊ Channels နှင့် Microservices ရေးသားနည်းများကို အပြန်အလှန် လေ့လာနိုင်ပါသည်။
+              </p>
+              <div class="project-links">
+                <a href="https://gostep.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                  <i class="las la-external-link-alt"></i> Live App
+                </a>
+                <a href="https://gostep.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                  <i class="las la-play-circle"></i> Start Tutorial
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Public Project 3: Easy gRPC -->
+          <div class="project-card" data-category="community backend fullstack">
+            <div class="project-thumb">
+              <img src="images/project_easygrpc.png" alt="Easy gRPC Studio">
+              <div class="project-tags">
+                <span class="tag-pill badge-public"><i class="las la-globe"></i> Public Tool</span>
+                <span class="tag-pill">gRPC</span>
+                <span class="tag-pill">Protobuf</span>
+                <span class="tag-pill">Microservices</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <span class="project-community-meta"><i class="las la-tools"></i> Developer Tool & API Studio</span>
+              <h3 class="project-title">Easy gRPC - Visual API Studio & Testing Playground</h3>
+              <p class="project-desc">
+                Microservices များအတွက် gRPC API များကို အမြင်အားဖြင့် ရေးဆွဲစမ်းသပ်နိုင်သော Open Tool။ Protobuf schemas စမ်းသပ်ခြင်း၊ RPC requests ထုတ်လွှတ်ခြင်းနှင့် response စစ်ဆေးခြင်းများကို ပြုလုပ်နိုင်ပါသည်။
+              </p>
+              <div class="project-links">
+                <a href="https://easygrpc.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                  <i class="las la-external-link-alt"></i> Live App
+                </a>
+                <a href="https://easygrpc.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                  <i class="las la-terminal"></i> Test gRPC
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Public Project 4: Free Countries API -->
+          <div class="project-card" data-category="community frontend backend">
+            <div class="project-thumb">
+              <img src="images/project_freecountries.png" alt="Free Countries API Explorer">
+              <div class="project-tags">
+                <span class="tag-pill badge-public"><i class="las la-globe"></i> Public Tool</span>
+                <span class="tag-pill">REST API</span>
+                <span class="tag-pill">Global Data</span>
+                <span class="tag-pill">TypeScript</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <span class="project-community-meta"><i class="las la-database"></i> Open Data & REST Service</span>
+              <h3 class="project-title">Free Countries API & Global Data Explorer</h3>
+              <p class="project-desc">
+                ကမ္ဘာ့နိုင်ငံများ၏ အချက်အလက်များ၊ အလံများ၊ လူဦးရေနှင့် မြို့တော်များကို မည်သူမဆို အခမဲ့ ရယူသုံးစွဲနိုင်သော Open REST API နှင့် အပြန်အလှန် Interactive Explorer Portal ဖြစ်ပါသည်။
+              </p>
+              <div class="project-links">
+                <a href="https://freecountries.vercel.app/?v=1" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                  <i class="las la-external-link-alt"></i> Live App
+                </a>
+                <a href="https://freecountries.vercel.app/?v=1" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                  <i class="las la-code-branch"></i> API Endpoints
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Public Project 5: Easy GraphQL -->
+          <div class="project-card" data-category="community frontend backend">
+            <div class="project-thumb">
+              <img src="images/project_easygraphql.png" alt="Easy GraphQL Visualizer">
+              <div class="project-tags">
+                <span class="tag-pill badge-public"><i class="las la-globe"></i> Public Tool</span>
+                <span class="tag-pill">GraphQL</span>
+                <span class="tag-pill">Schema Visualizer</span>
+                <span class="tag-pill">Playground</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <span class="project-community-meta"><i class="las la-project-diagram"></i> Interactive GraphQL Studio</span>
+              <h3 class="project-title">Easy GraphQL - Schema Visualizer & Query Builder</h3>
+              <p class="project-desc">
+                GraphQL Queries၊ Mutations နှင့် Schema Node Relationship များကို Visual Graph ဖြင့် တိုက်ရိုက် လေ့လာ စမ်းသပ်နိုင်သော developer-friendly interactive learning platform ဖြစ်ပါသည်။
+              </p>
+              <div class="project-links">
+                <a href="https://easygraphql.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                  <i class="las la-external-link-alt"></i> Live App
+                </a>
+                <a href="https://easygraphql.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                  <i class="las la-play"></i> Query Playground
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Public Project 6: Learn PRD -->
+          <div class="project-card" data-category="community fullstack frontend">
+            <div class="project-thumb">
+              <img src="images/project_learnprd.png" alt="Learn PRD Standards">
+              <div class="project-tags">
+                <span class="tag-pill badge-public"><i class="las la-globe"></i> Public Tool</span>
+                <span class="tag-pill">PRD Standard</span>
+                <span class="tag-pill">Product Spec</span>
+                <span class="tag-pill">Dev Process</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <span class="project-community-meta"><i class="las la-file-alt"></i> Product & Dev Framework</span>
+              <h3 class="project-title">Learn PRD - Interactive Product Requirement Guide</h3>
+              <p class="project-desc">
+                Software Developer များ နှင့် Product Manager များအတွက် စံချိန်မီ Product Requirement Document (PRD) ရေးသားပုံနှင့် နည်းဗျူဟာများကို Interactive Checklist များဖြင့် လေ့လာနိုင်သော သင်ခန်းစာ platform ဖြစ်ပါသည်။
+              </p>
+              <div class="project-links">
+                <a href="https://learnprd.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                  <i class="las la-external-link-alt"></i> Live App
+                </a>
+                <a href="https://learnprd.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                  <i class="las la-tasks"></i> PRD Specs
+                </a>
+              </div>
+            </div>
+          </div>
           <!-- Project 1 -->
           <div class="project-card" data-category="fullstack ai">
             <div class="project-thumb">
