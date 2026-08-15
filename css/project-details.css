@@ -103,6 +103,13 @@
   align-items: center;
   gap: 6px;
   color: var(--text-primary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.nav-brand:hover {
+  opacity: 0.85;
 }
 
 .nav-brand i { color: var(--primary-color); }

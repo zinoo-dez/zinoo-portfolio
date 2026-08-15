@@ -95,6 +95,22 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', updateActiveNav);
   updateActiveNav(); // Initial call
 
+  // Scroll to Top on Sidebar Logo Click
+  const sidebarLogo = document.querySelector('.sidebar-logo');
+  if (sidebarLogo) {
+    sidebarLogo.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+      if (history.pushState) {
+        history.pushState(null, null, '#home');
+      }
+      updateActiveNav();
+    });
+  }
+
   /* --------------------------------------------------------------------------
      3. PORTFOLIO FILTER LOGIC
      -------------------------------------------------------------------------- */

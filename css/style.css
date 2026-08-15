@@ -216,6 +216,14 @@ button, input, textarea, select {
   align-items: center;
   gap: 7px;
   color: var(--text-primary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.sidebar-logo:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
 }
 
 .sidebar-logo i { color: var(--primary-text); }
