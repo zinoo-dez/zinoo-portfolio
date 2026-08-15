@@ -284,4 +284,134 @@ document.addEventListener('DOMContentLoaded', () => {
   // Load saved mode on load
   const savedMode = localStorage.getItem('zinoo_portfolio_mode') || 'dark';
   setAppearanceMode(savedMode);
+
+  /* --------------------------------------------------------------------------
+     7. PROJECT DETAILS QUICK-VIEW MODAL LOGIC
+     -------------------------------------------------------------------------- */
+  const projectModal = document.getElementById('project-modal');
+  const modalCloseBtn = document.getElementById('modal-close-btn');
+
+  function openProjectModal(projectId) {
+    if (typeof PROJECTS_DATA === 'undefined' || !PROJECTS_DATA[projectId] || !projectModal) return;
+
+    const project = PROJECTS_DATA[projectId];
+
+    // Meta
+    document.getElementById('modal-category-badge').innerHTML = `<i class="las la-tag"></i> ${project.categoryLabel}`;
+    document.getElementById('modal-year-badge').innerHTML = `<i class="las la-calendar"></i> ${project.year}`;
+    document.getElementById('modal-title').textContent = project.title;
+    document.getElementById('modal-subtitle').textContent = project.subtitle;
+
+    // Metrics
+    const metricsGrid = document.getElementById('modal-metrics-grid');
+    if (metricsGrid && project.metrics) {
+      metricsGrid.innerHTML = project.metrics.map(m => `
+        <div class="metric-card">
+          <div class="metric-value">${m.value}</div>
+          <div class="metric-label">${m.label}</div>
+          <div class="metric-desc">${m.desc}</div>
+        </div>
+      `).join('');
+    }
+
+    // Technical Advantages (top 2 in modal)
+    const modalTechAdv = document.getElementById('modal-tech-advantages');
+    if (modalTechAdv && project.technicalAdvantages) {
+      modalTechAdv.innerHTML = project.technicalAdvantages.slice(0, 2).map(adv => `
+        <div class="advantage-card">
+          <div class="card-header-row">
+            <div class="card-icon-box"><i class="${adv.icon || 'las la-bolt'}"></i></div>
+            <div class="card-titles">
+              <h4 class="card-title-en" style="font-size: 0.95rem;">${adv.title}</h4>
+              <span class="card-title-mm" style="font-size: 0.78rem;">${adv.titleMm || ''}</span>
+            </div>
+          </div>
+          <p class="card-desc-en" style="font-size: 0.82rem; margin-top: 4px;">${adv.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // UI/UX Advantages (top 2 in modal)
+    const modalUiuxAdv = document.getElementById('modal-uiux-advantages');
+    if (modalUiuxAdv && project.uiUxAdvantages) {
+      modalUiuxAdv.innerHTML = project.uiUxAdvantages.slice(0, 2).map(adv => `
+        <div class="advantage-card">
+          <div class="card-header-row">
+            <div class="card-icon-box"><i class="${adv.icon || 'las la-palette'}"></i></div>
+            <div class="card-titles">
+              <h4 class="card-title-en" style="font-size: 0.95rem;">${adv.title}</h4>
+              <span class="card-title-mm" style="font-size: 0.78rem;">${adv.titleMm || ''}</span>
+            </div>
+          </div>
+          <p class="card-desc-en" style="font-size: 0.82rem; margin-top: 4px;">${adv.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // Footer Links
+    const fullCaseBtn = document.getElementById('modal-full-case-btn');
+    if (fullCaseBtn) fullCaseBtn.href = `project-details.html?id=${project.id}`;
+
+    const demoBtn = document.getElementById('modal-demo-btn');
+    if (demoBtn) {
+      if (project.demoUrl && project.demoUrl !== '#') {
+        demoBtn.href = project.demoUrl;
+        demoBtn.style.display = 'inline-flex';
+      } else {
+        demoBtn.style.display = 'none';
+      }
+    }
+
+    const repoBtn = document.getElementById('modal-repo-btn');
+    if (repoBtn) {
+      if (project.repoUrl) {
+        repoBtn.href = project.repoUrl;
+        repoBtn.style.display = 'inline-flex';
+      } else {
+        repoBtn.style.display = 'none';
+      }
+    }
+
+    projectModal.classList.add('open');
+    projectModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeProjectModal() {
+    if (!projectModal) return;
+    projectModal.classList.remove('open');
+    projectModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  // Bind click on .project-detail-btn
+  document.querySelectorAll('.project-detail-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      // If user holds Cmd/Ctrl, let default browser new-tab behavior happen
+      if (e.metaKey || e.ctrlKey) return;
+      e.preventDefault();
+      const projectId = btn.getAttribute('data-project-id');
+      if (projectId) {
+        openProjectModal(projectId);
+      }
+    });
+  });
+
+  if (modalCloseBtn) {
+    modalCloseBtn.addEventListener('click', closeProjectModal);
+  }
+
+  if (projectModal) {
+    projectModal.addEventListener('click', (e) => {
+      if (e.target === projectModal) {
+        closeProjectModal();
+      }
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && projectModal && projectModal.classList.contains('open')) {
+      closeProjectModal();
+    }
+  });
 });

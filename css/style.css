@@ -856,23 +856,56 @@ button, input, textarea, select {
 
 .project-links {
   display: flex;
-  gap: var(--space-2);
+  flex-wrap: wrap;
+  gap: 8px;
   margin-top: auto;
   padding-top: var(--space-2);
   border-top: 1px solid var(--border-subtle);
+  align-items: center;
+}
+
+.project-detail-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(var(--primary-rgb), 0.15);
+  border: 1px solid rgba(var(--primary-rgb), 0.35);
+  color: var(--primary-color);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  transition: all var(--dur-fast) var(--ease-spring);
+}
+
+.project-detail-btn:hover {
+  background: var(--primary-color);
+  color: #0b0d10;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(var(--primary-rgb), 0.35);
 }
 
 .project-link-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.82rem;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
   font-weight: 600;
-  color: var(--primary-color);
-  transition: opacity var(--dur-fast) var(--ease-out);
+  color: var(--text-secondary);
+  transition: all var(--dur-fast) var(--ease-out);
 }
 
-.project-link-btn:hover { opacity: 0.7; }
+.project-link-btn:hover {
+  color: var(--text-primary);
+  border-color: rgba(var(--primary-rgb), 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+}
 
 /* --------------------------------------------------------------------------
    13. TESTIMONIALS
