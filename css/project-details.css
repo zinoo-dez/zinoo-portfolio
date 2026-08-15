@@ -1076,10 +1076,11 @@
   background: var(--bg-sidebar);
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-xl);
-  max-width: 900px;
+  max-width: 860px;
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(var(--primary-rgb), 0.15);
   transform: scale(0.94) translateY(20px);
   transition: transform var(--dur-normal) var(--ease-spring);
@@ -1096,33 +1097,40 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-3) var(--space-4);
+  gap: 12px;
+  padding: 16px 24px;
   border-bottom: 1px solid var(--border-subtle);
   position: sticky;
   top: 0;
   background: var(--bg-sidebar);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   z-index: 20;
+  flex-shrink: 0;
 }
 
 .modal-badge-group {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
+  flex: 1;
+  min-width: 0;
 }
 
 .modal-close-btn {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  flex-shrink: 0;
   transition: all var(--dur-fast) var(--ease-out);
 }
 
@@ -1134,37 +1142,48 @@
 }
 
 .modal-body-content {
-  padding: var(--space-4);
+  padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: 16px;
 }
 
 .modal-title {
-  font-size: 1.8rem;
+  font-size: 1.65rem;
   font-weight: 800;
   color: var(--text-primary);
-  line-height: 1.2;
+  line-height: 1.25;
+  word-break: break-word;
+  margin: 0;
 }
 
 .modal-subtitle {
   font-size: 0.95rem;
   color: var(--text-secondary);
   line-height: 1.55;
+  margin: 0;
 }
 
 .modal-footer-bar {
-  padding: var(--space-3) var(--space-4);
+  padding: 16px 24px;
   border-top: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   background: var(--bg-input);
   border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  flex-shrink: 0;
+}
+
+.modal-footer-left {
+  display: flex;
+  align-items: center;
 }
 
 .modal-footer-right {
   display: flex;
+  align-items: center;
   gap: 8px;
 }
 
@@ -1247,17 +1266,44 @@
   }
   
   /* ── Modal fixes on tablet ── */
+  .project-modal-backdrop {
+    padding: 16px;
+  }
+  .modal-header-bar {
+    padding: 14px 18px;
+  }
+  .modal-body-content {
+    padding: 18px;
+    gap: 14px;
+  }
+  .modal-title {
+    font-size: 1.45rem;
+  }
+  .modal-subtitle {
+    font-size: 0.9rem;
+  }
   .modal-footer-bar {
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
     align-items: stretch;
+    padding: 14px 18px;
   }
   .modal-footer-left,
   .modal-footer-right {
     width: 100%;
-    justify-content: center;
+    display: flex;
+    gap: 8px;
   }
   .modal-footer-left .action-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .modal-footer-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .modal-footer-right .action-btn {
     width: 100%;
     justify-content: center;
   }
@@ -1266,31 +1312,37 @@
 @media (max-width: 480px) {
   /* ── Nav bar fixes ── */
   .detail-top-nav {
-    height: 60px;
+    height: 56px;
   }
   .detail-main-wrap {
-    padding-top: calc(60px + var(--space-2));
+    padding-top: calc(56px + 14px);
+    padding-left: 14px;
+    padding-right: 14px;
   }
   .nav-container {
-    padding: 0 12px;
+    padding: 0 10px;
     gap: 8px;
   }
   .nav-left {
     gap: 8px;
     flex-shrink: 0;
   }
-  /* Show only the arrow icon, hide the "Back to Portfolio" text */
+  /* Show only the arrow icon in a round circular button */
   .back-portfolio-btn span {
     display: none;
   }
   .back-portfolio-btn {
-    padding: 8px 10px;
-    gap: 0;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     border-radius: 50%;
     flex-shrink: 0;
   }
   .back-portfolio-btn i {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
   }
   /* Hide the brand completely on very small screens */
   .nav-divider,
@@ -1302,19 +1354,23 @@
     display: none;
   }
   .nav-step-btn {
-    padding: 6px 10px;
+    padding: 6px 9px;
   }
   .prev-next-nav {
     gap: 2px;
   }
-  /* Shrink hire button */
+  /* Shrink hire button to circular icon button */
   .nav-hire-btn span {
     display: none;
   }
   .nav-hire-btn {
-    padding: 8px 10px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     border-radius: 50%;
-    gap: 0;
     flex-shrink: 0;
   }
   .nav-right {
@@ -1324,7 +1380,12 @@
 
   /* ── Hero section fixes ── */
   .detail-title {
-    font-size: 1.55rem;
+    font-size: 1.45rem;
+    line-height: 1.25;
+  }
+  .detail-subtitle {
+    font-size: 0.86rem;
+    line-height: 1.5;
   }
   .detail-meta-row {
     gap: 6px;
@@ -1332,49 +1393,276 @@
   .category-pill,
   .role-pill,
   .year-pill {
-    font-size: 0.72rem;
-    padding: 4px 10px;
+    font-size: 0.7rem;
+    padding: 4px 8px;
   }
   .detail-metrics-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .metric-card {
+    padding: 10px 12px;
+  }
+  .metric-value {
+    font-size: 1.3rem;
+  }
+  .metric-label {
+    font-size: 0.76rem;
+  }
+  .metric-desc {
+    font-size: 0.68rem;
+    line-height: 1.3;
+  }
+  .detail-action-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 16px;
   }
   .action-btn {
+    padding: 10px 14px;
+    font-size: 0.82rem;
+  }
+  .action-btn.primary-action {
     width: 100%;
     justify-content: center;
   }
+  .action-btn.secondary-action,
+  .action-btn.icon-action {
+    flex: 1;
+    min-width: 110px;
+    justify-content: center;
+  }
   /* Window bar on media showcase */
+  .detail-media-showcase {
+    border-radius: 12px;
+    margin-bottom: 20px;
+  }
+  .media-window-bar {
+    padding: 8px 12px;
+  }
   .window-url {
     display: none;
   }
   .window-status {
     display: none;
   }
+  .zoom-btn {
+    padding: 5px 10px;
+    font-size: 0.72rem;
+  }
+  
+  /* Tabs on mobile */
+  .tabs-nav-bar {
+    gap: 4px;
+  }
+  .tab-nav-btn {
+    padding: 10px 12px;
+    font-size: 0.8rem;
+    gap: 6px;
+  }
+  .tab-nav-btn i {
+    font-size: 1rem;
+  }
+  .section-intro {
+    margin-bottom: 14px;
+  }
+  .intro-badge {
+    font-size: 0.7rem;
+    padding: 3px 8px;
+  }
+  .intro-title {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+  .intro-desc {
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+  .advantage-card {
+    padding: 12px;
+    border-radius: 10px;
+  }
+  .card-icon-box {
+    width: 36px;
+    height: 36px;
+    font-size: 1.1rem;
+  }
+  .card-title-en {
+    font-size: 0.92rem;
+  }
+  .card-title-mm {
+    font-size: 0.8rem;
+  }
+  .card-desc-en {
+    font-size: 0.82rem;
+  }
+  .card-desc-mm {
+    font-size: 0.78rem;
+    padding: 6px 10px;
+  }
+  .architecture-callout-box {
+    padding: 12px;
+    border-radius: 10px;
+  }
+  .callout-header i {
+    font-size: 1.4rem;
+  }
+  .callout-title {
+    font-size: 0.95rem;
+  }
+  .callout-sub {
+    font-size: 0.74rem;
+  }
+  .design-tokens-grid {
+    gap: 6px;
+  }
+  .token-card {
+    padding: 8px 10px;
+  }
+  .token-title {
+    font-size: 0.8rem;
+  }
+  .token-text {
+    font-size: 0.74rem;
+  }
+  .modules-heading {
+    font-size: 1.1rem;
+  }
+  .module-card {
+    padding: 10px 12px;
+  }
+  .module-name {
+    font-size: 0.86rem;
+  }
+  .module-desc {
+    font-size: 0.76rem;
+  }
+  .stack-category-card {
+    padding: 12px;
+    border-radius: 10px;
+  }
+  .category-name {
+    font-size: 0.9rem;
+  }
+  .category-badge-count {
+    font-size: 0.68rem;
+    padding: 2px 6px;
+  }
+  .stack-pill-item {
+    font-size: 0.74rem;
+    padding: 4px 8px;
+  }
+  
+  /* Bottom CTA & links on mobile */
+  .detail-bottom-nav {
+    margin-top: 24px;
+  }
+  .bottom-nav-inner {
+    gap: 14px;
+  }
+  .bottom-prev,
+  .bottom-next {
+    width: 100%;
+    align-items: stretch;
+    text-align: center;
+  }
+  .bottom-project-link {
+    width: 100%;
+    justify-content: center;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+  }
+  .bottom-cta-box {
+    padding: 16px 12px;
+    border-radius: 12px;
+  }
+  .cta-title {
+    font-size: 1.05rem;
+  }
+  .cta-text {
+    font-size: 0.8rem;
+  }
+  .cta-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 10px 16px;
+    font-size: 0.84rem;
+  }
   
   /* ── Modal fixes on mobile ── */
   .project-modal-backdrop {
-    padding: var(--space-2);
+    padding: 8px;
   }
-  .modal-body-content {
-    padding: var(--space-3) var(--space-2);
+  .project-modal-window {
+    max-height: 92vh;
+    border-radius: 16px;
   }
   .modal-header-bar {
-    padding: var(--space-3) var(--space-2);
-    flex-wrap: wrap;
+    padding: 10px 14px;
     gap: 8px;
   }
-  .modal-footer-bar {
-    padding: var(--space-3) var(--space-2);
+  .modal-badge-group {
+    gap: 6px;
   }
-  .modal-title {
-    font-size: 1.4rem;
+  .modal-badge-group .category-pill,
+  .modal-badge-group .year-pill {
+    font-size: 0.7rem;
+    padding: 3px 8px;
   }
-  .modal-footer-right {
-    flex-direction: column;
+  .modal-close-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 1.1rem;
+  }
+  .modal-body-content {
+    padding: 14px;
     gap: 12px;
   }
+  .modal-title {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+  .modal-subtitle {
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+  #modal-metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  #modal-metrics-grid .metric-card {
+    padding: 8px 10px;
+  }
+  #modal-metrics-grid .metric-value {
+    font-size: 1.2rem;
+  }
+  #modal-metrics-grid .metric-label {
+    font-size: 0.74rem;
+  }
+  #modal-metrics-grid .metric-desc {
+    font-size: 0.66rem;
+    line-height: 1.3;
+  }
+  .modal-footer-bar {
+    padding: 12px 14px;
+    border-radius: 0 0 16px 16px;
+    gap: 8px;
+  }
   .modal-action {
-    width: 100%;
-    justify-content: center;
+    padding: 9px 12px;
+    font-size: 0.8rem;
+  }
+  
+  /* Color switcher on detail page */
+  .detail-page-body .color-switcher {
+    bottom: 16px;
+    left: 12px;
+  }
+  .detail-page-body .switcher-panel {
+    bottom: 48px;
+    left: 0;
   }
 }
 
