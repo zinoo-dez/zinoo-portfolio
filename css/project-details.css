@@ -1215,21 +1215,102 @@
     padding: 10px 14px;
     font-size: 0.84rem;
   }
+  /* Tighten nav on tablet */
+  .back-portfolio-btn {
+    padding: 7px 12px;
+    font-size: 0.82rem;
+  }
+  .nav-hire-btn {
+    padding: 7px 13px;
+    font-size: 0.8rem;
+  }
 }
 
 @media (max-width: 480px) {
-  .detail-main-wrap {
-    padding-top: calc(72px + var(--space-2));
+  /* ── Nav bar fixes ── */
+  .detail-top-nav {
+    height: 60px;
   }
+  .detail-main-wrap {
+    padding-top: calc(60px + var(--space-2));
+  }
+  .nav-container {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .nav-left {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  /* Show only the arrow icon, hide the "Back to Portfolio" text */
+  .back-portfolio-btn span {
+    display: none;
+  }
+  .back-portfolio-btn {
+    padding: 8px 10px;
+    gap: 0;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .back-portfolio-btn i {
+    font-size: 1.2rem;
+  }
+  /* Hide the brand completely on very small screens */
+  .nav-divider,
+  .nav-brand {
+    display: none;
+  }
+  /* Shrink prev/next buttons */
+  .nav-step-btn .step-label {
+    display: none;
+  }
+  .nav-step-btn {
+    padding: 6px 10px;
+  }
+  .prev-next-nav {
+    gap: 2px;
+  }
+  /* Shrink hire button */
+  .nav-hire-btn span {
+    display: none;
+  }
+  .nav-hire-btn {
+    padding: 8px 10px;
+    border-radius: 50%;
+    gap: 0;
+    flex-shrink: 0;
+  }
+  .nav-right {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  /* ── Hero section fixes ── */
   .detail-title {
     font-size: 1.55rem;
   }
+  .detail-meta-row {
+    gap: 6px;
+  }
+  .category-pill,
+  .role-pill,
+  .year-pill {
+    font-size: 0.72rem;
+    padding: 4px 10px;
+  }
   .detail-metrics-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
   .action-btn {
     width: 100%;
     justify-content: center;
+  }
+  /* Window bar on media showcase */
+  .window-url {
+    display: none;
+  }
+  .window-status {
+    display: none;
   }
 }
 
