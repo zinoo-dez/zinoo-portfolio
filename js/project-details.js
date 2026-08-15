@@ -137,7 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
       `).join('');
     }
 
-    // Render Technical Advantages (နည်းပညာဆိုင်ရာ အားသာချက်များ)
+    // Render Technical Advantages
     const techAdvContainer = document.getElementById('tech-advantages-container');
     if (techAdvContainer && project.technicalAdvantages) {
       techAdvContainer.innerHTML = project.technicalAdvantages.map(adv => `
@@ -148,12 +148,10 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <div class="card-titles">
               <h3 class="card-title-en">${adv.title}</h3>
-              <span class="card-title-mm">${adv.titleMm || ''}</span>
             </div>
           </div>
           <div class="card-desc-box">
             <p class="card-desc-en">${adv.desc}</p>
-            ${adv.descMm ? `<div class="card-desc-mm"><i class="las la-check-circle"></i> ${adv.descMm}</div>` : ''}
           </div>
         </div>
       `).join('');
@@ -170,7 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
       `;
     }
 
-    // Render UI/UX Advantages (UI/UX ဒီဇိုင်းဆိုင်ရာ အားသာချက်များ)
+    // Render UI/UX Advantages
     const uiuxAdvContainer = document.getElementById('uiux-advantages-container');
     if (uiuxAdvContainer && project.uiUxAdvantages) {
       uiuxAdvContainer.innerHTML = project.uiUxAdvantages.map(adv => `
@@ -181,12 +179,10 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <div class="card-titles">
               <h3 class="card-title-en">${adv.title}</h3>
-              <span class="card-title-mm">${adv.titleMm || ''}</span>
             </div>
           </div>
           <div class="card-desc-box">
             <p class="card-desc-en">${adv.desc}</p>
-            ${adv.descMm ? `<div class="card-desc-mm"><i class="las la-palette"></i> ${adv.descMm}</div>` : ''}
           </div>
         </div>
       `).join('');
@@ -398,12 +394,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const colors = {
-      green: { hex: '#28e98c', rgb: '40, 233, 140', hover: '#21ce7b' },
-      blue: { hex: '#3b82f6', rgb: '59, 130, 246', hover: '#2563eb' },
-      violet: { hex: '#a855f7', rgb: '168, 85, 247', hover: '#9333ea' },
-      gold: { hex: '#eab308', rgb: '234, 179, 8', hover: '#ca8a04' },
-      rose: { hex: '#ff4757', rgb: '255, 71, 87', hover: '#ff3043' },
-      cyan: { hex: '#00f2fe', rgb: '0, 242, 254', hover: '#00c6ff' }
+      green:  { hex: '#28e98c', rgb: '40, 233, 140', hover: '#21ce7b', lightText: '#047857' },
+      blue:   { hex: '#3b82f6', rgb: '59, 130, 246', hover: '#2563eb', lightText: '#1d4ed8' },
+      violet: { hex: '#a855f7', rgb: '168, 85, 247', hover: '#9333ea', lightText: '#7e22ce' },
+      gold:   { hex: '#eab308', rgb: '234, 179, 8', hover: '#ca8a04', lightText: '#b45309' },
+      rose:   { hex: '#ff4757', rgb: '255, 71, 87', hover: '#ff3043', lightText: '#be123c' },
+      cyan:   { hex: '#00f2fe', rgb: '0, 242, 254', hover: '#00c6ff', lightText: '#0369a1' }
     };
 
     function setThemeColor(colorKey) {
@@ -411,6 +407,8 @@ document.addEventListener('DOMContentLoaded', () => {
       document.documentElement.style.setProperty('--primary-color', selected.hex);
       document.documentElement.style.setProperty('--primary-rgb', selected.rgb);
       document.documentElement.style.setProperty('--primary-hover', selected.hover);
+      document.documentElement.style.setProperty('--primary-text-dark', selected.hex);
+      document.documentElement.style.setProperty('--primary-text-light', selected.lightText);
 
       localStorage.setItem('zinoo_portfolio_theme', colorKey);
 
@@ -437,11 +435,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // Dark / Light Mode Sync
     function setMode(mode) {
       if (mode === 'light') {
-        document.body.classList.add('light-mode');
+        document.documentElement.setAttribute('data-theme', 'light');
         if (modeLightBtn) modeLightBtn.classList.add('active');
         if (modeDarkBtn) modeDarkBtn.classList.remove('active');
       } else {
-        document.body.classList.remove('light-mode');
+        document.documentElement.removeAttribute('data-theme');
         if (modeDarkBtn) modeDarkBtn.classList.add('active');
         if (modeLightBtn) modeLightBtn.classList.remove('active');
       }

@@ -37,7 +37,7 @@
       <div class="nav-left">
         <a href="index.html#portfolio" class="back-portfolio-btn" id="back-link">
           <i class="las la-arrow-left"></i>
-          <span>Portfolio သို့ ပြန်သွားရန်</span>
+          <span>Back to Portfolio</span>
         </a>
         <div class="nav-divider"></div>
         <div class="nav-brand">
@@ -142,11 +142,11 @@
       <div class="tabs-nav-bar">
         <button class="tab-nav-btn active" data-tab="tab-tech-advantages">
           <i class="las la-microchip"></i>
-          <span>နည်းပညာ အားသာချက်များ (Technical Advantages)</span>
+          <span>Technical Advantages</span>
         </button>
         <button class="tab-nav-btn" data-tab="tab-uiux-advantages">
           <i class="las la-palette"></i>
-          <span>UI/UX အားသာချက်များ (UI/UX Advantages)</span>
+          <span>UI/UX Advantages</span>
         </button>
         <button class="tab-nav-btn" data-tab="tab-overview">
           <i class="las la-file-alt"></i>
@@ -167,7 +167,7 @@
             <div class="intro-badge"><i class="las la-bolt"></i> Engineering Deep-Dive</div>
             <h2 class="intro-title">Technical Strengths & Architectural Advantages</h2>
             <p class="intro-desc">
-              စနစ်၏ တည်ငြိမ်မှု၊ အမြန်နှုန်း၊ လုံခြုံရေးနှင့် သန်းချီသော Data များကို ချောမွေ့စွာ ကိုင်တွယ်နိုင်ရန် အသုံးပြုထားသည့် နည်းပညာဆိုင်ရာ အဓိက အားသာချက်များ ဖြစ်ပါသည်။
+              Key engineering advantages engineered to deliver enterprise stability, sub-second response times, transactional data integrity, and high-throughput concurrency.
             </p>
           </div>
 
@@ -180,7 +180,7 @@
             <div class="callout-header">
               <i class="las la-sitemap"></i>
               <div>
-                <h3 class="callout-title">Architecture & System Design Principles (စနစ်တည်ဆောက်ပုံ နည်းဗျူဟာ)</h3>
+                <h3 class="callout-title">Architecture & System Design Principles</h3>
                 <p class="callout-sub">High Concurrency, Fault Tolerance & Low-Latency Execution</p>
               </div>
             </div>
@@ -196,7 +196,7 @@
             <div class="intro-badge"><i class="las la-magic"></i> User Experience & Design</div>
             <h2 class="intro-title">UI/UX Design Advantages & Ergonomics</h2>
             <p class="intro-desc">
-              အသုံးပြုသူများ အလုပ်လုပ်ရာတွင် အမှားအယွင်း ကင်းရှင်းစေရန်၊ စက္ကန့်ပိုင်းအတွင်း သွက်လက်စွာ ဆောင်ရွက်နိုင်ရန်နှင့် မျက်စိမညောင်းစေရန် သေသပ်စွာ ဖန်တီးထားသည့် UI/UX အားသာချက်များ ဖြစ်ပါသည်။
+              Engineered to eliminate operator friction, accelerate multi-step task completion, support high data density, and ensure visual comfort during intensive daily usage.
             </p>
           </div>
 
@@ -243,7 +243,7 @@
           </div>
 
           <div class="modules-section">
-            <h3 class="modules-heading"><i class="las la-cube"></i> Key Core Modules & Capabilities (အဓိက ပါဝင်သော လုပ်ဆောင်ချက်များ)</h3>
+            <h3 class="modules-heading"><i class="las la-cube"></i> Key Core Modules & Capabilities</h3>
             <div class="modules-grid" id="key-modules-container">
               <!-- Dynamically populated -->
             </div>
@@ -304,20 +304,26 @@
     <button id="switcher-toggle" class="switcher-toggle" aria-label="Theme Settings">
       <i class="las la-cog"></i>
     </button>
-    <div id="switcher-panel" class="switcher-panel">
+    <div id="switcher-panel" class="switcher-panel" role="region" aria-label="Theme Configuration">
       <div class="switcher-title">Appearance</div>
       <div class="mode-toggle">
-        <button id="mode-dark" class="mode-btn active"><i class="las la-moon"></i> Dark</button>
-        <button id="mode-light" class="mode-btn"><i class="las la-sun"></i> Light</button>
+        <button id="mode-dark" class="mode-btn active" type="button"><i class="las la-moon"></i> Dark</button>
+        <button id="mode-light" class="mode-btn" type="button"><i class="las la-sun"></i> Light</button>
       </div>
       <div class="switcher-title" style="margin-top: 15px;">Theme Accent Color</div>
-      <div class="color-options">
-        <span class="color-dot active" data-color="green" style="background-color: #28e98c;" title="Neon Emerald"></span>
-        <span class="color-dot" data-color="blue" style="background-color: #3b82f6;" title="Electric Blue"></span>
-        <span class="color-dot" data-color="violet" style="background-color: #a855f7;" title="Radiant Violet"></span>
-        <span class="color-dot" data-color="gold" style="background-color: #eab308;" title="Sun Gold"></span>
-        <span class="color-dot" data-color="rose" style="background-color: #ff4757;" title="Coral Rose"></span>
-        <span class="color-dot" data-color="cyan" style="background-color: #00f2fe;" title="Vibrant Cyan"></span>
+      <div class="color-options" role="radiogroup" aria-label="Color Palette Selection">
+        <button type="button" class="color-dot active" data-color="green" style="background-color: #28e98c;"
+          title="Neon Emerald" aria-label="Neon Emerald theme"></button>
+        <button type="button" class="color-dot" data-color="blue" style="background-color: #3b82f6;" 
+          title="Electric Blue" aria-label="Electric Blue theme"></button>
+        <button type="button" class="color-dot" data-color="violet" style="background-color: #a855f7;" 
+          title="Radiant Violet" aria-label="Radiant Violet theme"></button>
+        <button type="button" class="color-dot" data-color="gold" style="background-color: #eab308;" 
+          title="Sun Gold" aria-label="Sun Gold theme"></button>
+        <button type="button" class="color-dot" data-color="rose" style="background-color: #ff4757;" 
+          title="Coral Rose" aria-label="Coral Rose theme"></button>
+        <button type="button" class="color-dot" data-color="cyan" style="background-color: #00f2fe;" 
+          title="Vibrant Cyan" aria-label="Vibrant Cyan theme"></button>
       </div>
     </div>
   </div>

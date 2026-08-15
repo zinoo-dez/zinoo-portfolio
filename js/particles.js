@@ -111,7 +111,26 @@
     }
   }
 
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let isReducedMotion = motionQuery.matches;
+
+  motionQuery.addEventListener('change', (e) => {
+    isReducedMotion = e.matches;
+    if (!isReducedMotion) {
+      animate();
+    }
+  });
+
   function animate() {
+    if (isReducedMotion) {
+      // Draw a subtle static constellation once without looping
+      ctx.clearRect(0, 0, width, height);
+      const rgb = getPrimaryColorRGB();
+      particles.forEach((p) => p.draw(rgb));
+      connectParticles(rgb);
+      return;
+    }
+
     ctx.clearRect(0, 0, width, height);
     const rgb = getPrimaryColorRGB();
 

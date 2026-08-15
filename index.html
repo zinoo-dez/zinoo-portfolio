@@ -88,7 +88,7 @@
           Senior Full-Stack Software Engineer
         </h1>
         <p class="hero-subtext">
-          A results-driven Senior Full-Stack Engineer with 5+ years of hands-on experience building scalable web
+          A results-driven Full-Stack Engineer with 7+ years of hands-on experience building scalable web
           applications, enterprise software (ERP/POS), multi-vendor e-commerce marketplaces, and custom WordPress
           ecosystems, backed by practical cloud infrastructure deployment expertise.
         </p>
@@ -127,7 +127,7 @@
             </div>
             <div class="info-item">
               <span class="info-label">Experience</span>
-              <span class="info-value">5+ Years (Senior Full-Stack Developer)</span>
+              <span class="info-value">7+ Years (Full-Stack Developer)</span>
             </div>
             <div class="info-item">
               <span class="info-label">Core Ecosystems</span>
@@ -835,30 +835,27 @@
     </main>
 
     <!-- 3. RIGHT FLOATING NAVIGATION RAIL -->
-    <nav class="right-nav">
+    <nav class="right-nav" aria-label="Main Navigation">
       <div class="nav-item">
-        <a href="#home" class="nav-link active" data-tooltip="Home"><i class="las la-home"></i></a>
+        <a href="#home" class="nav-link active" data-tooltip="Home" aria-label="Home"><i class="las la-home"></i></a>
       </div>
       <div class="nav-item">
-        <a href="#about" class="nav-link" data-tooltip="About"><i class="lar la-user"></i></a>
+        <a href="#about" class="nav-link" data-tooltip="About" aria-label="About"><i class="lar la-user"></i></a>
       </div>
       <div class="nav-item">
-        <a href="#resume" class="nav-link" data-tooltip="Resume"><i class="las la-briefcase"></i></a>
+        <a href="#resume" class="nav-link" data-tooltip="Resume" aria-label="Resume & Experience"><i class="las la-briefcase"></i></a>
       </div>
       <div class="nav-item">
-        <a href="#services" class="nav-link" data-tooltip="Services"><i class="las la-stream"></i></a>
+        <a href="#services" class="nav-link" data-tooltip="Services" aria-label="Services"><i class="las la-stream"></i></a>
       </div>
       <div class="nav-item">
-        <a href="#skills" class="nav-link" data-tooltip="Skills"><i class="las la-shapes"></i></a>
+        <a href="#skills" class="nav-link" data-tooltip="Skills" aria-label="Skills & Stack"><i class="las la-shapes"></i></a>
       </div>
       <div class="nav-item">
-        <a href="#portfolio" class="nav-link" data-tooltip="Portfolio"><i class="las la-grip-vertical"></i></a>
+        <a href="#portfolio" class="nav-link" data-tooltip="Portfolio" aria-label="Portfolio Projects"><i class="las la-grip-vertical"></i></a>
       </div>
       <div class="nav-item">
-        <a href="#testimonials" class="nav-link" data-tooltip="Testimonials"><i class="lar la-comment"></i></a>
-      </div>
-      <div class="nav-item">
-        <a href="#contact" class="nav-link" data-tooltip="Contact"><i class="las la-envelope"></i></a>
+        <a href="#contact" class="nav-link" data-tooltip="Contact" aria-label="Contact Me"><i class="las la-envelope"></i></a>
       </div>
     </nav>
 
@@ -869,21 +866,26 @@
     <button id="switcher-toggle" class="switcher-toggle" aria-label="Theme Settings">
       <i class="las la-cog"></i>
     </button>
-    <div id="switcher-panel" class="switcher-panel">
+    <div id="switcher-panel" class="switcher-panel" role="region" aria-label="Theme Configuration">
       <div class="switcher-title">Appearance</div>
       <div class="mode-toggle">
-        <button id="mode-dark" class="mode-btn active"><i class="las la-moon"></i> Dark</button>
-        <button id="mode-light" class="mode-btn"><i class="las la-sun"></i> Light</button>
+        <button id="mode-dark" class="mode-btn active" type="button"><i class="las la-moon"></i> Dark</button>
+        <button id="mode-light" class="mode-btn" type="button"><i class="las la-sun"></i> Light</button>
       </div>
       <div class="switcher-title" style="margin-top: 15px;">Theme Accent Color</div>
-      <div class="color-options">
-        <span class="color-dot active" data-color="green" style="background-color: #28e98c;"
-          title="Neon Emerald"></span>
-        <span class="color-dot" data-color="blue" style="background-color: #3b82f6;" title="Electric Blue"></span>
-        <span class="color-dot" data-color="violet" style="background-color: #a855f7;" title="Radiant Violet"></span>
-        <span class="color-dot" data-color="gold" style="background-color: #eab308;" title="Sun Gold"></span>
-        <span class="color-dot" data-color="rose" style="background-color: #ff4757;" title="Coral Rose"></span>
-        <span class="color-dot" data-color="cyan" style="background-color: #00f2fe;" title="Vibrant Cyan"></span>
+      <div class="color-options" role="radiogroup" aria-label="Color Palette Selection">
+        <button type="button" class="color-dot active" data-color="green" style="background-color: #28e98c;"
+          title="Neon Emerald" aria-label="Neon Emerald theme"></button>
+        <button type="button" class="color-dot" data-color="blue" style="background-color: #3b82f6;" 
+          title="Electric Blue" aria-label="Electric Blue theme"></button>
+        <button type="button" class="color-dot" data-color="violet" style="background-color: #a855f7;" 
+          title="Radiant Violet" aria-label="Radiant Violet theme"></button>
+        <button type="button" class="color-dot" data-color="gold" style="background-color: #eab308;" 
+          title="Sun Gold" aria-label="Sun Gold theme"></button>
+        <button type="button" class="color-dot" data-color="rose" style="background-color: #ff4757;" 
+          title="Coral Rose" aria-label="Coral Rose theme"></button>
+        <button type="button" class="color-dot" data-color="cyan" style="background-color: #00f2fe;" 
+          title="Vibrant Cyan" aria-label="Vibrant Cyan theme"></button>
       </div>
     </div>
   </div>
@@ -912,7 +914,7 @@
 
         <!-- Technical Advantages Highlights -->
         <div class="section-intro" style="margin-top: 15px; margin-bottom: 10px;">
-          <div class="intro-badge"><i class="las la-bolt"></i> နည်းပညာ အားသာချက်များ (Technical Strengths)</div>
+          <div class="intro-badge"><i class="las la-bolt"></i> Technical Strengths</div>
         </div>
         <div class="advantages-cards-grid" id="modal-tech-advantages" style="margin-bottom: 10px;">
           <!-- Dynamically populated -->
@@ -920,7 +922,7 @@
 
         <!-- UI/UX Advantages Highlights -->
         <div class="section-intro" style="margin-top: 10px; margin-bottom: 10px;">
-          <div class="intro-badge"><i class="las la-palette"></i> UI/UX အားသာချက်များ (UI/UX Advantages)</div>
+          <div class="intro-badge"><i class="las la-palette"></i> UI/UX Advantages</div>
         </div>
         <div class="advantages-cards-grid" id="modal-uiux-advantages" style="margin-bottom: 10px;">
           <!-- Dynamically populated -->
@@ -930,7 +932,7 @@
       <div class="modal-footer-bar">
         <div class="modal-footer-left">
           <a href="#" id="modal-full-case-btn" class="action-btn primary-action" style="padding: 10px 20px; font-size: 0.85rem;">
-            <i class="las la-book-open"></i> <span>Full Case Study Page ဖွင့်ရန်</span>
+            <i class="las la-book-open"></i> <span>View Full Case Study</span>
           </a>
         </div>
         <div class="modal-footer-right" style="display: flex; gap: 8px;">

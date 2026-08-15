@@ -24,14 +24,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Color Palette Definitions (Hex & RGB)
+  // Color Palette Definitions (Hex & RGB & Accessible Light Mode Text)
   const colors = {
-    green: { hex: '#28e98c', rgb: '40, 233, 140', hover: '#21ce7b' },
-    blue: { hex: '#3b82f6', rgb: '59, 130, 246', hover: '#2563eb' },
-    violet: { hex: '#a855f7', rgb: '168, 85, 247', hover: '#9333ea' },
-    gold: { hex: '#eab308', rgb: '234, 179, 8', hover: '#ca8a04' },
-    rose: { hex: '#ff4757', rgb: '255, 71, 87', hover: '#ff3043' },
-    cyan: { hex: '#00f2fe', rgb: '0, 242, 254', hover: '#00c6ff' }
+    green:  { hex: '#28e98c', rgb: '40, 233, 140', hover: '#21ce7b', lightText: '#047857' },
+    blue:   { hex: '#3b82f6', rgb: '59, 130, 246', hover: '#2563eb', lightText: '#1d4ed8' },
+    violet: { hex: '#a855f7', rgb: '168, 85, 247', hover: '#9333ea', lightText: '#7e22ce' },
+    gold:   { hex: '#eab308', rgb: '234, 179, 8', hover: '#ca8a04', lightText: '#b45309' },
+    rose:   { hex: '#ff4757', rgb: '255, 71, 87', hover: '#ff3043', lightText: '#be123c' },
+    cyan:   { hex: '#00f2fe', rgb: '0, 242, 254', hover: '#00c6ff', lightText: '#0369a1' }
   };
 
   function setThemeColor(colorKey) {
@@ -39,6 +39,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.documentElement.style.setProperty('--primary-color', selected.hex);
     document.documentElement.style.setProperty('--primary-rgb', selected.rgb);
     document.documentElement.style.setProperty('--primary-hover', selected.hover);
+    document.documentElement.style.setProperty('--primary-text-dark', selected.hex);
+    document.documentElement.style.setProperty('--primary-text-light', selected.lightText);
 
     // Save in localStorage
     localStorage.setItem('zinoo_portfolio_theme', colorKey);
@@ -119,43 +121,85 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* --------------------------------------------------------------------------
-     4. ANIMATED COUNTER STATISTICS ON SCROLL
+     4. ANIMATED COUNTER STATISTICS (Reliable rAF with duration cap & fallback)
      -------------------------------------------------------------------------- */
   const statNumbers = document.querySelectorAll('.stat-num');
-  let animatedStats = false;
+  const statsSection = document.querySelector('.stats-grid');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  function animateCounters() {
-    const statsSection = document.querySelector('.stats-grid');
-    if (!statsSection) return;
-
-    const rect = statsSection.getBoundingClientRect();
-    const windowHeight = window.innerHeight || document.documentElement.clientHeight;
-
-    if (rect.top <= windowHeight && rect.bottom >= 0 && !animatedStats) {
-      animatedStats = true;
-      statNumbers.forEach(stat => {
-        const target = parseInt(stat.getAttribute('data-count'), 10);
-        if (isNaN(target)) return;
-        let current = 0;
-        const increment = Math.max(1, Math.ceil(target / 25));
-        const timer = setInterval(() => {
-          current += increment;
-          if (current >= target) {
-            stat.textContent = target + '+';
-            clearInterval(timer);
-          } else {
-            stat.textContent = current + '+';
-          }
-        }, 40);
-      });
-    }
+  function setFinalCounterValues() {
+    statNumbers.forEach(stat => {
+      const target = stat.getAttribute('data-count');
+      if (target) {
+        stat.textContent = target + '+';
+      }
+    });
   }
 
-  window.addEventListener('scroll', animateCounters);
-  window.addEventListener('resize', animateCounters);
-  setTimeout(animateCounters, 100);
-  setTimeout(animateCounters, 600);
-  animateCounters();
+  function startCounterAnimation() {
+    if (prefersReducedMotion && prefersReducedMotion.matches) {
+      setFinalCounterValues();
+      return;
+    }
+
+    statNumbers.forEach(stat => {
+      const target = parseInt(stat.getAttribute('data-count'), 10);
+      if (isNaN(target)) return;
+
+      const duration = 750; // ms
+      const startTime = performance.now();
+      let frameId;
+
+      function update(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        // easeOutQuad curve for smooth finish
+        const easeProgress = 1 - (1 - progress) * (1 - progress);
+        const currentVal = Math.round(target * easeProgress);
+
+        stat.textContent = currentVal + '+';
+
+        if (progress < 1) {
+          frameId = requestAnimationFrame(update);
+        } else {
+          stat.textContent = target + '+';
+        }
+      }
+
+      frameId = requestAnimationFrame(update);
+
+      // Fallback timeout guarantees target value is rendered even if browser throttles rAF
+      setTimeout(() => {
+        if (frameId) cancelAnimationFrame(frameId);
+        stat.textContent = target + '+';
+      }, duration + 100);
+    });
+  }
+
+  if (statsSection && 'IntersectionObserver' in window) {
+    let animated = false;
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !animated) {
+          animated = true;
+          startCounterAnimation();
+          statsObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.15 });
+
+    statsObserver.observe(statsSection);
+
+    // Guaranteed fallback: If observer hasn't fired in 1.2s (e.g. headless snapshot / crawler)
+    setTimeout(() => {
+      if (!animated) {
+        animated = true;
+        setFinalCounterValues();
+      }
+    }, 1200);
+  } else {
+    setFinalCounterValues();
+  }
 
   /* --------------------------------------------------------------------------
      5. CONTACT FORM — Formspree Real Integration
@@ -323,7 +367,6 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="card-icon-box"><i class="${adv.icon || 'las la-bolt'}"></i></div>
             <div class="card-titles">
               <h4 class="card-title-en" style="font-size: 0.95rem;">${adv.title}</h4>
-              <span class="card-title-mm" style="font-size: 0.78rem;">${adv.titleMm || ''}</span>
             </div>
           </div>
           <p class="card-desc-en" style="font-size: 0.82rem; margin-top: 4px;">${adv.desc}</p>
@@ -340,7 +383,6 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="card-icon-box"><i class="${adv.icon || 'las la-palette'}"></i></div>
             <div class="card-titles">
               <h4 class="card-title-en" style="font-size: 0.95rem;">${adv.title}</h4>
-              <span class="card-title-mm" style="font-size: 0.78rem;">${adv.titleMm || ''}</span>
             </div>
           </div>
           <p class="card-desc-en" style="font-size: 0.82rem; margin-top: 4px;">${adv.desc}</p>

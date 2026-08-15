@@ -37,66 +37,50 @@ const PROJECTS_DATA = {
       architecture: ["Decoupled Frontend/Backend", "Multi-Tenant Isolation", "Role-Based Access Control (RBAC)", "Event-Driven Queues"]
     },
 
-    // Technical Advantages (နည်းပညာဆိုင်ရာ အားသာချက်များ)
+    // Technical Advantages 
     technicalAdvantages: [
       {
         title: "Decoupled Architecture with Next.js 15 & Laravel 11",
-        titleMm: "Next.js 15 နှင့် Laravel 11 ခွဲထုတ်တည်ဆောက်ထားသော Decoupled Architecture",
         desc: "Combines React Server Components (RSC) and client-side streaming for sub-second UI rendering with Laravel 11's robust, secure, and battle-tested transactional REST API backend.",
-        descMm: "UI ပိုင်းအတွက် Next.js 15 RSC ဖြင့် အလွန်မြန်ဆန်သော Render speed ရရှိစေပြီး Backend တွင် Transactional integrity မြင့်မားသော Laravel 11 API ကို Decoupled ချိတ်ဆက်ထားပါသည်။",
         icon: "las la-cubes"
       },
       {
         title: "Partitioned MySQL & Multi-Tier Redis Caching",
-        titleMm: "Database Partitioning နှင့် Multi-Tier Redis Caching စနစ်",
         desc: "High-volume tables (General Ledger vouchers, Audit logs, Inventory movements) use range partitioning by fiscal year/month. Frequently accessed master records and exchange rates are cached in Redis with sub-millisecond invalidation pipelines.",
-        descMm: "Audit log များနှင့် Ledger စာရင်းအမြောက်အများကို Fiscal year အလိုက် MySQL Partitioning ပြုလုပ်ထားပြီး Master data များကို Redis Caching ဖြင့် Latency < 25ms အတွင်း ထိန်းထားပါသည်။",
         icon: "las la-database"
       },
       {
         title: "ACID Transaction Locks & Concurrency Control",
-        titleMm: "ACID Transaction Isolation နှင့် Concurrency Lock စနစ်",
         desc: "Pessimistic and optimistic locking mechanisms prevent race conditions and duplicate allocations during simultaneous multi-warehouse stock fulfillment and balance deductions.",
-        descMm: "ဂိုဒေါင်အများအပြားမှ ပစ္စည်းထုတ်ယူမှုနှင့် ငွေစာရင်းရှင်းတမ်းများ တပြိုင်နက်ဖြစ်ပွားရာတွင် Balance မလွဲချော်စေရန် ACID Locking logic ဖြင့် တိကျစွာ ထိန်းချုပ်ထားပါသည်။",
         icon: "las la-shield-alt"
       },
       {
         title: "Event-Driven Approval Workflows & Async Queues",
-        titleMm: "Event-Driven Dynamic Approval Workflows နှင့် Background Queues",
         desc: "Configurable multi-tier authorization hierarchy (e.g., Department Head -> Finance Controller -> Managing Director) executed via state-machine pattern with Laravel Horizon queue workers processing notifications and ledger postings asynchronously.",
-        descMm: "ဌာနအလိုက် အဆင့်ဆင့် အတည်ပြုချက် (Approval Matrix) များကို Dynamic State Machine ဖြင့် တည်ဆောက်ထားပြီး Queue worker များဖြင့် နောက်ကွယ်မှ အလုပ်လုပ်စေပါသည်။",
         icon: "las la-network-wired"
       }
     ],
 
-    // UI/UX Advantages (UI/UX ဒီဇိုင်းဆိုင်ရာ အားသာချက်များ)
+    // UI/UX Advantages (UI/UX  )
     uiUxAdvantages: [
       {
         title: "High-Density Data Ergonomics with Virtual Scrolling",
-        titleMm: "အချက်အလက်သိပ်သည်းမှုမြင့်မားသော Data Grid နှင့် Virtual Scrolling",
         desc: "Optimized for accounting professionals who process hundreds of rows daily. Implements virtual scrolling for 10,000+ line vouchers without DOM bloat, customizable columns, and instant pinned totals.",
-        descMm: "စာရင်းအင်းသမားများအတွက် စာရင်းပေါင်း သောင်းနှင့်ချီရှိသော်လည်း DOM နှေးကွေးမှုမရှိဘဲ ချောမွေ့စွာ Scroll လုပ်နိုင်သော Virtualized Data Grid စနစ် ထည့်သွင်းထားပါသည်။",
         icon: "las la-table"
       },
       {
         title: "Keyboard-First Shortcuts & Command Palette (Ctrl+K)",
-        titleMm: "Keyboard-First Shortcuts နှင့် အမြန်ရှာဖွေနိုင်သော Command Palette (Ctrl+K)",
         desc: "Power users can navigate menus, trigger new vouchers, approve pending requests, and search customer records entirely via keyboard shortcuts without touching the mouse.",
-        descMm: "Mouse မကိုင်ဘဲ Keyboard တင်ဖြင့် စာရင်းအသစ်ဖွင့်ခြင်း၊ Approval ပေးခြင်း၊ Search လုပ်ခြင်းများကို Ctrl+K Command Palette ဖြင့် စက္ကန့်ပိုင်းအတွင်း ဆောင်ရွက်နိုင်ပါသည်။",
         icon: "las la-keyboard"
       },
       {
         title: "Contextual Drawers & Non-Blocking Side-Sheets",
-        titleMm: "Contextual Side-Sheet Drawers ဖြင့် အလုပ်မပြတ်သော လုပ်ငန်းစဉ်",
         desc: "Secondary lookups (supplier details, past purchase history, tax calculation breakdown) open in sleek sliding side drawers, preserving the user's primary form entry state.",
-        descMm: "မူလလုပ်ဆောင်နေသော စာရင်းသွင်းစာမျက်နှာ ပျောက်မသွားဘဲ ဘေးဘက်မှ Slide ထွက်လာသော Drawer များဖြင့် Supplier အချက်အလက်နှင့် မှတ်တမ်းများကို တပြိုင်နက် ကြည့်ရှုနိုင်ပါသည်။",
         icon: "las la-columns"
       },
       {
         title: "Low-Fatigue Dark Mode & High-Contrast Light Mode",
-        titleMm: "မျက်စိညောင်းညာမှု သက်သာစေသော Dark Mode နှင့် High-Contrast Light Mode",
         desc: "Engineered specifically for 8+ hour operational shifts. Uses calibrated contrast ratios (WCAG AAA compliant) that reduce eye fatigue in dark conditions while ensuring crystal clear sunlight visibility in light mode.",
-        descMm: "တစ်နေ့ ၈ နာရီကျော် အလုပ်လုပ်ရသော ဝန်ထမ်းများ မျက်စိမညောင်းစေရန် သက်တောင့်သက်သာရှိသော Eye-care Dark Mode နှင့် အလင်းအမှောင် ချိန်ညှိမှု ထည့်သွင်းထားပါသည်။",
         icon: "las la-adjust"
       }
     ],
@@ -144,30 +128,22 @@ const PROJECTS_DATA = {
     technicalAdvantages: [
       {
         title: "Sub-Second WebSocket Synchronization Across Terminals",
-        titleMm: "Terminal များအကြား WebSockets ဖြင့် Sub-Second Table Sync ပြုလုပ်ခြင်း",
         desc: "Table states (Available, Occupied, Paused, VIP, Cleaning), live timers, and bill accumulations synchronize instantly across cashier counters, floor waiter tablets, and manager dashboards via Redis Pub/Sub and WebSockets.",
-        descMm: "စားပွဲတစ်ခု စဖွင့်ခြင်း၊ အချိန်ရပ်နားခြင်း သို့မဟုတ် အစားအသောက် မှာယူခြင်းများကို Cashier, Waiter Tablet နှင့် Manager Dashboard များတွင် ၁ စက္ကန့်မပြည့်မီ Real-time ပြိုင်တူ သိရှိစေပါသည်။",
         icon: "las la-bolt"
       },
       {
         title: "Precision Tiered Hourly Billing Algorithm",
-        titleMm: "အချိန်ပိုင်းအလိုက် နှုန်းထားခွဲခြားတွက်ချက်နိုင်သော Tiered Billing Algorithm",
         desc: "Computes fees down to the second, dynamically transitioning between Peak/Off-Peak hourly rates, VIP membership discounts, table type premiums (e.g. Snooker vs French Billiards vs Pool), and minimum spend rules without manual staff intervention.",
-        descMm: "သာမန်အချိန်နှင့် လူစည်ကားချိန် (Peak Hours) နှုန်းထားများ၊ Member လျှော့စျေးများနှင့် စားပွဲအမျိုးအစားအလိုက် ကျသင့်ငွေများကို စက္ကန့်အလိုက် အလိုအလျောက် တိကျစွာ တွက်ချက်ပေးပါသည်။",
         icon: "las la-calculator"
       },
       {
         title: "Offline-Resilient POS Architecture",
-        titleMm: "အင်တာနက်ပြတ်တောက်သော်လည်း အလုပ်မပျက်သော Offline-Resilient POS စနစ်",
         desc: "Leverages browser IndexedDB caching so cashiers can continue taking orders and printing receipts even if the network drops temporarily, automatically syncing and reconciling when connectivity restores.",
-        descMm: "လိုင်းကျသွားပါကလည်း IndexedDB ဖြင့် POS Order များ ပုံမှန်ရိုက်ကူးနိုင်ပြီး အင်တာနက်ပြန်ရပါက Server သို့ Auto Sync ပြုလုပ်ပေးပါသည်။",
         icon: "las la-wifi"
       },
       {
         title: "Native Hardware ESC/POS Thermal Printing & Scanner Hook",
-        titleMm: "Thermal Printer နှင့် Barcode Scanner များကို Native ချိတ်ဆက်မှု",
         desc: "Direct USB/Network thermal receipt printer communication using raw ESC/POS commands for instant bill printing and direct barcode scanner event listeners for rapid snack/drink billing.",
-        descMm: "ဘောင်ချာ အမြန်ထုတ်ပေးနိုင်ရန် ESC/POS Protocol ဖြင့် Thermal Printer သို့ တိုက်ရိုက် Print ပို့ပေးပြီး Barcode Scanner ဖြင့် အစားအသောက် စာရင်းသွင်းနိုင်ပါသည်။",
         icon: "las la-print"
       }
     ],
@@ -175,30 +151,22 @@ const PROJECTS_DATA = {
     uiUxAdvantages: [
       {
         title: "Visual Interactive Table Floorplan & Status Matrix",
-        titleMm: "စားပွဲအနေအထားများကို Visual ကြည့်ရှုနိုင်သော Live Floorplan Matrix",
         desc: "A high-visibility graphical bird's-eye layout of the club floor. Tables display glowing color-coded borders (Green for Free, Blue for Occupied, Orange for Warning, Red for Extended), active timers, and live running bills at a glance.",
-        descMm: "ကလပ်တစ်ခုလုံးရှိ စားပွဲများအား ကစားနေဆဲ၊ အားလပ်နေ၊ သန့်ရှင်းရေးလုပ်နေ စသည့် အခြေအနေများကို အရောင်ခွဲခြားကာ အချိန်နှင့်တကွ မျက်စိတစ်ဆုံး မြင်သာစေသော Visual Layout ဖြစ်ပါသည်။",
         icon: "las la-th"
       },
       {
         title: "One-Touch Quick POS Order Overlay",
-        titleMm: "ထိတွေ့ရလွယ်ကူပြီး အမြန်မှာယူနိုင်သော Touch-Friendly Quick POS",
         desc: "Designed for fast bartender and waiter input on touchscreens. Features large tap targets, categorized visual food/beverage grids, quantity quick-steppers, and rapid kitchen order ticket (KOT) firing.",
-        descMm: "Tablet/Touchscreen များတွင် အလွယ်တကူ အသုံးပြုနိုင်ရန် ခလုတ်ကြီးကြီးများ၊ ပုံများနှင့် အစားအသောက်/အဖျော်ယမကာ အမြန်မှာယူနိုင်သော UI ပုံစံ ဖန်တီးထားပါသည်။",
         icon: "las la-mobile-alt"
       },
       {
         title: "One-Click Split, Merge & Transfer Bill Workflows",
-        titleMm: "ဘေလ်ခွဲခြင်း၊ စားပွဲပြောင်းခြင်းနှင့် စားပွဲပေါင်းခြင်းများကို ၁ ချက်နှိပ်ရုံဖြင့် ပြုလုပ်နိုင်ခြင်း",
         desc: "Players switching tables or splitting bills can be handled in 2 taps with instant visual calculation and split receipt previews, eliminating checkout friction during crowded night shifts.",
-        descMm: "ဧည့်သည်များ စားပွဲပြောင်းခြင်း (Transfer)၊ ဘေလ်ခွဲရှင်းခြင်း (Split) များကို အလွန်လွယ်ကူစွာ စက္ကန့်ပိုင်းအတွင်း ရှင်းလင်းပေးနိုင်ပါသည်။",
         icon: "las la-exchange-alt"
       },
       {
         title: "Visual Shift Handover & Real-Time Cash Drawer Telemetry",
-        titleMm: "အဆိုင်းပြောင်း Cash Drawer ရှင်းတမ်းနှင့် ဝင်ငွေ Dashboard",
         desc: "Cashiers can perform shift handovers with automated reconciliation between physical cash in drawer, POS digital payments, credit cards, and system recorded totals.",
-        descMm: "Cashier အဆိုင်းပြောင်းတိုင်း ငွေစာရင်းကွာဟမှုမရှိစေရန် Cash drawer နှင့် POS စနစ် စာရင်းကို အလိုအလျောက် ချိန်ကိုက်ပေးသော စနစ်ဖြစ်ပါသည်။",
         icon: "las la-cash-register"
       }
     ],
@@ -243,30 +211,22 @@ const PROJECTS_DATA = {
     technicalAdvantages: [
       {
         title: "14 Decoupled Domain Microservices via Binary gRPC",
-        titleMm: "Binary gRPC ဖြင့် အလွန်မြန်ဆန်စွာ ဆက်သွယ်သော NestJS Microservices ၁၄ ခု",
         desc: "Services (Auth, Catalog, Cart, Order, Payment, Shipping, Notification, Inventory, Recommendation, Fraud Detection, Vendor Portal, Analytics, Review, API Gateway) communicate via binary Protocol Buffers, cutting network overhead by up to 70%.",
-        descMm: "လုပ်ငန်းစဉ် ၁၄ ခုကို သီးခြားစီ ခွဲထုတ်ပြီး JSON အစား Binary gRPC Protobuf ဖြင့် ဆက်သွယ်ထားသဖြင့် သာမန် REST ထက် ၅ ဆ ပိုမိုမြန်ဆန်ပြီး Bandwidth အလွန်သက်သာပါသည်။",
         icon: "las la-network-wired"
       },
       {
         title: "Distributed Saga Pattern with Compensating Transactions",
-        titleMm: "Saga Pattern ဖြင့် Distributed Transactions များကို စိတ်ချရစေခြင်း",
         desc: "Eliminates dual-write inconsistencies during multi-service checkouts. If payment fails or stock allocation drops, BullMQ orchestrates automated compensating transactions to rollback reserved inventory and notify the customer.",
-        descMm: "ငွေချေမှု၊ ကုန်ပစ္စည်းလက်ကျန်ဖြတ်တောက်မှု စသည့် Service များအကြား အမှားအယွင်းဖြစ်ပါက Auto Rollback ပြုလုပ်ပေးသည့် Distributed Saga Pattern ဖြင့် Data Integrity ကို အပြည့်အဝ ထိန်းသိမ်းထားပါသည်။",
         icon: "las la-sync-alt"
       },
       {
         title: "Elasticsearch Faceted Search & Live Aggregation",
-        titleMm: "Elasticsearch ဖြင့် စက္ကန့်ပိုင်းအတွင်း ရှာဖွေနိုင်သော Faceted Search Engine",
         desc: "Indexed across millions of product SKUs with typo-tolerant fuzzy matching, multi-attribute filtering (brand, size, price, rating), and instant synonym expansion delivering query responses under 18ms.",
-        descMm: "ကုန်ပစ္စည်း သန်းနှင့်ချီရှိသော်လည်း စာလုံးပေါင်းမှားခြင်း၊ ဈေးနှုန်း/အမျိုးအစား အလိုက် Filter လုပ်ခြင်းများကို < 18ms အတွင်း ချက်ချင်း ရှာဖွေပေးနိုင်ပါသည်။",
         icon: "las la-search"
       },
       {
         title: "ML-Powered Real-Time Fraud & Velocity Detection",
-        titleMm: "ML အခြေခံ Real-Time Fraud Detection နှင့် လုံခြုံရေး စနစ်",
         desc: "Analyzes checkout velocity, IP geolocation anomalies, card token mismatch patterns, and order size deviations using an integrated scoring microservice before routing to payment gateways.",
-        descMm: "မသင်္ကာဖွယ် ငွေချေမှုများနှင့် Fraud အန္တရာယ်များကို Payment Gateway သို့ မရောက်မီ Machine Learning Scoring ဖြင့် ကြိုတင်စစ်ဆေး ကာကွယ်ပေးပါသည်။",
         icon: "las la-user-shield"
       }
     ],
@@ -274,30 +234,22 @@ const PROJECTS_DATA = {
     uiUxAdvantages: [
       {
         title: "Zero-Latency Instant Dynamic Filtering",
-        titleMm: "စာမျက်နှာ Reload မလိုဘဲ ချက်ချင်း Filter ပြုလုပ်နိုင်သော UI",
         desc: "Category, price slider, and brand filter changes update the product grid optimistically with smooth layout transitions, preserving URL state for instant sharing.",
-        descMm: "ဈေးနှုန်း၊ Brand နှင့် အရွယ်အစား ရွေးချယ်မှုတိုင်းအတွက် Page reload မလိုဘဲ အချိန်နှင့်တပြေးညီ ချောမွေ့စွာ ပြောင်းလဲပြသပေးပါသည်။",
         icon: "las la-filter"
       },
       {
         title: "3-Step Frictionless Accordion Checkout",
-        titleMm: "အဆင့် ၃ ဆင့်ဖြင့် အလွယ်တကူ ငွေချေနိုင်သော Seamless Checkout Flow",
         desc: "Streamlined single-page checkout flow with smart address autocomplete, saved card tokens, estimated delivery day badges, and real-time coupon validation.",
-        descMm: "ဝယ်ယူသူများ အလွယ်တကူ ငွေချေနိုင်စေရန် လိပ်စာ၊ ငွေချေနည်းနှင့် အတည်ပြုခြင်း အဆင့် ၃ ဆင့်ကို မျက်နှာပြင်တစ်ခုတည်းတွင် ရှင်းလင်းစွာ စီစဉ်ထားပါသည်။",
         icon: "las la-shopping-cart"
       },
       {
         title: "Multi-Tenant Vendor Portal Command Center",
-        titleMm: "ဆိုင်ရှင်များအတွက် သီးသန့် Multi-Tenant Vendor Portal Dashboard",
         desc: "Vendors get a dedicated interface with live sales graphs, inventory telemetry, batch product upload wizards, customer inquiry chats, and payout ledgers.",
-        descMm: "ဆိုင်ခန်းရှင်များ မိမိတို့ဆိုင်၏ အရောင်းစာရင်း၊ ပစ္စည်းလက်ကျန်နှင့် အမြတ်ငွေများကို သီးသန့် အလွယ်တကူ စီမံခန့်ခွဲနိုင်သော Vendor Dashboard ပါဝင်ပါသည်။",
         icon: "las la-store"
       },
       {
         title: "Delightful Micro-Interactions & Flying Cart Feedback",
-        titleMm: "ဆွဲဆောင်မှုရှိသော Micro-Interactions နှင့် Cart Animations",
         desc: "Features interactive add-to-cart fly animations, animated skeleton loaders to prevent layout shifts (CLS < 0.01), and non-intrusive toast notifications with undo actions.",
-        descMm: "ပစ္စည်းခြင်းထဲထည့်သည့်အခါ လှုပ်ရှားသက်ဝင်သော Animation များ၊ Skeleton Loading များဖြင့် အသုံးပြုသူကို စိတ်ကျေနပ်မှု အပြည့်အဝ ပေးစွမ်းပါသည်။",
         icon: "las la-magic"
       }
     ],
@@ -341,30 +293,22 @@ const PROJECTS_DATA = {
     technicalAdvantages: [
       {
         title: "Edge SSG & ISR Architecture for Global < 45ms Latency",
-        titleMm: "ကမ္ဘာအနှံ့ < 45ms ဖြင့် ပွင့်နိုင်သော Edge SSG & ISR စနစ်",
         desc: "All rich markdown modules, diagrams, and code snippets are statically pre-rendered and deployed across Vercel's worldwide Edge CDN, ensuring instantaneous load times regardless of geography.",
-        descMm: "စာမျက်နှာများကို Edge CDN များပေါ်တွင် Pre-render လုပ်ထားသောကြောင့် ကမ္ဘာ့မည်သည့်နေရာမှမဆို စက္ကန့်ပိုင်းအတွင်း လျင်မြန်စွာ ဖွင့်ဖတ်နိုင်ပါသည်။",
         icon: "las la-globe"
       },
       {
         title: "Real-Time KaTeX Mathematical Matrix Visualizer",
-        titleMm: "AI သင်္ချာဖော်မြူလာများကို တွက်ချက်ပြသပေးသော KaTeX Visualizer",
         desc: "Client-side KaTeX engine renders complex LoRA rank adaptation formulas ($W = W_0 + B \\times A$), attention scaling vectors, and token perplexity curves with zero layout shift.",
-        descMm: "AI ၏ ရှုပ်ထွေးသော သင်္ချာဖော်မြူလာများနှင့် Matrix တွက်ချက်မှုများကို Client ပေါ်တွင် တိုက်ရိုက် လှပစွာ တွက်ချက် ဖော်ပြပေးပါသည်။",
         icon: "las la-calculator"
       },
       {
         title: "Interactive Multi-Agent Graph Simulator",
-        titleMm: "Multi-Agent AI စနစ်များ၏ အလုပ်လုပ်ပုံကို စမ်းသပ်နိုင်သော Interactive Graph Simulator",
         desc: "Simulates Directed Acyclic Graph (DAG) task dispatching, agent-to-agent reflection loops, and state memory passing in real-time in the browser using Web Workers.",
-        descMm: "AI Agent အချင်းချင်း ဆက်သွယ်အလုပ်လုပ်ပုံ (Agentic Workflow) ကို Browser ထဲတွင် Web Workers ဖြင့် Live Simulator စမ်းသပ်နိုင်ပါသည်။",
         icon: "las la-project-diagram"
       },
       {
         title: "SEO-Optimized Semantic Markdown Engine with Structured Data",
-        titleMm: "SEO စွမ်းဆောင်ရည်မြင့်မားသော Semantic Markdown & JSON-LD",
         desc: "Comprehensive JSON-LD article schemas, semantic HTML5 headings, and OpenGraph social card generators ensure optimal Google search indexing for AI engineering terms.",
-        descMm: "AI နှင့် ပတ်သက်သော ရှာဖွေမှုများတွင် Google ၌ ထိပ်ဆုံးမှ တက်လာစေရန် Semantic HTML နှင့် JSON-LD Schema များကို စနစ်တကျ ထည့်သွင်းထားပါသည်။",
         icon: "las la-search"
       }
     ],
@@ -372,30 +316,22 @@ const PROJECTS_DATA = {
     uiUxAdvantages: [
       {
         title: "Cognitive Dark-First Design (WCAG AAA)",
-        titleMm: "စာဖတ်ရသက်သောင့်သက်သာရှိပြီး မျက်စိမညောင်းသော Dark-First Design",
         desc: "Carefully calibrated color palette with deep obsidian backgrounds, high-readability Fira Code monospace fonts, and syntax-highlighted code blocks designed for long hours of technical study.",
-        descMm: "ရှည်လျားသော နည်းပညာဆောင်းပါးများကို အချိန်အကြာကြီး ဖတ်ရှုရာတွင် မျက်စိမညောင်းစေရန် အကောင်းဆုံး Dark Theme စနစ်ဖြင့် ဒီဇိုင်းဆွဲထားပါသည်။",
         icon: "las la-moon"
       },
       {
         title: "Sticky Table of Contents with Reading Progress Indicator",
-        titleMm: "ဖတ်ရှုနေသည့် အခန်းကို အလွယ်တကူ သိရှိနိုင်သော Sticky TOC & Progress Bar",
         desc: "Smooth scroll tracking dynamically highlights the active subsection while a top linear progress bar informs the developer of their progress through the guide.",
-        descMm: "စာဖတ်နေစဉ် မည်သည့်အခန်းသို့ ရောက်ရှိနေသည်ကို ဘေးဘက် Sticky TOC နှင့် အပေါ်ဘက် Progress bar တို့ဖြင့် အမြဲတစေ ပြသပေးပါသည်။",
         icon: "las la-list-ol"
       },
       {
         title: "One-Click Multi-Language Code Snippet Copy & Tab Switcher",
-        titleMm: "Python / TypeScript / Bash ကုဒ်များကို ၁ ချက်နှိပ်ရုံဖြင့် ကူးယူနိုင်ခြင်း",
         desc: "Switch between Python (PyTorch/Transformers), TypeScript (LangChain/Vercel AI SDK), and Bash CLI commands seamlessly with visual feedback.",
-        descMm: "မိမိနှစ်သက်ရာ Programming Language (Python, TS, Shell) အလိုက် Code များကို Tab ပြောင်းဖတ်နိုင်ပြီး 1-Click Copy ကူးယူနိုင်ပါသည်။",
         icon: "las la-code"
       },
       {
         title: "Visual Architecture Flowcharts with Hover Zoom",
-        titleMm: "ရှင်းလင်းမြင်သာသော စနစ်တည်ဆောက်ပုံ Flowcharts များ",
         desc: "Crisp vector diagrams illustrating tokenization pipelines, KV caching memory flows, and data deduplication stages with interactive zoom on click.",
-        descMm: "LLM စနစ်များ၏ Data စီးဆင်းပုံများကို နားလည်ရလွယ်ကူစေသော Vector Diagrams များဖြင့် ထည့်သွင်းပြသထားပါသည်။",
         icon: "las la-sitemap"
       }
     ],
@@ -438,30 +374,22 @@ const PROJECTS_DATA = {
     technicalAdvantages: [
       {
         title: "Deterministic Client-Side Distributed System Simulation Engine",
-        titleMm: "Browser ထဲတွင် ကွန်ရက်အခြေအနေများကို တိကျစွာ စမ်းသပ်နိုင်သော Simulation Engine",
         desc: "Simulates network latency, packet loss, worker concurrency, and database replication lag with real-time throughput/bottleneck metric tracking.",
-        descMm: "Server များအကြား Data စီးဆင်းမှု၊ Network ကျပ်တည်းမှုနှင့် Replication Lag များကို Browser ထဲတွင် Live စမ်းသပ်လေ့လာနိုင်ပါသည်။",
         icon: "las la-cogs"
       },
       {
         title: "60 FPS Hardware-Accelerated SVG/Canvas Animation Layer",
-        titleMm: "၆၀ FPS ချောမွေ့စွာ ပြသနိုင်သော Canvas & SVG Animation",
         desc: "Renders hundreds of moving data packets, queue buffers, and node status pulses with smooth 60fps performance without draining CPU or memory.",
-        descMm: "Data Packet များ စီးဆင်းပုံကို CPU ဝန်မပိစေဘဲ ချောမွေ့သော 60fps Animation ဖြင့် သရုပ်ဖော်ပြသပေးပါသည်။",
         icon: "las la-tachometer-alt"
       },
       {
         title: "Modular Distributed Architecture Pattern Library",
-        titleMm: "နာမည်ကျော် Distributed Architecture Patterns များ စုစည်းမှု",
         desc: "Structured patterns covering CQRS, Event Sourcing, CAP Theorem trade-offs, Sharding Hash Rings, and Rate Limiters (Token Bucket vs Leaky Bucket).",
-        descMm: "ကမ္ဘာ့အဆင့်မီ System Design Patterns များကို သီအိုရီရော လက်တွေ့ပါ နှိုင်းယှဉ်လေ့လာနိုင်အောင် စုစည်းပေးထားပါသည်။",
         icon: "las la-sitemap"
       },
       {
         title: "Zero-Dependency Lightweight State Management",
-        titleMm: "ပေါ့ပါးမြန်ဆန်သော State Management စနစ်",
         desc: "Built with pure TypeScript deterministic reducers, ensuring instant simulation resets, pause/resume state tracking, and repeatable step execution.",
-        descMm: "Simulator ၏ အခြေအနေများကို အချိန်မရွေး ရပ်တန့်ခြင်း၊ ရှေ့တိုးနောက်ဆုတ် ပြုလုပ်ခြင်းများကို တိကျစွာ ထိန်းချုပ်နိုင်ပါသည်။",
         icon: "las la-code-branch"
       }
     ],
@@ -469,30 +397,22 @@ const PROJECTS_DATA = {
     uiUxAdvantages: [
       {
         title: "Step-by-Step Interactive Visual Debugger Controls",
-        titleMm: "Play, Pause, Step Next ဖြင့် တစ်ဆင့်ချင်း လေ့လာနိုင်သော Debugger UI",
         desc: "Engineers can play, pause, slow down, or step through architectural message flows one packet at a time to deeply understand system failure states.",
-        descMm: "Play, Pause, Slow-motion ခလုတ်များဖြင့် System တစ်ခုချင်းစီ၏ အလုပ်လုပ်ပုံကို အသေးစိတ် တစ်ဆင့်ချင်း စိတ်ကြိုက် စမ်းသပ်နိုင်ပါသည်။",
         icon: "las la-play-circle"
       },
       {
         title: "Live Parameter Tuning Sliders with Instant Metric Feedback",
-        titleMm: "Parameter များကို အချိန်နှင့်တပြေးညီ ပြောင်းလဲစမ်းသပ်နိုင်သော Sliders",
         desc: "Drag sliders to increase traffic from 1,000 to 1,000,000 req/s, adjust cache TTL, or add database replicas, and watch how system bottlenecks shift dynamically.",
-        descMm: "Traffic ပမာဏ၊ Cache သက်တမ်းနှင့် Server အရေအတွက်တို့ကို Slider ဆွဲ၍ ချက်ချင်း ပြောင်းလဲပြီး System ခံနိုင်ရည်ကို စမ်းသပ်နိုင်ပါသည်။",
         icon: "las la-sliders-h"
       },
       {
         title: "Monolith vs Microservices Side-by-Side Trade-off Visualizer",
-        titleMm: "Monolith နှင့် Microservices အားသာချက်/အားနည်းချက် နှိုင်းယှဉ်ပြသမှု",
         desc: "Visual comparative matrices showing latency, maintenance complexity, deployment velocity, and cost trade-offs between architectural paradigms.",
-        descMm: "စနစ်နှစ်ခု၏ ကုန်ကျစရိတ်၊ ရှုပ်ထွေးမှုနှင့် စွမ်းဆောင်ရည် ကွာခြားချက်များကို ဇယားများဖြင့် မျက်ဝါးထင်ထင် နှိုင်းယှဉ်ပြသထားပါသည်။",
         icon: "las la-balance-scale"
       },
       {
         title: "Clean Modern Blueprint Aesthetic",
-        titleMm: "အင်ဂျင်နီယာဆန်ပြီး သပ်ရပ်လှပသော Blueprint ဒီဇိုင်း",
         desc: "Designed with an engineering blueprint motif featuring grid overlays, neon trace paths, and high-legibility tech typography.",
-        descMm: "System Architect များ သဘောကျစေမည့် နည်းပညာဆန်ဆန် Blueprint Grid ဒီဇိုင်းနှင့် Neon Highlights များဖြင့် တန်ဆာဆင်ထားပါသည်။",
         icon: "las la-drafting-compass"
       }
     ],
@@ -535,30 +455,22 @@ const PROJECTS_DATA = {
     technicalAdvantages: [
       {
         title: "In-Browser Protobuf AST Compiler & Validator",
-        titleMm: "Browser ထဲတွင် Protobuf Syntax ကို စစ်ဆေးပေးသော AST Compiler",
         desc: "Parses `.proto` files in real-time, validating syntax errors, missing package declarations, and mismatched field types instantly without requiring server roundtrips.",
-        descMm: "Server သို့ ပို့စရာမလိုဘဲ Browser ထဲတွင် `.proto` ဖိုင်များကို အချိန်နှင့်တပြေးညီ Parse လုပ်ပြီး Syntax အမှားများကို ချက်ချင်း ထောက်ပြပေးပါသည်။",
         icon: "las la-terminal"
       },
       {
         title: "Dynamic Form Generator from Protobuf RPC Definitions",
-        titleMm: "Protobuf သတ်မှတ်ချက်မှ Form Input များကို အလိုအလျောက် ထုတ်ပေးခြင်း",
         desc: "Inspects RPC request message schemas and automatically builds intuitive input forms for complex nested messages, repeated arrays, and enum dropdowns.",
-        descMm: "RPC method ရွေးလိုက်ရုံဖြင့် လိုအပ်သော Parameter များကို ထည့်သွင်းနိုင်သည့် Input Form များကို Auto Generate လုပ်ပေးပါသည်။",
         icon: "las la-edit"
       },
       {
         title: "Support for All 4 gRPC Streaming Patterns",
-        titleMm: "gRPC Streaming ပုံစံ ၄ မျိုးလုံးကို စမ်းသပ်နိုင်ခြင်း",
         desc: "Simulates Unary RPC, Server Streaming, Client Streaming, and Bidirectional Streaming calls with visual message frame logs and packet timeline inspectors.",
-        descMm: "Unary သာမက Server Streaming, Client Streaming နှင့် Bidirectional Streaming များကို Frame အလိုက် မျက်ဝါးထင်ထင် စမ်းသပ်နိုင်ပါသည်။",
         icon: "las la-stream"
       },
       {
         title: "Polyglot Client Code Generator",
-        titleMm: "Language မျိုးစုံအတွက် Client Code အလွယ်တကူ ထုတ်ယူနိုင်ခြင်း",
         desc: "Generates production-ready gRPC client boilerplates in Go, TypeScript/Node.js, Python, Java, C#, and Rust with proper error handling and metadata headers.",
-        descMm: "Go, TypeScript, Python စသည့် Programming Languages ၆ မျိုးအတွက် Client Code များကို 1-Click ဖြင့် အသင့်ထုတ်ယူ အသုံးပြုနိုင်ပါသည်။",
         icon: "las la-file-code"
       }
     ],
@@ -566,30 +478,22 @@ const PROJECTS_DATA = {
     uiUxAdvantages: [
       {
         title: "Dual-Pane Professional Studio Workspace",
-        titleMm: "ဘယ်/ညာ ခွဲခြားထားသော Professional Studio Workspace",
         desc: "Left side features a Monaco code editor with syntax highlighting for `.proto` definitions; right side hosts the interactive invocation panel, response payload viewer, and latency charts.",
-        descMm: "ဘယ်ဘက်တွင် Proto Editor နှင့် ညာဘက်တွင် Live API Tester ကို စနစ်တကျ ယှဉ်တွဲပြသထားသောကြောင့် အလုပ်လုပ်ရ အလွန်သွက်လက်စေပါသည်။",
         icon: "las la-columns"
       },
       {
         title: "JSON / Protobuf Raw Hex Switcher",
-        titleMm: "JSON နှင့် Raw Binary ကြည့်ရှုနိုင်သော Data View Switcher",
         desc: "Inspect payloads in formatted JSON or inspect the actual binary wire representation to understand byte-level serialization efficiency.",
-        descMm: "Response ရလဒ်များကို လူဖတ်ရလွယ်ကူသော JSON ဖြင့်သော်လည်းကောင်း၊ Binary Wire Format ဖြင့်သော်လည်းကောင်း စိတ်ကြိုက် ပြောင်းလဲကြည့်ရှုနိုင်ပါသည်။",
         icon: "las la-eye"
       },
       {
         title: "History & Collection Presets Management",
-        titleMm: "စမ်းသပ်ခဲ့သော API Call မှတ်တမ်းများကို သိမ်းဆည်းနိုင်ခြင်း",
         desc: "Save frequently used RPC calls into organized collections and recall past request payloads from local history with one click.",
-        descMm: "စမ်းသပ်ထားသော Request များကို Collections အလိုက် သိမ်းဆည်းပြီး ပြန်လည်အသုံးပြုနိုင်ပါသည်။",
         icon: "las la-history"
       },
       {
         title: "cURL & gRPCurl CLI Export Integration",
-        titleMm: "gRPCurl CLI Commands များကို ချက်ချင်း Export ထုတ်နိုင်ခြင်း",
         desc: "Export active payloads into copy-pasteable `grpcurl` commands with all metadata headers pre-formatted for terminal debugging.",
-        descMm: "Terminal တွင် တိုက်ရိုက် run နိုင်သော `grpcurl` CLI command များကို အသင့် Generate လုပ်ပေးပါသည်။",
         icon: "las la-terminal"
       }
     ],
@@ -632,30 +536,22 @@ const PROJECTS_DATA = {
     technicalAdvantages: [
       {
         title: "Sub-30ms Global Edge Caching with Brotli Compression",
-        titleMm: "ကမ္ဘာအနှံ့ < 30ms ဖြင့် မြန်ဆန်သော Edge Cache & Brotli Compression",
         desc: "Utilizes HTTP Cache-Control `s-maxage=86400, stale-while-revalidate=604800` headers across edge servers, delivering instant responses with minimal origin hits.",
-        descMm: "ကမ္ဘာ့ Edge Server များတွင် Cache သိမ်းဆည်းထားပြီး Brotli Compression ဖြင့် ချုံ့ထားသောကြောင့် ကမ္ဘာအနှံ့ Latency < 30ms ဖြင့် အလွန်မြန်ဆန်ပါသည်။",
         icon: "las la-bolt"
       },
       {
         title: "Granular Field Filtering Query Parameter Engine",
-        titleMm: "မိမိလိုချင်သော Field များကိုသာ ရွေးထုတ်နိုင်သော Query Engine",
         desc: "Supports `?fields=name,capital,currencies,population` to strip unnecessary JSON payload data, reducing network transfer sizes by up to 90% for mobile clients.",
-        descMm: "`?fields=` parameter ဖြင့် မိမိအသုံးပြုလိုသော Data ကိုသာ သီးသန့် ရွေးထုတ်နိုင်သဖြင့် Mobile App များအတွက် Data ပမာဏ ၉၀% အထိ သက်သာစေပါသည်။",
         icon: "las la-filter"
       },
       {
         title: "Fuzzy Multi-Attribute Search & GeoJSON Coordinates",
-        titleMm: "နာမည်၊ မြို့တော်၊ ငွေကြေးအလိုက် အမြန်ရှာနိုင်သော Search စနစ်",
         desc: "Instant search matching country common names, official names, ISO 3166-1 alpha-2/alpha-3 codes, capital cities, and calling codes.",
-        descMm: "နိုင်ငံအမည်၊ နိုင်ငံကုဒ်၊ မြို့တော် သို့မဟုတ် အသုံးပြုသော ငွေကြေးဖြင့် လျင်မြန်စွာ ရှာဖွေနိုင်ပါသည်။",
         icon: "las la-search"
       },
       {
         title: "Zero-Downtime Static Dataset Compilation",
-        titleMm: "အမြဲတမ်း အသုံးပြုနိုင်သော High-Availability Dataset",
         desc: "Compiled statically at build time with automated schema validation tests to ensure zero null-pointer exceptions in consuming applications.",
-        descMm: "Data အချက်အလက်များ တိကျမှန်ကန်စေရန် Build time တွင် Schema စစ်ဆေးပြီး အမြဲတမ်း အသုံးပြုနိုင်အောင် တည်ဆောက်ထားပါသည်။",
         icon: "las la-shield-alt"
       }
     ],
@@ -663,30 +559,22 @@ const PROJECTS_DATA = {
     uiUxAdvantages: [
       {
         title: "Interactive World Map with Instant Vector Highlighting",
-        titleMm: "Hover လုပ်ရုံဖြင့် နိုင်ငံအချက်အလက်များကို ပြသပေးသော Interactive Map",
         desc: "Hovering over interactive vector country shapes highlights geographical borders and opens an instant statistical card with flag, capital, and population.",
-        descMm: "မြေပုံပေါ်တွင် နိုင်ငံများကို Mouse တင်ရုံဖြင့် မြို့တော်၊ လူဦးရေနှင့် အလံတို့ကို ချက်ချင်း ကြည့်ရှုနိုင်ပါသည်။",
         icon: "las la-globe-americas"
       },
       {
         title: "Live Interactive API Request Builder & Response Formatter",
-        titleMm: "Code ရေးစရာမလိုဘဲ API ကို စမ်းသပ်နိုင်သော Live API Builder",
-        desc: "Developers can toggle endpoint filters with checkboxes and see real-time syntax-highlighted JSON responses alongside instant copyable `fetch()` and `cURL` snippets.",
-        descMm: "Endpoint များကို Checkbox ဖြင့် ရွေးချယ်စမ်းသပ်နိုင်ပြီး `fetch()` နှင့် `cURL` ကုဒ်များကို 1-Click ဖြင့် အလွယ်တကူ Copy ကူးယူနိုင်ပါသည်။",
+        desc: "Developers can toggle endpoint filters with checkboxes and see real-time syntax-highlighted JSON responses alongside instant copyable `fetch` and `cURL` snippets.",
         icon: "las la-terminal"
       },
       {
         title: "Instant Multi-Filter Sidebar with Continent Badges",
-        titleMm: "တိုက်ကြီးများအလိုက် အလွယ်တကူ ခွဲခြားကြည့်ရှုနိုင်သော Sidebar",
         desc: "Filter by Africa, Americas, Asia, Europe, and Oceania with instant counts and flag icons without full-page reloads.",
-        descMm: "အာရှ၊ ဥရောပ၊ အာဖရိက စသည့် တိုက်ကြီးများအလိုက် တစ်ချက်နှိပ်ရုံဖြင့် ချက်ချင်း စစ်ထုတ်ကြည့်ရှုနိုင်ပါသည်။",
         icon: "las la-th-large"
       },
       {
         title: "Responsive Clean Visual Cards with Flag SVGs",
-        titleMm: "ကြည်လင်ပြတ်သားသော Vector Flag SVGs နှင့် သပ်ရပ်သော Card UI",
         desc: "High-resolution SVG flag rendering ensures crisp visual display on Retina screens alongside population bar indicators.",
-        descMm: "Retina မျက်နှာပြင်များပေါ်တွင်ပါ ဝါးမသွားသော Vector အလံပုံများနှင့် သပ်ရပ်လှပသော Card Layout ဖြင့် ဖန်တီးထားပါသည်။",
         icon: "las la-flag"
       }
     ],
@@ -729,30 +617,22 @@ const PROJECTS_DATA = {
     technicalAdvantages: [
       {
         title: "Client-Side GraphQL SDL AST Parser & Introspection Engine",
-        titleMm: "GraphQL Schema များကို Browser ထဲတွင် Parse လုပ်ပေးသော AST Engine",
         desc: "Parses raw GraphQL schema strings or live endpoint introspection JSON into structured type definitions, relationships, directives, and scalar types entirely in the browser.",
-        descMm: "GraphQL Schema (.graphql) ဖိုင်များကို Browser ထဲတွင် တိုက်ရိုက်ဖတ်ရှုပြီး Type များ၊ ချိတ်ဆက်မှုများကို ဖော်ထုတ်ပေးပါသည်။",
         icon: "las la-project-diagram"
       },
       {
         title: "Force-Directed Relational Graph Layout Algorithm",
-        titleMm: "D3 Force Simulation ဖြင့် Type ချိတ်ဆက်မှုများကို ကွန်ရက်သဖွယ် ပြသခြင်း",
         desc: "Renders schema types and query relationships as an interactive force-directed node network with spring physics, collision detection, and zoom/pan viewport navigation.",
-        descMm: "Database/API Entity များ အချင်းချင်း မည်သို့ ချိတ်ဆက်ထားသည်ကို D3 Physics Simulation ဖြင့် အပြန်အလှန် လှုပ်ရှားနိုင်သော Node Network အဖြစ် ပြသပေးပါသည်။",
         icon: "las la-sitemap"
       },
       {
         title: "Point-and-Click Visual Query & Mutation Generator",
-        titleMm: "Click နှိပ်ရုံဖြင့် GraphQL Query နှင့် Mutation များကို အလိုအလျောက် ရေးသားပေးခြင်း",
         desc: "Clicking on schema fields dynamically generates syntactically valid GraphQL queries with proper variable declarations, nested selections, and fragment arguments.",
-        descMm: "လိုချင်သော Field များကို Checkbox နှိပ်လိုက်ရုံဖြင့် တိကျမှန်ကန်သော GraphQL Query များကို Monaco Editor ထဲသို့ အလိုအလျောက် ရေးပေးပါသည်။",
         icon: "las la-mouse-pointer"
       },
       {
         title: "Real-Time Query Complexity & Depth Analyzer",
-        titleMm: "Query ရှုပ်ထွေးမှုနှင့် Depth ကို ကြိုတင်စစ်ဆေးပေးသော Analyzer",
         desc: "Evaluates query depth and circular reference risks before executing, preventing denial-of-service (DoS) attacks on backend GraphQL resolvers.",
-        descMm: "Backend Server များ ဝန်ပိမသွားစေရန် Query ၏ Depth နှင့် ကုန်ကျစရိတ်ကို ကြိုတင်တွက်ချက် သတိပေးပေးပါသည်။",
         icon: "las la-tachometer-alt"
       }
     ],
@@ -760,30 +640,22 @@ const PROJECTS_DATA = {
     uiUxAdvantages: [
       {
         title: "Interactive Pannable & Zoomable Schema Node Map",
-        titleMm: "Zoom ဆွဲနိုင်၊ ရွှေ့နိုင်သော Schema Node Map",
         desc: "Engineers can drag nodes, pin critical entities, search specific types, and filter root Query/Mutation/Subscription branches effortlessly.",
-        descMm: "Node များကို ဆွဲရွှေ့ခြင်း၊ အရေးကြီးသော Entity များကို Pin ထောက်ထားခြင်းနှင့် Zoom ဆွဲကြည့်ရှုခြင်းများ ပြုလုပ်နိုင်ပါသည်။",
         icon: "las la-expand-arrows-alt"
       },
       {
         title: "Type Inspector Sidebar with Deprecation Notices",
-        titleMm: "Type အသေးစိတ်နှင့် Deprecated ဖြစ်မှုများကို ပြသပေးသော Drawer",
         desc: "Clicking any node reveals a detailed inspector showing field descriptions, arguments, return types, and `@deprecated` tags.",
-        descMm: "Type တစ်ခုချင်းစီ၏ Field များ၊ Description များနှင့် သတိပေးချက်များကို ရှင်းလင်းစွာ ကြည့်ရှုနိုင်သော Sidebar ဖြစ်ပါသည်။",
         icon: "las la-info-circle"
       },
       {
         title: "Monaco GraphQL Playground with Live Autocomplete",
-        titleMm: "Intelligent Autocomplete ပါဝင်သော Monaco GraphQL Playground",
         desc: "Industry-standard code editor with auto-formatting, bracket matching, schema-aware auto-completion, and real-time syntax error markers.",
-        descMm: "VS Code ကဲ့သို့ အစွမ်းထက်သော Monaco Editor ဖြင့် Query ရေးသားရာတွင် Autocomplete နှင့် Syntax highlighting အပြည့်အဝ ရရှိစေပါသည်။",
         icon: "las la-code"
       },
       {
         title: "One-Click Query & Mock Response Sharing",
-        titleMm: "Query များနှင့် Schema များကို အလွယ်တကူ မျှဝေနိုင်ခြင်း",
         desc: "Generates compressed shareable URLs encoding the current schema and query state, allowing teams to collaborate on schema designs instantly.",
-        descMm: "မိမိရေးဆွဲထားသော Schema နှင့် Query များကို URL အဖြစ် 1-Click ဖြင့် အခြားသူများသို့ ချက်ချင်း Share နိုင်ပါသည်။",
         icon: "las la-share-alt"
       }
     ],
@@ -826,30 +698,22 @@ const PROJECTS_DATA = {
     technicalAdvantages: [
       {
         title: "Standardized 6-Pillar PRD Engineering Specification Architecture",
-        titleMm: "စံသတ်မှတ်ချက်ပြည့်မီသော ၆ ပိုင်းပါ Product Specification Architecture",
         desc: "Enforces a structured framework: Problem Statement & Value Proposition, User Personas & Edge Cases, Functional Requirements, Non-Functional Requirements (NFR), Architecture Schemas, and Acceptance Criteria (DoD).",
-        descMm: "Software တည်ဆောက်ရာတွင် လိုအပ်သော ပြဿနာဖြေရှင်းချက်၊ Functional/Non-Functional လိုအပ်ချက်များနှင့် စံနှုန်းများကို စနစ်တကျ ရေးသားနိုင်သော Framework ဖြစ်ပါသည်။",
         icon: "las la-layer-group"
       },
       {
         title: "Client-Side Markdown AST Compiler & Jira Exporter",
-        titleMm: "Markdown နှင့် Jira Format သို့ ချက်ချင်း ပြောင်းလဲပေးသော Compiler",
         desc: "Transforms interactive form data into formatted GitHub Markdown, Notion-ready text, or structured Jira issue descriptions with one click.",
-        descMm: "ရေးသားထားသော PRD များကို GitHub Markdown သို့မဟုတ် Jira Ticket အဖြစ် ၁ ချက်နှိပ်ရုံဖြင့် အသင့်ပြောင်းလဲ Copy ယူနိုင်ပါသည်။",
         icon: "las la-file-export"
       },
       {
         title: "Real-Time Spec Completeness & Edge Case Validator",
-        titleMm: "PRD ပြည့်စုံမှုနှင့် လိုအပ်ချက်များကို အချိန်နှင့်တပြေးညီ စစ်ဆေးပေးသော စနစ်",
         desc: "Calculates an engineering readiness score based on telemetry definition, security considerations, roll-back plans, and error states.",
-        descMm: "ရေးသားထားသော စာရွက်စာတမ်းတွင် လုံခြုံရေး၊ Error handling နှင့် အရေးကြီးအချက်များ ပြည့်စုံမှု ရှိမရှိ ရာခိုင်နှုန်းဖြင့် တိုင်းတာပြသပေးပါသည်။",
         icon: "las la-check-circle"
       },
       {
         title: "Zero-Data-Loss LocalStorage Autosave Engine",
-        titleMm: "ရေးလက်စ စာမူများ ပျောက်မသွားစေရန် Auto-save စနစ်",
         desc: "Continuously saves draft specifications in the browser with revision timestamps, allowing developers to resume drafting without cloud account dependencies.",
-        descMm: "ရေးသားနေစဉ် အင်တာနက်ပြတ်ခြင်း သို့မဟုတ် Browser ပိတ်သွားပါကလည်း မူလစာမူများ မပျောက်စေရန် အလိုအလျောက် သိမ်းဆည်းပေးထားပါသည်။",
         icon: "las la-save"
       }
     ],
@@ -857,30 +721,22 @@ const PROJECTS_DATA = {
     uiUxAdvantages: [
       {
         title: "Step-by-Step Interactive Spec Wizard with Exemplars",
-        titleMm: "ဥပမာများပါဝင်သော အဆင့်ဆင့် ရေးသားနိုင်သည့် Spec Wizard",
         desc: "Includes battle-tested exemplar text and prompts from leading tech companies, helping developers write clear, non-ambiguous requirements.",
-        descMm: "ကမ္ဘာကျော် ကုမ္ပဏီများ၏ စံပြနမူနာ (Examples) များကို ဖတ်ရှုရင်း မိမိကိုယ်တိုင် လိုက်လံဖြည့်သွင်း ရေးသားနိုင်သော အလွန်အသုံးဝင်သည့် Wizard ဖြစ်ပါသည်။",
         icon: "las la-magic"
       },
       {
         title: "Sticky Progress Outliner with Jump Navigation",
-        titleMm: "ပြီးမြောက်မှု ရာခိုင်နှုန်းနှင့် အမြန်သွားနိုင်သော Sticky Sidebar",
         desc: "A floating sidebar shows real-time section completion badges and allows instant jumping between PRD sections.",
-        descMm: "စာမျက်နှာ၏ မည်သည့်နေရာသို့မဆို အလွယ်တကူ သွားလာနိုင်ပြီး ပြီးမြောက်သည့် ရာခိုင်နှုန်းကို ရှင်းလင်းစွာ ပြသပေးပါသည်။",
         icon: "las la-list-ul"
       },
       {
         title: "Interactive Definition of Done (DoD) Checklist Matrix",
-        titleMm: "Engineering Handoff အတွက် Interactive DoD Checklist",
         desc: "Interactive checkboxes covering unit test coverage, load testing thresholds, telemetry logging, and security compliance before code rollout.",
-        descMm: "Developer များသို့ လက်လွှဲမပေးမီ စစ်ဆေးရမည့် စံနှုန်းများကို Checkbox ဖြင့် စစ်ဆေးနိုင်သော Checklist ဖြစ်ပါသည်။",
         icon: "las la-tasks"
       },
       {
         title: "Distraction-Free Focus Mode Layout",
-        titleMm: "အာရုံစူးစိုက်မှု ကောင်းမွန်စေသော Distraction-Free Focus Mode",
         desc: "Clean, distraction-free typography with toggleable guide hints to enable deep, uninterrupted drafting sessions.",
-        descMm: "စာရိုက်ရလွယ်ကူပြီး အာရုံမပျံ့လွင့်စေမည့် သန့်ရှင်းသပ်ရပ်သော Typography နှင့် Dark Mode အပြင်အဆင် ဖြစ်ပါသည်။",
         icon: "las la-desktop"
       }
     ],
