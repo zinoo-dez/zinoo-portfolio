@@ -304,7 +304,7 @@ document.addEventListener('DOMContentLoaded', () => {
         revealObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  }, { threshold: 0, rootMargin: '0px 0px -50px 0px' });
 
   document.querySelectorAll('.scroll-anim').forEach((el, i) => {
     // Stagger delay for sibling elements in a grid
