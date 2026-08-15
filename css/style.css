@@ -1294,15 +1294,16 @@ textarea.form-control { resize: vertical; min-height: 140px; line-height: 1.65; 
   .app-container { padding: var(--space-2) var(--space-2) 110px; }
 
   .right-nav {
-    padding: 8px var(--space-2);
-    gap: 6px;
-    border-radius: var(--radius-xl);
+    padding: 8px 12px;
+    gap: 4px;
+    border-radius: var(--radius-pill);
+    max-width: 96vw;
   }
 
   .nav-link {
-    width: 44px;
-    height: 44px;
-    font-size: 1.2rem;
+    width: 40px;
+    height: 40px;
+    font-size: 1.15rem;
   }
 
   .social-btn {
