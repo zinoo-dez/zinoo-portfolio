@@ -2,11 +2,302 @@
  * ============================================================================
  * ZIN OO PORTFOLIO - CENTRALIZED PROJECTS KNOWLEDGE BASE & SPECS
  * Contains detailed architectural, technical advantages, and UI/UX specs
- * for all 9 featured engineering projects.
+ * for all 12 featured AI & Full-Stack engineering projects.
  * ============================================================================
  */
 
 const PROJECTS_DATA = {
+  "veriknow": {
+    id: "veriknow",
+    title: "VeriKnow — Citation-Verified Enterprise Hybrid RAG Platform",
+    subtitle: "Multi-Tenant Knowledge Assistant with PostgreSQL pgvector RRF Hybrid Search, Redis Semantic Cache & 3-LLM Circuit Breaker Failover",
+    category: "ai",
+    categoryLabel: "Production AI & Enterprise Hybrid RAG",
+    badge: "AI Flagship",
+    image: "images/project_veriknow.png",
+    demoUrl: "https://knowledgehelper.vercel.app/",
+    repoUrl: "https://github.com/zinoo-dez",
+    year: "2025 - 2026",
+    role: "Creator & Lead AI Systems Engineer",
+    overview: "A production-grade, multi-tenant enterprise documentation and knowledge assistant designed to eliminate LLM hallucinations. Powered by PostgreSQL pgvector hybrid retrieval (dense embeddings + sparse BM25/tsvector via Reciprocal Rank Fusion), cross-encoder re-ranking, strict XML/Zod citation synthesis, automated PII redaction, and multi-provider LLM circuit-breaker failover across Gemini 2.0 Flash, Claude 3.5 Sonnet, and GPT-4o.",
+    problem: "Enterprise teams waste hours searching fragmented Slack threads, Notion wikis, and PDFs—while generic LLM chatbots hallucinate internal policy numbers, leak secrets/PII across tenants, or stall when a single LLM provider rate-limits.",
+    outcome: "Delivered citation-verified answers with clickable handbook excerpts, <800ms Redis semantic cache hits (>0.96 cosine), zero cross-tenant leakage via Org-ID Clerk RBAC, and uninterrupted 3-LLM failover.",
+    demoAccess: "Live interactive docs & architecture walkthrough available at knowledgehelper.vercel.app/docs. Workspace sign-in uses Clerk RBAC; live guided walkthrough available on request.",
+    architectureFlow: [
+      { step: "01 • Security", name: "Clerk RBAC + PII Redactor", detail: "Org-ID scoping & DataSanitizerService strip secrets/PII pre-inference" },
+      { step: "02 • Fast Path", name: "Redis Semantic Cache", detail: ">0.96 cosine similarity returns verified answers in <800ms at $0 token cost" },
+      { step: "03 • Retrieval", name: "pgvector + BM25 RRF", detail: "Hybrid dense + sparse tsvector fusion followed by cross-encoder re-ranking" },
+      { step: "04 • Synthesis", name: "3-LLM Failover + Zod", detail: "Gemini 2.0 → Claude 3.5 → GPT-4o circuit breaker with strict XML citations" }
+    ],
+    keyDecisions: [
+      { choice: "PostgreSQL pgvector + tsvector RRF over standalone vector DB", rationale: "Keeps strict Org-ID multi-tenant RBAC joins, ACID consistency, and BM25 exact policy-code recall inside one database—eliminating vector/SQL sync drift and extra infra cost." },
+      { choice: "Redis Semantic Cache + 3-LLM Circuit Breaker over single-provider calls", rationale: "Slashes repeat FAQ token spend and latency under 800ms while guaranteeing uptime when Gemini or OpenAI experiences regional throttling." }
+    ],
+
+    metrics: [
+      { label: "Cache Latency", value: "< 800ms", desc: "Redis semantic cache (>0.96 cosine)" },
+      { label: "LLM Failover", value: "3 Models", desc: "Gemini 2.0 → Claude 3.5 → GPT-4o" },
+      { label: "Grounding", value: "100% Cited", desc: "Exact page & clickable source drawer" },
+      { label: "Tenant Security", value: "Org-ID + PII", desc: "Clerk RBAC & automated redaction" }
+    ],
+
+    techStack: {
+      ai: ["Gemini 2.0 Flash", "Claude 3.5 Sonnet & GPT-4o Failover", "Hybrid Search (pgvector + BM25 RRF)", "Cross-Encoder Re-Ranking", "Zod Structured Synthesis", "Bilingual Myanmar Syllable Chunking (။ / ၊)"],
+      frontend: ["Next.js (App Router)", "TypeScript", "Tailwind CSS", "Bilingual EN / MM Interface", "Interactive Citation Drawers"],
+      backend: ["Next.js Route Handlers", "Clerk RBAC Multi-Tenant Auth", "DataSanitizerService (PII Redaction)", "Omnichannel Sync (Slack, Notion, Drive)"],
+      database: ["PostgreSQL + pgvector", "PostgreSQL tsvector (BM25)", "Redis Semantic Vector Cache"],
+      devops: ["LangSmith Observability", "Token Budget Meters", "Knowledge Gap Triage Analytics", "Vercel Edge Platform"],
+      architecture: ["Reciprocal Rank Fusion (RRF)", "3-LLM Circuit Breaker Pattern", "Strict XML Prompt Boundaries", "Org-ID Vector & Cache Partitioning", "Zero Model Training Compliance"]
+    },
+
+    technicalAdvantages: [
+      {
+        title: "Hybrid Retrieval with Reciprocal Rank Fusion (RRF) & Cross-Encoder Re-Ranking",
+        desc: "Merges dense PostgreSQL pgvector semantic embeddings with sparse BM25/tsvector keyword matching via RRF, followed by cross-encoder re-ranking to maximize recall on exact policy codes, acronyms, and conceptual queries alike.",
+        icon: "las la-search-plus"
+      },
+      {
+        title: "Sub-800ms Redis Semantic Vector Cache & 3-LLM Circuit Breaker",
+        desc: "Frequent enterprise questions hit a Redis semantic cache (>0.96 cosine similarity) in under 800ms at zero token cost. On cache misses, an automated circuit breaker routes Gemini 2.0 Flash primary requests with seamless failover to Claude 3.5 Sonnet or GPT-4o.",
+        icon: "las la-bolt"
+      },
+      {
+        title: "Strict Multi-Tenant Isolation & Automated PII Redaction Gateway",
+        desc: "Enforces Org-ID scoping on every SQL query, vector index scan, and cache partition via Clerk RBAC, while DataSanitizerService strips AWS secrets, private tokens, credit cards, and employee PII before storage or LLM inference.",
+        icon: "las la-user-shield"
+      },
+      {
+        title: "Bilingual Myanmar/English Chunking & Full-Spectrum LangSmith Observability",
+        desc: "Custom punctuation-aware syllable chunking (။ / ၊) preserves Burmese semantic boundaries for cross-lingual citation grounding, backed by LangSmith tracing, token budget meters, latency histograms, and knowledge gap triage.",
+        icon: "las la-chart-line"
+      }
+    ],
+
+    uiUxAdvantages: [
+      {
+        title: "Clickable Inline Citation Pills & Source Verification Drawer",
+        desc: "Every factual claim renders inline numbered citations ([1], [2]) that open the exact source handbook excerpt and page number, enabling instant human verification without leaving the chat.",
+        icon: "las la-check-double"
+      },
+      {
+        title: "Live Bilingual English & Myanmar Workspace Toggle",
+        desc: "One-click switching between English and Burmese UI and cross-lingual querying lets international and local teams search shared English policies in Burmese (and vice versa).",
+        icon: "las la-language"
+      },
+      {
+        title: "Admin Analytics, Document Ingestion & Knowledge Gap Console",
+        desc: "Dedicated Admin Console surfaces live Slack/Notion/Google Drive sync status, token consumption meters, user feedback ratios, and unanswered question queues.",
+        icon: "las la-tachometer-alt"
+      },
+      {
+        title: "Transparent Model & Grounding Trust Indicators",
+        desc: "Displays active model status, citation count badges, and strict refusal guardrails when internal documentation lacks supporting evidence.",
+        icon: "las la-shield-alt"
+      }
+    ],
+
+    keyModules: [
+      { name: "Security Gateway & PII Redaction Engine", desc: "Clerk RBAC verification and DataSanitizerService scrubbing secrets and PII pre-inference." },
+      { name: "PostgreSQL pgvector + BM25 Hybrid Search", desc: "Reciprocal Rank Fusion retrieval with cross-encoder re-ranking and Org-ID tenant scoping." },
+      { name: "Redis Semantic Cache & 3-LLM Router", desc: "Cosine-similarity caching (>0.96) plus automated Gemini → Claude → GPT-4o failover." },
+      { name: "Omnichannel Knowledge Connectors", desc: "Automated ingestion and continuous sync for Notion workspaces, Slack channels, and Google Drive." },
+      { name: "Citation-Verified XML/Zod Synthesizer", desc: "Enforces strict structured JSON/XML grounding with clickable handbook page references." },
+      { name: "LangSmith Observability & Gap Triage", desc: "Tracks latency distributions, token budgets, feedback ratios, and unaddressed policy gaps." }
+    ]
+  },
+
+  "exam-mm": {
+    id: "exam-mm",
+    title: "AI Examiner — Multi-Tenant AI Exam Grading & Bilingual OCR Platform",
+    subtitle: "Handwriting OCR, Rubric-Grounded LLM Evaluation & Human-in-the-Loop Teacher Copilot for Schools & Examination Boards",
+    category: "ai",
+    categoryLabel: "Production AI EdTech & Vision OCR",
+    badge: "AI Flagship",
+    image: "images/project_exam_mm.png",
+    demoUrl: "https://exam-mm.com/",
+    repoUrl: "https://github.com/zinoo-dez",
+    year: "2025 - 2026",
+    role: "Creator & Lead AI / Full-Stack Architect",
+    overview: "A multi-tenant AI exam grading and assessment PWA engineered for Myanmar schools, tuition centers, and state examination boards. Combines bilingual Myanmar & English handwriting OCR, rubric-grounded LLM evaluation with explainable reasoning, a human-in-the-loop teacher review copilot, offline-capable mobile scanning (<200KB compressed per page), batch processing for 10,000+ scripts, and air-gapped on-premise local LLM deployment support.",
+    problem: "Teachers spend days manually marking stacks of handwritten Burmese & English exam scripts with inconsistent rubric application, while schools in low-connectivity areas cannot upload heavy multi-megabyte scans reliably.",
+    outcome: "Cut grading turnaround by 70–80% (10× faster) across 10,000+ script batches at 99.9% SLA, while keeping educators in full control via 1-click overrides, audit logs, and <200KB offline mobile scans.",
+    demoAccess: "Interactive bilingual showcase & sample grading preview available live at exam-mm.com. Air-gapped local LLM & school admin walkthrough available on request.",
+    architectureFlow: [
+      { step: "01 • Capture", name: "Offline Mobile PWA", detail: "Auto-crops camera scripts & compresses <200KB/page into IndexedDB sync queue" },
+      { step: "02 • Vision", name: "Bilingual OCR Pipeline", detail: "Extracts handwritten Myanmar & English MCQs, definitions, and essays" },
+      { step: "03 • Grading", name: "Rubric LLM Evaluator", detail: "Matches curriculum rubric keywords with calibrated confidence & mark rationale" },
+      { step: "04 • Oversight", name: "HITL Copilot & PDFs", detail: "1-click teacher override audit logs, difficulty heatmaps & bulk PDF report cards" }
+    ],
+    keyDecisions: [
+      { choice: "Human-in-the-Loop Copilot + Confidence Scoring over blind auto-grading", rationale: "High-stakes exams require accountability; surfacing low-confidence answers side-by-side with scanned scripts builds institutional trust and full auditability." },
+      { choice: "Client-side PWA Compression (<200KB) + Air-Gap Local LLM Option", rationale: "Ensures reliable batch uploads over 3G/intermittent mobile data while satisfying strict data-sovereignty policies for state examination boards." }
+    ],
+
+    metrics: [
+      { label: "Grading Speed", value: "10× Faster", desc: "70–80% teacher grading time saved" },
+      { label: "Batch Scale", value: "10,000+", desc: "Exam papers processed per batch" },
+      { label: "Offline Capture", value: "< 200KB", desc: "Auto-cropped & compressed per page" },
+      { label: "Reliability", value: "99.9% SLA", desc: "Multi-tenant + air-gap local LLM" }
+    ],
+
+    techStack: {
+      ai: ["Bilingual Handwriting OCR (Myanmar & English)", "Rubric-Grounded LLM Grading Engine", "Keyword & Confidence Scoring", "Human-in-the-Loop (HITL) Copilot", "On-Premise Air-Gap Local LLM Mode"],
+      frontend: ["Next.js (App Router)", "TypeScript", "Progressive Web App (PWA)", "Client-Side Camera Auto-Crop & Compression", "Bilingual EN / MM UI"],
+      backend: ["Multi-Tenant SaaS API", "High-Throughput Batch Queue Pipeline", "Bulk Branded PDF Report Card Engine", "Immutable Grade Override Audit Logs"],
+      database: ["Tenant-Isolated Relational Storage", "Offline IndexedDB Sync Queue", "Compressed Script Object Storage"],
+      architecture: ["Offline-First Mobile Capture", "Human-in-the-Loop Verification", "Deterministic Rubric Prompting", "Air-Gap On-Premise Deployment", "SSO & Dedicated DB Isolation"]
+    },
+
+    technicalAdvantages: [
+      {
+        title: "Bilingual Myanmar & English Handwriting OCR Extraction",
+        desc: "Processes scanned physical student answer sheets across MCQs, short definitions, and subjective essays in both Burmese and English scripts with calibrated extraction confidence scores.",
+        icon: "las la-eye"
+      },
+      {
+        title: "Rubric-Grounded AI Evaluation with Transparent Reasoning",
+        desc: "Evaluates extracted answers against official Myanmar standard curriculum rubrics, highlighting matched required keywords and generating concise mark-by-mark justification for every score.",
+        icon: "las la-brain"
+      },
+      {
+        title: "Offline-Resilient Mobile PWA Scanning (< 200KB/Page)",
+        desc: "Allows teachers in low-connectivity tuition centers to scan scripts with any phone camera, auto-cropping and compressing pages under 200KB locally before reliably syncing batches once back online.",
+        icon: "las la-mobile-alt"
+      },
+      {
+        title: "Enterprise Multi-Tenancy & Air-Gap On-Premise Local LLM Support",
+        desc: "Scales from 100 pages/month starter tiers to 10,000+ script institutional batches with dedicated database isolation, SSO, and air-gapped local LLM deployment options for state examination boards.",
+        icon: "las la-university"
+      }
+    ],
+
+    uiUxAdvantages: [
+      {
+        title: "Side-by-Side Teacher Review Copilot & 1-Click Override",
+        desc: "Displays the scanned student script alongside OCR text, matched keywords, AI confidence score (e.g., 94.2%), and rubric reasoning—letting teachers confirm or override grades in 1 click with full audit trails.",
+        icon: "las la-columns"
+      },
+      {
+        title: "Question Difficulty Heatmaps & Learning Gap Analytics",
+        desc: "Automatically aggregates pass/fail distributions and per-question failure clusters so educators can spot cohort-wide misconceptions immediately after grading.",
+        icon: "las la-chart-bar"
+      },
+      {
+        title: "Instant Bulk Branded PDF Report Cards",
+        desc: "Generates print-ready report cards stamped with custom school crests and official Myanmar Board grading scales for entire classes in seconds.",
+        icon: "las la-file-pdf"
+      },
+      {
+        title: "Zero-Friction Bilingual Educator Interface",
+        desc: "Seamless English and Burmese interface toggle with clean visual hierarchy tailored for both desktop exam administrators and mobile tuition teachers.",
+        icon: "las la-globe"
+      }
+    ],
+
+    keyModules: [
+      { name: "Offline Mobile Script Scanner (PWA)", desc: "Phone camera auto-crop, <200KB page compression, and resilient background upload sync." },
+      { name: "Bilingual Handwriting OCR Pipeline", desc: "Extracts handwritten Myanmar & English answers across MCQs, definitions, and essays." },
+      { name: "AI Rubric Evaluator & Confidence Engine", desc: "Scores against official curriculum rubrics with keyword checks and explainable reasoning." },
+      { name: "Teacher Review Copilot & Audit Trail", desc: "Side-by-side human-in-the-loop inspection with 1-click overrides and immutable logs." },
+      { name: "Class Analytics & Bulk PDF Reports", desc: "Pass/fail telemetry, question difficulty heatmaps, and branded Myanmar Board report cards." }
+    ]
+  },
+
+  "ai-writer-studio": {
+    id: "ai-writer-studio",
+    title: "AI Writer Studio — Multimodal Myanmar SME & Creator AI Studio",
+    subtitle: "2-in-1 Localized Generative AI Platform for Conversion Ad Copy, Viral TikTok Scripts & Ready-to-Post Ad Banners",
+    category: "ai",
+    categoryLabel: "Multimodal Generative AI SaaS",
+    badge: "AI Flagship",
+    image: "images/project_ai_writer_studio.png",
+    demoUrl: "https://ai-mm.vercel.app/",
+    repoUrl: "https://github.com/zinoo-dez",
+    year: "2025 - 2026",
+    role: "Creator & Full-Stack AI Engineer",
+    overview: "A 2-in-1 multimodal generative AI SaaS engineered specifically for Myanmar SMEs, online shops, and content creators. Eliminates complex prompt engineering by transforming simple product details into natural colloquial Burmese Facebook/TikTok ad copy (PAS & AIDA frameworks), 30-second viral video scripts with 3-second retention hooks, and ready-to-publish PNG/SVG ad banners—paired with local Myanmar fintech payments (KPay, Wave Pay, AYA Pay).",
+    problem: "Small Myanmar online shops struggle with robotic English-to-Burmese AI translations, complex chat prompts, separate design tools for banners, and lack of international credit cards for SaaS subscriptions.",
+    outcome: "Unified 5 zero-prompt colloquial Burmese workflows with simultaneous PNG/SVG banner export, a zero-auth instant simulator, and cardless local KPay/Wave/AYA Pay micro-credits starting at 5,000 Ks.",
+    demoAccess: "Zero-Auth Interactive Simulator live right on the landing page at ai-mm.vercel.app — test Skincare, F&B, and Fashion ad packages with 1 click, no login required.",
+    architectureFlow: [
+      { step: "01 • Input", name: "Zero-Prompt Form", detail: "Shop owners pick vertical & product perks—no blank prompt engineering" },
+      { step: "02 • NLP", name: "Colloquial Burmese Chains", detail: "Domain-tuned PAS/AIDA & 3-second TikTok hook templates" },
+      { step: "03 • Visual", name: "Banner Export Studio", detail: "Co-generates ready-to-post PNG/SVG promotional covers & cards" },
+      { step: "04 • Billing", name: "Local Fintech Credits", detail: "Pay-as-you-go credit metering via KPay, Wave Pay & AYA Pay" }
+    ],
+    keyDecisions: [
+      { choice: "Structured Zero-Prompt Workflows over open chat box", rationale: "Non-technical merchants convert significantly faster when guided by structured PAS/AIDA inputs with consistent Burmese tone and visual exports." },
+      { choice: "Zero-Auth Vertical Simulator + Local Pay-As-You-Go Billing", rationale: "Eliminates sign-up drop-off and international credit card barriers, proving product quality in under 15 seconds." }
+    ],
+
+    metrics: [
+      { label: "AI Workflows", value: "5 Studios", desc: "Ads, TikTok Scripts, Banners, Reviews, Ideas" },
+      { label: "Output Mode", value: "2-in-1 AI", desc: "Simultaneous Burmese copy + banner visual" },
+      { label: "Local Payments", value: "KPay / Wave", desc: "Cardless onboarding from 5,000 Ks" },
+      { label: "Live Demo", value: "0-Auth Sim", desc: "Instant 1-click vertical simulator" }
+    ],
+
+    techStack: {
+      ai: ["Localized Burmese NLP Prompt Engineering", "PAS & AIDA Conversion Frameworks", "Multimodal Copy + Banner Pipeline", "Viral 3-Second Hook Script Templates"],
+      frontend: ["Next.js (App Router)", "TypeScript", "Tailwind CSS", "PWA Manifest & Mobile-First UI", "PNG / SVG Banner Export Studio"],
+      backend: ["Streaming Generative API Pipelines", "Credit Metering & Pay-As-You-Go Billing", "Local Fintech Integration (KPay / Wave / AYA Pay)"],
+      architecture: ["Zero-Prompt Structured Templates", "Zero-Auth Interactive Simulator", "Edge Asset Delivery", "Localized Burmese UX & Typography"]
+    },
+
+    technicalAdvantages: [
+      {
+        title: "Natural Colloquial Burmese Marketing Prompt Architecture",
+        desc: "Engineered domain-tuned PAS (Problem-Agitate-Solution) and AIDA prompt chains that generate idiomatic, high-converting Myanmar prose with natural tone, emojis, and CTAs—avoiding robotic literal translations.",
+        icon: "las la-pen-nib"
+      },
+      {
+        title: "2-in-1 Multimodal Copy & Banner Asset Generation Pipeline",
+        desc: "Co-generates platform-ready Facebook/TikTok ad copy alongside synchronized Cover Photos and Ad Banners exportable directly as crisp PNG/SVG marketing assets.",
+        icon: "las la-magic"
+      },
+      {
+        title: "Zero-Auth Interactive Vertical Simulator",
+        desc: "Lets visiting SME owners preview complete generated packages—Facebook Ad, 30s TikTok Script, and Banner Design—across real Myanmar verticals (Skincare, Mohinga Delivery, Fashion) with zero sign-up friction.",
+        icon: "las la-rocket"
+      },
+      {
+        title: "Localized Pay-As-You-Go Credit Billing (No Credit Card Required)",
+        desc: "Removes international card barriers with a 5,000 Ks starter credit model supporting KPay, Wave Pay, and AYA Pay for mass adoption among local online merchants.",
+        icon: "las la-wallet"
+      }
+    ],
+
+    uiUxAdvantages: [
+      {
+        title: "Zero-Prompt Guided Workflow for Non-Technical SMEs",
+        desc: "Merchants simply pick their shop type and product perks instead of wrestling with blank chat boxes, cutting content creation from hours to seconds.",
+        icon: "las la-mouse-pointer"
+      },
+      {
+        title: "3-Second Retention Hook & Scene-by-Scene TikTok Script Layout",
+        desc: "Formats generated video scripts into clear second-by-second spoken cues and visual prompts ready for immediate smartphone filming.",
+        icon: "las la-video"
+      },
+      {
+        title: "One-Click Copy & Instant Multi-Format Export",
+        desc: "Dedicated clipboard copy and PNG/SVG download actions let solo business owners publish directly to Facebook Pages and TikTok Shops from mobile.",
+        icon: "las la-download"
+      },
+      {
+        title: "Native Myanmar Typography & Mobile-First PWA Ergonomics",
+        desc: "Optimized line-heights, Unicode Burmese rendering, and responsive cards ensure fast, comfortable usage on mid-range mobile devices.",
+        icon: "las la-mobile"
+      }
+    ],
+
+    keyModules: [
+      { name: "Facebook & TikTok Conversion Copywriter", desc: "PAS & AIDA structured ad copy with natural Burmese phrasing, emojis, and CTAs." },
+      { name: "Viral TikTok / Reels Script Studio", desc: "3-second scroll-stopping hooks paired with timed 30-second spoken scripts." },
+      { name: "Cover Photo & Ad Banner Studio", desc: "Generates ready-to-post promotional cover cards and banners in PNG/SVG." },
+      { name: "Product Review & 30-Day Content Strategist", desc: "Creates trustworthy product comparisons and monthly posting calendars tailored to target buyers." }
+    ]
+  },
+
   "enterprise-erp": {
     id: "enterprise-erp",
     title: "Enterprise ERP & Business Operations Platform",
@@ -20,6 +311,19 @@ const PROJECTS_DATA = {
     year: "2024 - 2025",
     role: "Lead Full-Stack Architect & Core Developer",
     overview: "A mission-critical, enterprise-grade ERP system built for large-scale operations. It unifies financial accounting & treasury forecasting, multi-warehouse supply chain inventory, procurement & purchase orders, manufacturing/production planning (BOM), CRM pipelines, HR payroll, and multi-tier approval workflows with real-time analytics into a centralized high-throughput platform.",
+    problem: "Legacy monolithic accounting & inventory tools slowed past 120ms+ on monthly general ledger queries and suffered concurrent stock overselling across distributed warehouses.",
+    outcome: "Slashed financial reporting latency by >79% (<25ms) across 500K+ monthly ledger vouchers with 100% ACID transactional integrity and automated multi-tier RBAC approvals.",
+    demoAccess: "Private enterprise deployment (NDA). Architecture deep-dive, partitioned SQL schema strategies, and system specs are documented below.",
+    architectureFlow: [
+      { step: "01 • Client", name: "Next.js 15 RSC + Virtual Grid", detail: "Keyboard-first Ctrl+K workspace rendering 10K+ voucher lines smoothly" },
+      { step: "02 • API", name: "Laravel 11 + RBAC State Machine", detail: "Multi-tier approval engine with pessimistic/optimistic ACID locks" },
+      { step: "03 • Async", name: "Redis + Laravel Horizon", detail: "Multi-tier cache invalidation & async ledger/notification workers" },
+      { step: "04 • Storage", name: "Partitioned MySQL 8", detail: "Fiscal-month range partitioning serving 500K+ vouchers in <25ms" }
+    ],
+    keyDecisions: [
+      { choice: "Fiscal-Month MySQL Range Partitioning + Redis Cache over full NoSQL migration", rationale: "Preserves strict double-entry ACID ledger guarantees while cutting scan windows to single-month partitions under 25ms." },
+      { choice: "Decoupled Next.js 15 Frontend + Laravel 11 API", rationale: "Delivers app-like virtual-scrolled accounting UX while leveraging Laravel's mature transactional ORM, queues, and RBAC policies." }
+    ],
     
     // Quick Metrics
     metrics: [
@@ -104,7 +408,7 @@ const PROJECTS_DATA = {
     categoryLabel: "Enterprise Club Management & POS",
     badge: "Enterprise ERP",
     image: "images/project_billiards_erp.png",
-    demoUrl: "http://localhost:3000/dashboard",
+    demoUrl: "#",
     repoUrl: "https://github.com/zinoo-dez",
     year: "2024 - 2025",
     role: "Full-Stack System Architect & Developer",
@@ -188,11 +492,24 @@ const PROJECTS_DATA = {
     categoryLabel: "Enterprise Microservices & Distributed Systems",
     badge: "Enterprise Microservices",
     image: "images/project_shoppulse.png",
-    demoUrl: "http://localhost:3000/",
+    demoUrl: "#",
     repoUrl: "https://github.com/zinoo-dez",
     year: "2024 - 2025",
     role: "Principal Distributed Systems Engineer",
     overview: "A distributed, event-driven B2B2C e-commerce engine engineered to handle high transaction concurrency. Orchestrated across 14 decoupled NestJS microservices communicating via ultra-fast gRPC and Protobuf, backed by BullMQ queues, Elasticsearch search clustering, Redis cache layers, PostgreSQL, and MongoDB.",
+    problem: "Monolithic marketplaces choke during flash-sale checkouts due to heavy JSON REST serialization between services, dual-write inventory drift, and slow SQL LIKE catalog searches.",
+    outcome: "Cut inter-service payload overhead by 70% using binary gRPC/Protobuf across 14 NestJS services, guaranteed rollback safety via BullMQ Sagas, and delivered <18ms faceted search via Elasticsearch.",
+    demoAccess: "Distributed microservices architecture showcase (Docker & Kubernetes manifests). Full service topology and Saga workflow specs below.",
+    architectureFlow: [
+      { step: "01 • Edge", name: "Next.js 15 + API Gateway", detail: "JWT auth, rate limiting, and optimistic filter/cart UX" },
+      { step: "02 • Mesh", name: "14 NestJS gRPC Services", detail: "Binary Protobuf RPC across Auth, Cart, Order, Payment, Fraud & Vendor" },
+      { step: "03 • Saga", name: "BullMQ Compensating Queues", detail: "Automated inventory & payment rollbacks on partial checkout failures" },
+      { step: "04 • Data", name: "Polyglot Persistence", detail: "PostgreSQL (ACID orders), MongoDB (catalog), Elasticsearch (<18ms)" }
+    ],
+    keyDecisions: [
+      { choice: "Binary gRPC/Protobuf over internal JSON REST", rationale: "Strict `.proto` contracts eliminate cross-team schema drift and reduce internal network serialization overhead by ~70%." },
+      { choice: "BullMQ Orchestrated Saga over distributed 2-Phase Commit", rationale: "Avoids cross-service lock contention during checkout spikes while guaranteeing eventual consistency via compensating rollback jobs." }
+    ],
     
     metrics: [
       { label: "Microservices", value: "14 Services", desc: "Decoupled bounded contexts" },

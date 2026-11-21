@@ -92,7 +92,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  window.addEventListener('scroll', updateActiveNav);
+  let scrollTicking = false;
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        updateActiveNav();
+        scrollTicking = false;
+      });
+    }
+  }, { passive: true });
   updateActiveNav(); // Initial call
 
   // Scroll to Top on Sidebar Logo Click
@@ -119,14 +128,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
+      filterBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
 
       const filterValue = btn.getAttribute('data-filter');
 
       projectCards.forEach(card => {
-        const category = card.getAttribute('data-category');
-        if (filterValue === 'all' || category.includes(filterValue)) {
+        const categories = (card.getAttribute('data-category') || '').split(/\s+/);
+        if (filterValue === 'all' || categories.includes(filterValue)) {
           card.style.display = 'flex';
           card.style.animation = 'fadeInUp 0.5s ease forwards';
         } else {
@@ -234,7 +247,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const message = contactForm.querySelector('[name="message"]');
 
       if (!name.value.trim() || !email.value.trim() || !message.value.trim()) {
-        showAlert('error', '<i class="las la-exclamation-circle"></i> Please fill in all required fields.');
+        showAlert('error', 'Please fill in all required fields.', 'las la-exclamation-circle');
         return;
       }
 
@@ -256,17 +269,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (response.ok) {
           // ✅ SUCCESS
-          showAlert('success', '<i class="las la-check-circle"></i> Message sent! I\'ll get back to you shortly.');
+          showAlert('success', 'Message sent! I\'ll get back to you shortly.', 'las la-check-circle');
           contactForm.reset();
         } else {
           // ❌ Server error from Formspree
           const data = await response.json().catch(() => ({}));
-          const msg = data?.errors?.map(e => e.message).join(', ') || 'Something went wrong. Please try again.';
-          showAlert('error', `<i class="las la-exclamation-triangle"></i> ${msg}`);
+          const rawMsg = data?.errors?.map(errItem => errItem.message).join(', ') || 'Something went wrong. Please try again.';
+          showAlert('error', rawMsg, 'las la-exclamation-triangle');
         }
       } catch (err) {
         // ❌ Network error
-        showAlert('error', '<i class="las la-wifi"></i> Network error. Please check your connection and try again.');
+        showAlert('error', 'Network error. Please check your connection and try again.', 'las la-wifi');
       } finally {
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalHTML;
@@ -275,10 +288,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  function showAlert(type, html) {
+  function showAlert(type, message, iconClass = null) {
     if (!formAlert) return;
     formAlert.className = `form-alert ${type}`;
-    formAlert.innerHTML = html;
+    formAlert.textContent = '';
+
+    const resolvedIcon = iconClass || (type === 'success' ? 'las la-check-circle' : 'las la-exclamation-circle');
+    const icon = document.createElement('i');
+    icon.className = resolvedIcon;
+    icon.setAttribute('aria-hidden', 'true');
+    formAlert.appendChild(icon);
+    formAlert.appendChild(document.createTextNode(` ${message}`));
     formAlert.style.display = 'block';
 
     // Auto-hide success after 7s
@@ -311,11 +331,6 @@ document.addEventListener('DOMContentLoaded', () => {
     el.style.transitionDelay = `${i * 60}ms`;
     revealObserver.observe(el);
   });
-
-  // GSAP enhancement (if available)
-  if (window.gsap && window.ScrollTrigger) {
-    gsap.registerPlugin(ScrollTrigger);
-  }
 
   /* --------------------------------------------------------------------------
      LIGHT/DARK MODE TOGGLE LOGIC
@@ -350,15 +365,25 @@ document.addEventListener('DOMContentLoaded', () => {
      -------------------------------------------------------------------------- */
   const projectModal = document.getElementById('project-modal');
   const modalCloseBtn = document.getElementById('modal-close-btn');
+  const appContainer = document.querySelector('.app-container');
+  let lastFocusedTrigger = null;
 
-  function openProjectModal(projectId) {
-    if (typeof PROJECTS_DATA === 'undefined' || !PROJECTS_DATA[projectId] || !projectModal) return;
+  const escapeHtml = (value) => String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+  function openProjectModal(projectId, triggerEl = null) {
+    if (typeof PROJECTS_DATA === 'undefined' || !Object.prototype.hasOwnProperty.call(PROJECTS_DATA, projectId) || !projectModal) return;
+    lastFocusedTrigger = triggerEl || document.activeElement;
 
     const project = PROJECTS_DATA[projectId];
 
     // Meta
-    document.getElementById('modal-category-badge').innerHTML = `<i class="las la-tag"></i> ${project.categoryLabel}`;
-    document.getElementById('modal-year-badge').innerHTML = `<i class="las la-calendar"></i> ${project.year}`;
+    document.getElementById('modal-category-badge').innerHTML = `<i class="las la-tag"></i> ${escapeHtml(project.categoryLabel)}`;
+    document.getElementById('modal-year-badge').innerHTML = `<i class="las la-calendar"></i> ${escapeHtml(project.year)}`;
     document.getElementById('modal-title').textContent = project.title;
     document.getElementById('modal-subtitle').textContent = project.subtitle;
 
@@ -367,9 +392,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (metricsGrid && project.metrics) {
       metricsGrid.innerHTML = project.metrics.map(m => `
         <div class="metric-card">
-          <div class="metric-value">${m.value}</div>
-          <div class="metric-label">${m.label}</div>
-          <div class="metric-desc">${m.desc}</div>
+          <div class="metric-value">${escapeHtml(m.value)}</div>
+          <div class="metric-label">${escapeHtml(m.label)}</div>
+          <div class="metric-desc">${escapeHtml(m.desc)}</div>
         </div>
       `).join('');
     }
@@ -380,12 +405,12 @@ document.addEventListener('DOMContentLoaded', () => {
       modalTechAdv.innerHTML = project.technicalAdvantages.slice(0, 2).map(adv => `
         <div class="advantage-card">
           <div class="card-header-row">
-            <div class="card-icon-box"><i class="${adv.icon || 'las la-bolt'}"></i></div>
+            <div class="card-icon-box"><i class="${escapeHtml(adv.icon || 'las la-bolt')}"></i></div>
             <div class="card-titles">
-              <h4 class="card-title-en" style="font-size: 0.95rem;">${adv.title}</h4>
+              <h4 class="card-title-en" style="font-size: 0.95rem;">${escapeHtml(adv.title)}</h4>
             </div>
           </div>
-          <p class="card-desc-en" style="font-size: 0.82rem; margin-top: 4px;">${adv.desc}</p>
+          <p class="card-desc-en" style="font-size: 0.82rem; margin-top: 4px;">${escapeHtml(adv.desc)}</p>
         </div>
       `).join('');
     }
@@ -396,12 +421,12 @@ document.addEventListener('DOMContentLoaded', () => {
       modalUiuxAdv.innerHTML = project.uiUxAdvantages.slice(0, 2).map(adv => `
         <div class="advantage-card">
           <div class="card-header-row">
-            <div class="card-icon-box"><i class="${adv.icon || 'las la-palette'}"></i></div>
+            <div class="card-icon-box"><i class="${escapeHtml(adv.icon || 'las la-palette')}"></i></div>
             <div class="card-titles">
-              <h4 class="card-title-en" style="font-size: 0.95rem;">${adv.title}</h4>
+              <h4 class="card-title-en" style="font-size: 0.95rem;">${escapeHtml(adv.title)}</h4>
             </div>
           </div>
-          <p class="card-desc-en" style="font-size: 0.82rem; margin-top: 4px;">${adv.desc}</p>
+          <p class="card-desc-en" style="font-size: 0.82rem; margin-top: 4px;">${escapeHtml(adv.desc)}</p>
         </div>
       `).join('');
     }
@@ -432,14 +457,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
     projectModal.classList.add('open');
     projectModal.setAttribute('aria-hidden', 'false');
+    if (appContainer) appContainer.inert = true;
     document.body.style.overflow = 'hidden';
+    if (modalCloseBtn) modalCloseBtn.focus();
   }
 
   function closeProjectModal() {
     if (!projectModal) return;
     projectModal.classList.remove('open');
     projectModal.setAttribute('aria-hidden', 'true');
+    if (appContainer) appContainer.inert = false;
     document.body.style.overflow = '';
+    if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+      lastFocusedTrigger.focus();
+      lastFocusedTrigger = null;
+    }
   }
 
   // Bind click on .project-detail-btn
@@ -450,7 +482,7 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       const projectId = btn.getAttribute('data-project-id');
       if (projectId) {
-        openProjectModal(projectId);
+        openProjectModal(projectId, btn);
       }
     });
   });

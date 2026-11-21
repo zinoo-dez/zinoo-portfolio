@@ -4,8 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Project Case Study & Technical Architecture Deep-Dive - Zin Oo Portfolio">
-  <title id="page-title">Project Case Study | Zin Oo - Senior Full-Stack Engineer</title>
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="AI & Full-Stack Project Case Study & Technical Architecture Deep-Dive - Zin Oo Portfolio">
+  <title id="page-title">Project Case Study | Zin Oo - Senior Full-Stack & AI Engineer</title>
   
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="images/favicon.png">
@@ -81,32 +82,35 @@
         <!-- Breadcrumb & Badges -->
         <div class="detail-meta-row">
           <span class="category-pill" id="detail-category-badge">
-            <i class="las la-tag"></i> Enterprise ERP
+            <i class="las la-tag"></i> Production AI &amp; Enterprise Hybrid RAG
           </span>
           <span class="role-pill" id="detail-role-badge">
-            <i class="las la-user-tie"></i> Lead Full-Stack Architect
+            <i class="las la-user-tie"></i> Creator &amp; Lead AI Systems Engineer
           </span>
           <span class="year-pill" id="detail-year-badge">
-            <i class="las la-calendar"></i> 2024 - 2025
+            <i class="las la-calendar"></i> 2025 - 2026
           </span>
         </div>
 
         <!-- Project Title & Subtitle -->
-        <h1 class="detail-title" id="detail-title">Enterprise ERP & Business Operations Platform</h1>
-        <p class="detail-subtitle" id="detail-subtitle">Multi-Tenant Enterprise Resource Planning, Ledger Accounting & Supply Chain Orchestrator</p>
+        <h1 class="detail-title" id="detail-title">VeriKnow — Citation-Verified Enterprise Hybrid RAG Platform</h1>
+        <p class="detail-subtitle" id="detail-subtitle">Multi-Tenant Knowledge Assistant with PostgreSQL pgvector RRF Hybrid Search, Redis Semantic Cache &amp; 3-LLM Circuit Breaker Failover</p>
 
         <!-- Live Links / Actions -->
         <div class="detail-action-links" id="detail-actions">
-          <a href="#" id="detail-demo-btn" target="_blank" rel="noopener noreferrer" class="action-btn primary-action">
+          <a href="https://knowledgehelper.vercel.app/" id="detail-demo-btn" target="_blank" rel="noopener noreferrer" class="action-btn primary-action">
             <i class="las la-external-link-alt"></i> <span>Live Demo / App</span>
           </a>
-          <a href="#" id="detail-repo-btn" target="_blank" rel="noopener noreferrer" class="action-btn secondary-action">
+          <a href="https://github.com/zinoo-dez" id="detail-repo-btn" target="_blank" rel="noopener noreferrer" class="action-btn secondary-action">
             <i class="lab la-github"></i> <span>GitHub Repository</span>
           </a>
-          <button id="btn-share-project" class="action-btn icon-action" title="Copy Project Link">
+          <button type="button" id="btn-share-project" class="action-btn icon-action" title="Copy Project Link">
             <i class="las la-share-alt"></i> <span id="share-text">Share</span>
           </button>
         </div>
+
+        <!-- Demo Access & Walkthrough Guidance Banner -->
+        <div class="demo-access-banner" id="detail-demo-access-banner" hidden></div>
 
         <!-- Quick Metrics Highlights Grid -->
         <div class="detail-metrics-grid" id="detail-metrics-grid">
@@ -121,13 +125,13 @@
               <span class="dot dot-yellow"></span>
               <span class="dot dot-green"></span>
             </div>
-            <div class="window-url" id="detail-window-url">https://zinoo.dev/projects/enterprise-erp</div>
+            <div class="window-url" id="detail-window-url">https://knowledgehelper.vercel.app/</div>
             <div class="window-status"><i class="las la-shield-alt"></i> Verified Architecture</div>
           </div>
           <div class="media-frame">
-            <img src="images/project_enterprise_erp.png" id="detail-hero-image" alt="Project Screenshot" class="hero-img">
+            <img src="images/project_veriknow.png" id="detail-hero-image" alt="VeriKnow Enterprise Hybrid RAG Platform" class="hero-img" fetchpriority="high">
             <div class="media-overlay-zoom">
-              <a href="#" id="detail-image-link" target="_blank" class="zoom-btn">
+              <a href="images/project_veriknow.png" id="detail-image-link" target="_blank" rel="noopener noreferrer" class="zoom-btn">
                 <i class="las la-search-plus"></i> View Full Resolution
               </a>
             </div>
@@ -139,22 +143,22 @@
 
     <!-- INTERACTIVE CASE STUDY TABS -->
     <section class="detail-tabs-section">
-      <div class="tabs-nav-bar">
-        <button class="tab-nav-btn active" data-tab="tab-tech-advantages">
+      <div class="tabs-nav-bar" role="tablist" aria-label="Project Case Study Sections">
+        <button type="button" class="tab-nav-btn active" role="tab" id="tab-btn-tech" aria-selected="true" aria-controls="tab-tech-advantages" data-tab="tab-tech-advantages">
           <i class="las la-microchip"></i>
-          <span>Technical Advantages</span>
+          <span>Problem, Architecture &amp; Decisions</span>
         </button>
-        <button class="tab-nav-btn" data-tab="tab-uiux-advantages">
+        <button type="button" class="tab-nav-btn" role="tab" id="tab-btn-uiux" aria-selected="false" aria-controls="tab-uiux-advantages" data-tab="tab-uiux-advantages">
           <i class="las la-palette"></i>
           <span>UI/UX Advantages</span>
         </button>
-        <button class="tab-nav-btn" data-tab="tab-overview">
+        <button type="button" class="tab-nav-btn" role="tab" id="tab-btn-overview" aria-selected="false" aria-controls="tab-overview" data-tab="tab-overview">
           <i class="las la-file-alt"></i>
-          <span>Overview & Key Modules</span>
+          <span>Overview &amp; Key Modules</span>
         </button>
-        <button class="tab-nav-btn" data-tab="tab-tech-stack">
+        <button type="button" class="tab-nav-btn" role="tab" id="tab-btn-stack" aria-selected="false" aria-controls="tab-tech-stack" data-tab="tab-tech-stack">
           <i class="las la-layer-group"></i>
-          <span>Tech Stack & System Specs</span>
+          <span>Tech Stack &amp; System Specs</span>
         </button>
       </div>
 
@@ -162,10 +166,25 @@
       <div class="tabs-content-wrap">
         
         <!-- 1. TECHNICAL ADVANTAGES TAB -->
-        <div class="tab-pane active" id="tab-tech-advantages">
+        <div class="tab-pane active" id="tab-tech-advantages" role="tabpanel" aria-labelledby="tab-btn-tech">
+          <!-- Problem & Production Outcome -->
+          <div class="case-brief-grid" id="case-brief-grid" hidden></div>
+
+          <!-- Visual System Architecture Pipeline -->
+          <div class="arch-flow-wrap" id="arch-flow-container" hidden></div>
+
+          <!-- Key Technical Decisions ("Why X over Y") -->
+          <div id="decisions-section" hidden>
+            <div class="section-intro" style="margin-bottom: 14px;">
+              <div class="intro-badge"><i class="las la-balance-scale"></i> Engineering Trade-Offs</div>
+              <h2 class="intro-title" style="font-size: 1.45rem;">Key Technical Decisions</h2>
+            </div>
+            <div class="decisions-grid" id="decisions-container"></div>
+          </div>
+
           <div class="section-intro">
             <div class="intro-badge"><i class="las la-bolt"></i> Engineering Deep-Dive</div>
-            <h2 class="intro-title">Technical Strengths & Architectural Advantages</h2>
+            <h2 class="intro-title">Technical Strengths &amp; Architectural Advantages</h2>
             <p class="intro-desc">
               Key engineering advantages engineered to deliver enterprise stability, sub-second response times, transactional data integrity, and high-throughput concurrency.
             </p>
@@ -191,7 +210,7 @@
         </div>
 
         <!-- 2. UI/UX ADVANTAGES TAB -->
-        <div class="tab-pane" id="tab-uiux-advantages">
+        <div class="tab-pane" id="tab-uiux-advantages" role="tabpanel" aria-labelledby="tab-btn-uiux">
           <div class="section-intro">
             <div class="intro-badge"><i class="las la-magic"></i> User Experience & Design</div>
             <h2 class="intro-title">UI/UX Design Advantages & Ergonomics</h2>
@@ -233,7 +252,7 @@
         </div>
 
         <!-- 3. OVERVIEW & KEY MODULES TAB -->
-        <div class="tab-pane" id="tab-overview">
+        <div class="tab-pane" id="tab-overview" role="tabpanel" aria-labelledby="tab-btn-overview">
           <div class="section-intro">
             <div class="intro-badge"><i class="las la-compass"></i> Project Scope</div>
             <h2 class="intro-title">Project Overview & Core Modules</h2>
@@ -251,7 +270,7 @@
         </div>
 
         <!-- 4. TECH STACK & SYSTEM SPECS TAB -->
-        <div class="tab-pane" id="tab-tech-stack">
+        <div class="tab-pane" id="tab-tech-stack" role="tabpanel" aria-labelledby="tab-btn-stack">
           <div class="section-intro">
             <div class="intro-badge"><i class="las la-code"></i> Engineering Arsenal</div>
             <h2 class="intro-title">Technologies & Infrastructure Stack</h2>
@@ -280,8 +299,8 @@
         </div>
 
         <div class="bottom-cta-box">
-          <h3 class="cta-title">Looking for High-Performance Full-Stack Engineering?</h3>
-          <p class="cta-text">Let's discuss how we can build scalable, modern web architectures for your business.</p>
+          <h3 class="cta-title">Hiring an AI Engineer or Senior Full-Stack Architect?</h3>
+          <p class="cta-text">Let's build production RAG pipelines, multimodal AI apps, and scalable full-stack architectures together.</p>
           <a href="index.html#contact" class="cta-btn">
             <i class="las la-paper-plane"></i> Get In Touch
           </a>
@@ -329,8 +348,8 @@
   </div>
 
   <!-- Toast Notification for Link Copy -->
-  <div id="toast-notify" class="toast-notify">
-    <i class="las la-check-circle"></i>
+  <div id="toast-notify" class="toast-notify" role="status" aria-live="polite">
+    <i class="las la-check-circle" aria-hidden="true"></i>
     <span id="toast-message">Project link copied to clipboard!</span>
   </div>
 

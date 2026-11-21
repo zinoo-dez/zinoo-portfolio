@@ -13,16 +13,24 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const allProjectIds = Object.keys(PROJECTS_DATA);
-  let currentProjectId = getProjectIdFromUrl() || 'enterprise-erp';
+  const hasProject = (id) => typeof id === 'string' && Object.prototype.hasOwnProperty.call(PROJECTS_DATA, id);
+  const escapeHtml = (value) => String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 
-  if (!PROJECTS_DATA[currentProjectId]) {
-    currentProjectId = 'enterprise-erp';
+  let currentProjectId = getProjectIdFromUrl() || 'veriknow';
+
+  if (!hasProject(currentProjectId)) {
+    currentProjectId = 'veriknow';
   }
 
   // 2. Initialize Page Components
   initThemeSync();
   populateProjectDropdown();
-  renderProjectDetails(currentProjectId);
+  renderProjectDetails(currentProjectId, { historyMode: 'replace', scrollToTop: false });
   setupTabNavigation();
   setupProjectSwitcher();
   setupKeyboardShortcuts();
@@ -36,17 +44,22 @@ document.addEventListener('DOMContentLoaded', () => {
     return params.get('id') || params.get('project');
   }
 
-  function setProjectIdInUrl(id) {
+  function setProjectIdInUrl(id, historyMode = 'push') {
+    if (historyMode === 'none') return;
     const url = new URL(window.location.href);
     url.searchParams.set('id', id);
-    window.history.pushState({ projectId: id }, '', url.toString());
+    if (historyMode === 'replace') {
+      window.history.replaceState({ projectId: id }, '', url.toString());
+    } else {
+      window.history.pushState({ projectId: id }, '', url.toString());
+    }
   }
 
-  window.addEventListener('popstate', (e) => {
-    const id = getProjectIdFromUrl() || 'enterprise-erp';
-    if (PROJECTS_DATA[id]) {
+  window.addEventListener('popstate', () => {
+    const id = getProjectIdFromUrl() || 'veriknow';
+    if (hasProject(id)) {
       currentProjectId = id;
-      renderProjectDetails(currentProjectId);
+      renderProjectDetails(currentProjectId, { historyMode: 'none', scrollToTop: true });
     }
   });
 
@@ -75,12 +88,13 @@ document.addEventListener('DOMContentLoaded', () => {
   /* --------------------------------------------------------------------------
      3. RENDER PROJECT DETAILS
      -------------------------------------------------------------------------- */
-  function renderProjectDetails(id) {
+  function renderProjectDetails(id, options = {}) {
+    if (!hasProject(id)) return;
+    const { historyMode = 'push', scrollToTop = true } = options;
     const project = PROJECTS_DATA[id];
-    if (!project) return;
 
     currentProjectId = id;
-    setProjectIdInUrl(id);
+    setProjectIdInUrl(id, historyMode);
 
     // Update Dropdown Selection
     const dropdown = document.getElementById('project-select-dropdown');
@@ -90,9 +104,9 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('page-title').textContent = `${project.title} - Technical Case Study | Zin Oo`;
 
     // Hero Meta
-    document.getElementById('detail-category-badge').innerHTML = `<i class="las la-tag"></i> ${project.categoryLabel}`;
-    document.getElementById('detail-role-badge').innerHTML = `<i class="las la-user-tie"></i> ${project.role}`;
-    document.getElementById('detail-year-badge').innerHTML = `<i class="las la-calendar"></i> ${project.year}`;
+    document.getElementById('detail-category-badge').innerHTML = `<i class="las la-tag"></i> ${escapeHtml(project.categoryLabel)}`;
+    document.getElementById('detail-role-badge').innerHTML = `<i class="las la-user-tie"></i> ${escapeHtml(project.role)}`;
+    document.getElementById('detail-year-badge').innerHTML = `<i class="las la-calendar"></i> ${escapeHtml(project.year)}`;
 
     // Title & Subtitle
     document.getElementById('detail-title').textContent = project.title;
@@ -103,9 +117,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (project.demoUrl && project.demoUrl !== '#') {
       demoBtn.href = project.demoUrl;
       demoBtn.style.display = 'inline-flex';
+      demoBtn.removeAttribute('title');
     } else {
-      demoBtn.href = '#';
-      demoBtn.title = 'Private Enterprise Deployment';
+      demoBtn.style.display = 'none';
     }
 
     const repoBtn = document.getElementById('detail-repo-btn');
@@ -116,8 +130,23 @@ document.addEventListener('DOMContentLoaded', () => {
       repoBtn.style.display = 'none';
     }
 
+    // Demo Access / Walkthrough Guidance Banner
+    const demoBanner = document.getElementById('detail-demo-access-banner');
+    if (demoBanner) {
+      if (project.demoAccess) {
+        demoBanner.innerHTML = `<span><i class="las la-play-circle"></i> <strong>Demo &amp; Access:</strong> ${escapeHtml(project.demoAccess)}</span>`;
+        demoBanner.hidden = false;
+      } else {
+        demoBanner.hidden = true;
+        demoBanner.textContent = '';
+      }
+    }
+
     // Media & Window Bar
-    document.getElementById('detail-window-url').textContent = `https://zinoo.dev/projects/${project.id}`;
+    const displayUrl = (project.demoUrl && project.demoUrl.startsWith('http'))
+      ? project.demoUrl
+      : `https://zinoo.pro/project-details.html?id=${project.id}`;
+    document.getElementById('detail-window-url').textContent = displayUrl;
     const heroImg = document.getElementById('detail-hero-image');
     heroImg.src = project.image;
     heroImg.alt = project.title;
@@ -130,11 +159,73 @@ document.addEventListener('DOMContentLoaded', () => {
     if (metricsGrid && project.metrics) {
       metricsGrid.innerHTML = project.metrics.map(m => `
         <div class="metric-card">
-          <div class="metric-value">${m.value}</div>
-          <div class="metric-label">${m.label}</div>
-          <div class="metric-desc">${m.desc}</div>
+          <div class="metric-value">${escapeHtml(m.value)}</div>
+          <div class="metric-label">${escapeHtml(m.label)}</div>
+          <div class="metric-desc">${escapeHtml(m.desc)}</div>
         </div>
       `).join('');
+    }
+
+    // Render Problem & Outcome Brief
+    const briefGrid = document.getElementById('case-brief-grid');
+    if (briefGrid) {
+      if (project.problem && project.outcome) {
+        briefGrid.innerHTML = `
+          <div class="case-brief-card">
+            <div class="case-brief-label"><i class="las la-exclamation-circle"></i> Problem Statement</div>
+            <p class="case-brief-text">${escapeHtml(project.problem)}</p>
+          </div>
+          <div class="case-brief-card">
+            <div class="case-brief-label"><i class="las la-check-circle"></i> Production Outcome</div>
+            <p class="case-brief-text">${escapeHtml(project.outcome)}</p>
+          </div>
+        `;
+        briefGrid.hidden = false;
+      } else {
+        briefGrid.hidden = true;
+        briefGrid.textContent = '';
+      }
+    }
+
+    // Render Visual System Architecture Flow
+    const archFlowContainer = document.getElementById('arch-flow-container');
+    if (archFlowContainer) {
+      if (Array.isArray(project.architectureFlow) && project.architectureFlow.length > 0) {
+        const flowNodes = project.architectureFlow.map((node, idx) => `
+          <div class="arch-flow-node">
+            <div class="arch-flow-step">${escapeHtml(node.step)}</div>
+            <div class="arch-flow-name">${escapeHtml(node.name)}</div>
+            <div class="arch-flow-detail">${escapeHtml(node.detail)}</div>
+          </div>
+          ${idx < project.architectureFlow.length - 1 ? '<div class="arch-flow-arrow" aria-hidden="true"><i class="las la-arrow-right"></i></div>' : ''}
+        `).join('');
+        archFlowContainer.innerHTML = `
+          <div class="arch-flow-title"><i class="las la-project-diagram"></i> System Architecture Flow</div>
+          <div class="arch-flow-track">${flowNodes}</div>
+        `;
+        archFlowContainer.hidden = false;
+      } else {
+        archFlowContainer.hidden = true;
+        archFlowContainer.textContent = '';
+      }
+    }
+
+    // Render Key Technical Decisions ("Why X over Y")
+    const decisionsSection = document.getElementById('decisions-section');
+    const decisionsContainer = document.getElementById('decisions-container');
+    if (decisionsSection && decisionsContainer) {
+      if (Array.isArray(project.keyDecisions) && project.keyDecisions.length > 0) {
+        decisionsContainer.innerHTML = project.keyDecisions.map(d => `
+          <div class="decision-card">
+            <div class="decision-choice">${escapeHtml(d.choice)}</div>
+            <p class="decision-rationale">${escapeHtml(d.rationale)}</p>
+          </div>
+        `).join('');
+        decisionsSection.hidden = false;
+      } else {
+        decisionsSection.hidden = true;
+        decisionsContainer.textContent = '';
+      }
     }
 
     // Render Technical Advantages
@@ -144,14 +235,14 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="advantage-card">
           <div class="card-header-row">
             <div class="card-icon-box">
-              <i class="${adv.icon || 'las la-microchip'}"></i>
+              <i class="${escapeHtml(adv.icon || 'las la-microchip')}"></i>
             </div>
             <div class="card-titles">
-              <h3 class="card-title-en">${adv.title}</h3>
+              <h3 class="card-title-en">${escapeHtml(adv.title)}</h3>
             </div>
           </div>
           <div class="card-desc-box">
-            <p class="card-desc-en">${adv.desc}</p>
+            <p class="card-desc-en">${escapeHtml(adv.desc)}</p>
           </div>
         </div>
       `).join('');
@@ -163,7 +254,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const archItems = project.techStack.architecture || [];
       techArchCallout.innerHTML = `
         <div class="stack-pills-wrap">
-          ${archItems.map(item => `<span class="stack-pill-item"><i class="las la-check"></i> ${item}</span>`).join('')}
+          ${archItems.map(item => `<span class="stack-pill-item"><i class="las la-check"></i> ${escapeHtml(item)}</span>`).join('')}
         </div>
       `;
     }
@@ -175,14 +266,14 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="advantage-card">
           <div class="card-header-row">
             <div class="card-icon-box">
-              <i class="${adv.icon || 'las la-palette'}"></i>
+              <i class="${escapeHtml(adv.icon || 'las la-palette')}"></i>
             </div>
             <div class="card-titles">
-              <h3 class="card-title-en">${adv.title}</h3>
+              <h3 class="card-title-en">${escapeHtml(adv.title)}</h3>
             </div>
           </div>
           <div class="card-desc-box">
-            <p class="card-desc-en">${adv.desc}</p>
+            <p class="card-desc-en">${escapeHtml(adv.desc)}</p>
           </div>
         </div>
       `).join('');
@@ -196,8 +287,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (keyModulesContainer && project.keyModules) {
       keyModulesContainer.innerHTML = project.keyModules.map(mod => `
         <div class="module-card">
-          <div class="module-name">${mod.name}</div>
-          <div class="module-desc">${mod.desc}</div>
+          <div class="module-name">${escapeHtml(mod.name)}</div>
+          <div class="module-desc">${escapeHtml(mod.desc)}</div>
         </div>
       `).join('');
     }
@@ -206,10 +297,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const stackCategoriesContainer = document.getElementById('stack-categories-container');
     if (stackCategoriesContainer && project.techStack) {
       const categories = [
+        { key: 'ai', title: 'AI, LLMs & Retrieval Pipelines', icon: 'las la-brain' },
         { key: 'frontend', title: 'Frontend Architecture & UI', icon: 'las la-laptop-code' },
         { key: 'backend', title: 'Backend APIs & Core Logic', icon: 'las la-server' },
-        { key: 'database', title: 'Database & Caching Layer', icon: 'las la-database' },
-        { key: 'devops', title: 'DevOps & Cloud Infrastructure', icon: 'las la-cloud-upload-alt' },
+        { key: 'coreEngine', title: 'Core Engine & Parsers', icon: 'las la-cogs' },
+        { key: 'database', title: 'Database, Vector & Caching Layer', icon: 'las la-database' },
+        { key: 'devops', title: 'DevOps, Observability & Cloud', icon: 'las la-cloud-upload-alt' },
+        { key: 'deployment', title: 'Edge & Cloud Deployment', icon: 'las la-rocket' },
         { key: 'architecture', title: 'System Patterns & Protocols', icon: 'las la-sitemap' }
       ];
 
@@ -218,11 +312,11 @@ document.addEventListener('DOMContentLoaded', () => {
         .map(cat => `
           <div class="stack-category-card">
             <div class="stack-category-title">
-              <i class="${cat.icon}"></i> ${cat.title}
+              <i class="${escapeHtml(cat.icon)}"></i> ${escapeHtml(cat.title)}
             </div>
             <div class="stack-pills-wrap">
               ${project.techStack[cat.key].map(item => `
-                <span class="stack-pill-item">${item}</span>
+                <span class="stack-pill-item">${escapeHtml(item)}</span>
               `).join('')}
             </div>
           </div>
@@ -233,7 +327,9 @@ document.addEventListener('DOMContentLoaded', () => {
     updateBottomNav();
 
     // Scroll smoothly to top on project change
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (scrollToTop) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
 
   /* --------------------------------------------------------------------------
@@ -262,7 +358,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function switchProject(newId) {
-    if (PROJECTS_DATA[newId]) {
+    if (hasProject(newId)) {
       renderProjectDetails(newId);
     }
   }
@@ -320,10 +416,14 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.addEventListener('click', () => {
         const targetTabId = btn.getAttribute('data-tab');
 
-        tabButtons.forEach(b => b.classList.remove('active'));
+        tabButtons.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
         tabPanes.forEach(p => p.classList.remove('active'));
 
         btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
         const targetPane = document.getElementById(targetTabId);
         if (targetPane) {
           targetPane.classList.add('active');

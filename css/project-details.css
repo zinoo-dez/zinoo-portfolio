@@ -1825,3 +1825,183 @@
   color: var(--text-primary);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
 }
+
+/* --------------------------------------------------------------------------
+   CASE STUDY: PROBLEM -> ARCHITECTURE FLOW -> KEY DECISIONS -> DEMO ACCESS
+   -------------------------------------------------------------------------- */
+.demo-access-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  background: rgba(var(--primary-rgb), 0.08);
+  border: 1px solid rgba(var(--primary-rgb), 0.28);
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  margin-bottom: var(--space-3);
+}
+
+.demo-access-banner strong {
+  color: var(--primary-text);
+}
+
+.case-brief-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.case-brief-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+}
+
+.case-brief-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: var(--primary-text);
+  margin-bottom: 8px;
+}
+
+.case-brief-text {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.arch-flow-wrap {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.arch-flow-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+}
+
+.arch-flow-title i {
+  color: var(--primary-text);
+  font-size: 1.2rem;
+}
+
+.arch-flow-track {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.arch-flow-node {
+  flex: 1 1 170px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  position: relative;
+}
+
+.arch-flow-step {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--primary-text);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.arch-flow-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+
+.arch-flow-detail {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.arch-flow-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-text);
+  font-size: 1.15rem;
+  flex: 0 0 auto;
+}
+
+.decisions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.decision-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--primary-color);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+}
+
+.decision-choice {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.decision-rationale {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .case-brief-grid,
+  .decisions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .arch-flow-arrow {
+    width: 100%;
+    transform: rotate(90deg);
+  }
+}
+
+[data-theme="light"] .case-brief-card,
+[data-theme="light"] .arch-flow-wrap,
+[data-theme="light"] .decision-card {
+  background: #ffffff;
+  border-color: var(--border-subtle);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+[data-theme="light"] .decision-card {
+  border-left-color: var(--primary-text);
+}
+
+[data-theme="light"] .arch-flow-node {
+  background: #f8fafc;
+}

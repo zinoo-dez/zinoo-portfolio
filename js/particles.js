@@ -3,22 +3,32 @@
    ========================================================================== */
 
 (function () {
-  const canvas = document.createElement('canvas');
-  canvas.id = 'bg-canvas';
-  document.body.prepend(canvas);
+  let canvas = document.getElementById('bg-canvas');
+  if (!canvas) {
+    canvas = document.createElement('canvas');
+    canvas.id = 'bg-canvas';
+    document.body.prepend(canvas);
+  }
 
   const ctx = canvas.getContext('2d');
+  if (!ctx) return;
   let width, height;
   let particles = [];
   let mouse = { x: null, y: null, radius: 150 };
+  let cachedRGB = '40, 233, 140';
 
-  // Calculate RGB from CSS Variable --primary-color or fallback
-  function getPrimaryColorRGB() {
+  // Read CSS variable only when theme changes rather than 60x/sec
+  function refreshPrimaryColorRGB() {
     const style = getComputedStyle(document.documentElement);
     const rgb = style.getPropertyValue('--primary-rgb').trim();
-    if (rgb) return rgb;
-    return '40, 233, 140'; // Default Neon Emerald
+    cachedRGB = rgb || '40, 233, 140';
   }
+
+  const themeObserver = new MutationObserver(refreshPrimaryColorRGB);
+  themeObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['style', 'data-theme']
+  });
 
   function resize() {
     width = canvas.width = window.innerWidth;
@@ -62,7 +72,7 @@
         const dx = mouse.x - this.x;
         const dy = mouse.y - this.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < mouse.radius) {
+        if (dist > 0 && dist < mouse.radius) {
           const force = (mouse.radius - dist) / mouse.radius;
           this.x -= (dx / dist) * force * 3;
           this.y -= (dy / dist) * force * 3;
@@ -125,24 +135,23 @@
     if (isReducedMotion) {
       // Draw a subtle static constellation once without looping
       ctx.clearRect(0, 0, width, height);
-      const rgb = getPrimaryColorRGB();
-      particles.forEach((p) => p.draw(rgb));
-      connectParticles(rgb);
+      particles.forEach((p) => p.draw(cachedRGB));
+      connectParticles(cachedRGB);
       return;
     }
 
     ctx.clearRect(0, 0, width, height);
-    const rgb = getPrimaryColorRGB();
 
     particles.forEach((p) => {
       p.update();
-      p.draw(rgb);
+      p.draw(cachedRGB);
     });
 
-    connectParticles(rgb);
+    connectParticles(cachedRGB);
     requestAnimationFrame(animate);
   }
 
+  refreshPrimaryColorRGB();
   init();
   animate();
 })();
