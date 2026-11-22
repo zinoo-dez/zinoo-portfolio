@@ -2,7 +2,7 @@
 
 **Senior Full-Stack & AI Engineer — Production RAG, LLM Systems & Distributed SaaS**  
 Yangon, Myanmar • Open to Remote (Worldwide / EMEA & US-East Overlap)  
-Email: [zinoo.dev@gmail.com](mailto:zinoo.dev@gmail.com) | LinkedIn: [linkedin.com/in/zin-oo-609889238](https://www.linkedin.com/in/zin-oo-609889238/) | GitHub: [github.com/zinoo-dez](https://github.com/zinoo-dez) | Portfolio: [zinoo.pro](https://zinoo.pro)
+Email: [zinoo.dev@gmail.com](mailto:zinoo.dev@gmail.com) | LinkedIn: [linkedin.com/in/zinoo-dev](https://www.linkedin.com/in/zinoo-dev/) | GitHub: [github.com/zinoo-dez](https://github.com/zinoo-dez) | Portfolio: [zinoo.pro](https://zinoo.pro)
 
 ---
 

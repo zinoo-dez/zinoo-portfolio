@@ -112,6 +112,7 @@ for (const [name, content] of [['cv.html', cvHtml], ['CV.md', cvMd]]) {
   assert(!/B\.Sc\s*Computer Science/i.test(content), `${name} still contains removed Education section`);
   assert(!/Phone:/i.test(content), `${name} still contains Phone label`);
   assert(content.includes('zinoo.pro'), `${name} missing live portfolio URL zinoo.pro`);
+  assert(content.includes('zinoo-dev'), `${name} missing clean LinkedIn URL zinoo-dev`);
   assert(content.includes('VeriKnow') && content.includes('AI Examiner') && content.includes('AI Writer Studio'), `${name} missing flagship AI projects`);
   assert(content.includes('EMEA') && content.includes('US-East'), `${name} missing remote timezone overlap`);
 }
