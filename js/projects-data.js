@@ -2,7 +2,7 @@
  * ============================================================================
  * ZIN OO PORTFOLIO - CENTRALIZED PROJECTS KNOWLEDGE BASE & SPECS
  * Contains detailed architectural, technical advantages, and UI/UX specs
- * for all 12 featured AI & Full-Stack engineering projects.
+ * for all 13 featured AI & Full-Stack engineering projects.
  * ============================================================================
  */
 
@@ -295,6 +295,106 @@ const PROJECTS_DATA = {
       { name: "Viral TikTok / Reels Script Studio", desc: "3-second scroll-stopping hooks paired with timed 30-second spoken scripts." },
       { name: "Cover Photo & Ad Banner Studio", desc: "Generates ready-to-post promotional cover cards and banners in PNG/SVG." },
       { name: "Product Review & 30-Day Content Strategist", desc: "Creates trustworthy product comparisons and monthly posting calendars tailored to target buyers." }
+    ]
+  },
+
+  "resonance": {
+    id: "resonance",
+    title: "Resonance — Cross-Platform Audiophile Music Player & Rust DSP Engine",
+    subtitle: "Tauri v2 + Wait-Free Rust Audio/DSP Pipeline, DSD/CUE/HLS Playback, AI Karaoke Stem Studio & Web/PWA Streaming",
+    category: "fullstack",
+    categoryLabel: "Cross-Platform Systems & Audio DSP",
+    badge: "Systems Flagship",
+    image: "images/project_resonance.png",
+    demoUrl: "https://blob-music.vercel.app",
+    repoUrl: "https://github.com/zinoo-dez/resonance",
+    year: "2025 - 2026",
+    role: "Creator & Lead Systems / Full-Stack Engineer",
+    overview: "A lightweight, high-fidelity cross-platform music player and audio studio built with Tauri v2, a custom Rust-native audio/DSP engine, and React 19 + TypeScript. Supports bit-perfect hardware output (macOS CoreAudio Hog Mode, Windows WASAPI Exclusive, Android Oboe), Pure-Rust DSD64–512 & CUE sheet playback, 64-bit mastering DSP, two-tier vocal stem separation, Gemini-powered synced lyrics, and a full Web/PWA streaming mode.",
+    problem: "Conventional desktop players built on Electron suffer from high memory overhead and JS-thread audio jitter, while lacking bit-perfect hardware exclusivity, native DSD/CUE support, and integrated offline karaoke vocal isolation.",
+    outcome: "Engineered a zero-allocation wait-free SPSC audio loop in Rust with 64-bit biquad DSP, 192 kHz hardware rate switching, two-tier STFT/MDX-NET stem separation, and a parity Web/PWA experience deployed on Vercel.",
+    demoAccess: "Live Web/PWA edition is deployed at blob-music.vercel.app with built-in synthesized demo tracks and Karaoke Studio. Native desktop/mobile source and CI release workflows are public on GitHub.",
+    architectureFlow: [
+      { step: "01 • UI & State", name: "React 19 + Zustand", detail: "Split external-store telemetry, Web Audio DSP & PWA offline storage" },
+      { step: "02 • IPC & Index", name: "Tauri v2 + SQLite", detail: "Typed IPC commands, rusqlite library index, waveform cache & E2EE sync" },
+      { step: "03 • Audio & DSP", name: "Rust Symphonia + Biquad", detail: "64-bit 10-band EQ, WSOLA speed, DSD decimator & STFT/MDX-NET stems" },
+      { step: "04 • Native HAL", name: "Wait-Free SPSC Ring", detail: "Zero-alloc CoreAudio Hog, WASAPI Exclusive & Android Oboe output" }
+    ],
+    keyDecisions: [
+      { choice: "Tauri v2 + Rust Wait-Free SPSC Ring Buffer over Electron", rationale: "Eliminates Chromium audio-process overhead and guarantees lock-free, allocation-free DAC callbacks with direct CoreAudio Hog Mode, WASAPI Exclusive, and Android Oboe routing." },
+      { choice: "Two-Tier Stem Separation (DSP v3 + UVR-MDX-NET) & GCC-PHAT Calibration", rationale: "Provides instant non-blocking playback with background STFT Wiener vocal isolation, optional ONNX MDX-NET inference, and acoustic loopback latency calibration." }
+    ],
+
+    metrics: [
+      { label: "Audio Core", value: "64-bit DSP", desc: "192 kHz biquad EQ & WSOLA" },
+      { label: "DAC Loop", value: "Zero-Alloc", desc: "128B-aligned wait-free SPSC ring" },
+      { label: "Platforms", value: "5 Targets", desc: "macOS, Windows, Linux, Mobile, PWA" },
+      { label: "Stem Engine", value: "2-Tier AI/DSP", desc: "STFT Wiener + UVR-MDX-NET" }
+    ],
+
+    techStack: {
+      ai: ["Gemini Multimodal Audio-to-LRC", "Two-Tier Vocal Stem Separation", "UVR-MDX-NET Complex STFT", "GCC-PHAT Acoustic Calibration", "YIN Pitch Detection"],
+      frontend: ["React 19", "TypeScript (Strict)", "Tailwind CSS v4", "Zustand", "Web Audio API & AudioWorklet"],
+      backend: ["Rust (Edition 2021)", "Tauri v2 IPC", "Node.js Extractor & Proxy", "AES-256-GCM / HMAC-SHA256"],
+      coreEngine: ["Symphonia & Pure-Rust DSD64–512", "64-bit Cascaded Biquad EQ & Limiter", "WSOLA Time-Stretcher (0.5x–2.0x)", "CoreAudio Hog / WASAPI / Android Oboe", "2048-pt RustFFT Spectrum Analyzer"],
+      database: ["SQLite (rusqlite) Library Index", "1.5 GB LRU Stem & Stream Cache", "IndexedDB (PWA Offline Storage)"],
+      devops: ["GitHub Actions CI (Clippy + Vitest)", "Cross-Platform Release Builds", "Vercel PWA Deployment"],
+      architecture: ["Wait-Free SPSC PCM Ring Buffer", "Virtual Segment-Indexed HLS", "CDRWIN .cue Containment Sandbox", "SSRF-Hardened Media Proxy"]
+    },
+
+    technicalAdvantages: [
+      {
+        title: "Wait-Free SPSC Audio Loop & Bit-Perfect Hardware HAL",
+        desc: "A 128-byte cache-aligned Single-Producer Single-Consumer ring buffer feeds OS DAC callbacks with zero mutexes, allocations, or syscalls—supporting macOS CoreAudio Hog Mode, Windows WASAPI Exclusive Event-Driven mode, and Android Oboe.",
+        icon: "las la-microchip"
+      },
+      {
+        title: "64-Bit Mastering DSP, WSOLA & Pure-Rust DSD Decimator",
+        desc: "Combines f64 biquad EQ filters (<-140 dBFS at 192 kHz), 4x ISP lookahead limiting, pitch-preserving WSOLA time-stretching (0.5x–2.0x), and a 64-bit polyphase DSD64–512 to PCM decimator + DoP v1.1 safety interlock.",
+        icon: "las la-sliders-h"
+      },
+      {
+        title: "Two-Tier Vocal Stem Separation & GCC-PHAT Latency Calibration",
+        desc: "Runs an off-main-thread Studio DSP v3 pipeline (STFT-4096, 2D HPSS, REPET-SIM, F0 pitch-comb, and 2×2 Wiener filter) alongside optional UVR-MDX-NET models and Radix-2 FFT GCC-PHAT acoustic loopback calibration.",
+        icon: "las la-wave-square"
+      },
+      {
+        title: "Virtual Segment-Indexed Streaming & Hardened Media Proxy",
+        desc: "Implements O(1) startup and O(log N) seeking across 4-hour+ HLS DJ mixes with a 16 MiB RAM LRU cache, strict SSRF/RFC1918 URL validation, and a 256-bit capability-token LAN DLNA/UPnP media server.",
+        icon: "las la-shield-alt"
+      }
+    ],
+
+    uiUxAdvantages: [
+      {
+        title: "Karaoke Studio with 3-2-1 Cues & Pre-Save Vocal Mixing",
+        desc: "Features a high-contrast isolated theater stage with Burmese/English LRC sync, live YIN pitch feedback, -6..+6 semitone key shifting, and a 5-preset vocal mixing deck rendering -1.0 dBFS stereo WAVs.",
+        icon: "las la-microphone"
+      },
+      {
+        title: "Audiophile Signal Path Inspector & Per-Device Auto-EQ",
+        desc: "Roon-style live Signal Path popover surfaces Bit-Perfect/Exclusive hardware rate & active DSP stages, paired with per-output-device Auto-EQ profiles and safe-volume memory.",
+        icon: "las la-headphones"
+      },
+      {
+        title: "Interactive Waveform Scrubber, Ringtone Cutter & Command Palette",
+        desc: "SQLite-cached amplitude waveforms with A–B looping, a non-destructive raised-cosine Ringtone Cutter, adaptive album-art theming, and a fuzzy Ctrl+K command launcher.",
+        icon: "las la-palette"
+      },
+      {
+        title: "Seamless Desktop, Mobile & PWA Parity",
+        desc: "Full Web Audio AudioWorklet DSP graph, IndexedDB persistence, and MediaSession lock-screen controls deliver a responsive browser experience when running outside Tauri.",
+        icon: "las la-mobile"
+      }
+    ],
+
+    keyModules: [
+      { name: "Wait-Free AudioEngine & Native HAL", desc: "SPSC ring buffer, CoreAudio Hog, WASAPI Exclusive, and Android Oboe backends." },
+      { name: "64-Bit Mastering & Spatial DSP", desc: "10-band/16-band PEQ, WSOLA time-stretcher, harmonic exciter, and 4x ISP limiter." },
+      { name: "Two-Tier Stem & Karaoke Engine", desc: "STFT Wiener + UVR-MDX-NET separation, YIN pitch guide, and GCC-PHAT calibration." },
+      { name: "Multi-Format Decoder & CUE Sandbox", desc: "Symphonia, Pure-Rust DSD64–512, DoP v1.1, and path-sandboxed CDRWIN .cue parser." },
+      { name: "Streaming, HLS & LAN DLNA Cast", desc: "Segment-indexed HLS reader, SSRF-hardened proxy, and UPnP/DLNA media server." },
+      { name: "SQLite Library, Sync & Ringtone Studio", desc: "rusqlite FTS index, E2EE CRDT sync outbox, and raised-cosine WAV ringtone cutter." }
     ]
   },
 
