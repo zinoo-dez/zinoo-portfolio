@@ -1,0 +1,32 @@
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zin Oo — Senior Full-Stack & Applied AI Engineer Portfolio (Astro)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "verify": "npm run check && npm run build && node scripts/verify-portfolio.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zinoo-dez/zinoo-portfolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/zinoo-dez/zinoo-portfolio/issues"
+  },
+  "homepage": "https://github.com/zinoo-dez/zinoo-portfolio#readme",
+  "dependencies": {
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
+}

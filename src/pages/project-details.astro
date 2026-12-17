@@ -1,0 +1,606 @@
+---
+import '../styles/project-details.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { PROJECTS_DATA } from '../data/projects';
+
+const defaultProject = PROJECTS_DATA['veriknow'];
+if (!defaultProject) {
+  throw new Error('Missing default project "veriknow" in projects.json');
+}
+---
+
+<BaseLayout
+  title="Case Study — Zin Oo"
+  description="Technical Case Study & Architecture Deep-Dive — Zin Oo"
+  skipTarget="#detail-content"
+  pageTitleId="page-title"
+>
+  <Header slot="header" variant="detail" />
+
+  <main id="detail-content" class="container detail-main">
+    <section class="detail-hero">
+      <p class="detail-meta">
+        <span id="detail-category-badge">{defaultProject.categoryLabel}</span>
+        <span aria-hidden="true">·</span>
+        <span id="detail-role-badge">{defaultProject.role}</span>
+        <span aria-hidden="true">·</span>
+        <span id="detail-year-badge">{defaultProject.year}</span>
+      </p>
+
+      <h1 class="detail-title" id="detail-title">{defaultProject.title}</h1>
+      <p class="detail-subtitle" id="detail-subtitle">{defaultProject.subtitle}</p>
+
+      <div class="detail-actions">
+        <a href={defaultProject.demoUrl} id="detail-demo-btn" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          Live App ↗
+        </a>
+        <a href={defaultProject.repoUrl ?? 'https://github.com/zinoo-dez'} id="detail-repo-btn" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+          GitHub ↗
+        </a>
+        <button type="button" id="btn-share-project" class="btn-ghost">
+          <span id="share-text">Copy link</span>
+        </button>
+      </div>
+
+      <div class="demo-access-banner" id="detail-demo-access-banner">
+        <strong>Demo &amp; Access:</strong> {defaultProject.demoAccess}
+      </div>
+
+      <div class="detail-metrics-grid" id="detail-metrics-grid">
+        {defaultProject.metrics.map((metric) => (
+          <div class="metric-card">
+            <div class="metric-value">{metric.value}</div>
+            <div class="metric-label">{metric.label}</div>
+            <div class="metric-desc">{metric.desc}</div>
+          </div>
+        ))}
+      </div>
+
+      <figure class="detail-media-frame">
+        <figcaption class="media-caption-bar">
+          <span class="media-url" id="detail-window-url">{defaultProject.demoUrl}</span>
+          <a href={defaultProject.image} id="detail-image-link" target="_blank" rel="noopener noreferrer" class="text-link">
+            Full resolution ↗
+          </a>
+        </figcaption>
+        <div class="media-img-wrap">
+          <img src={defaultProject.image} id="detail-hero-image" alt={defaultProject.title} class="hero-img" fetchpriority="high" width="1024" height="1024">
+        </div>
+      </figure>
+    </section>
+
+    <section class="detail-tabs-section" aria-label="Case Study Details">
+      <div class="tabs-nav-bar" role="tablist" aria-label="Project Case Study Sections">
+        <button type="button" class="tab-nav-btn active" role="tab" id="tab-btn-tech" aria-selected="true" aria-controls="tab-tech-advantages" data-tab="tab-tech-advantages">
+          Architecture &amp; Decisions
+        </button>
+        <button type="button" class="tab-nav-btn" role="tab" id="tab-btn-uiux" aria-selected="false" aria-controls="tab-uiux-advantages" data-tab="tab-uiux-advantages" tabindex="-1">
+          UI/UX
+        </button>
+        <button type="button" class="tab-nav-btn" role="tab" id="tab-btn-overview" aria-selected="false" aria-controls="tab-overview" data-tab="tab-overview" tabindex="-1">
+          Overview &amp; Modules
+        </button>
+        <button type="button" class="tab-nav-btn" role="tab" id="tab-btn-stack" aria-selected="false" aria-controls="tab-tech-stack" data-tab="tab-tech-stack" tabindex="-1">
+          Stack
+        </button>
+      </div>
+
+      <div class="tabs-content-wrap">
+        <div class="tab-pane active" id="tab-tech-advantages" role="tabpanel" aria-labelledby="tab-btn-tech">
+          <div class="case-brief-grid" id="case-brief-grid" hidden></div>
+
+          <div class="arch-flow-wrap" id="arch-flow-container" hidden></div>
+
+          <div id="decisions-section" class="detail-block" hidden>
+            <h2 class="section-label detail-block-label">Key Technical Decisions</h2>
+            <div class="decisions-grid" id="decisions-container"></div>
+          </div>
+
+          <div class="detail-block">
+            <h2 class="section-label detail-block-label">Technical Strengths</h2>
+            <div class="advantages-grid" id="tech-advantages-container"></div>
+          </div>
+
+          <div class="detail-block">
+            <h2 class="section-label detail-block-label">System Patterns &amp; Protocols</h2>
+            <div id="tech-architecture-callout" class="arch-patterns-line"></div>
+          </div>
+        </div>
+
+        <div class="tab-pane" id="tab-uiux-advantages" role="tabpanel" aria-labelledby="tab-btn-uiux" hidden>
+          <div class="detail-block">
+            <h2 class="section-label detail-block-label">UI/UX Engineering &amp; Ergonomics</h2>
+            <div class="advantages-grid" id="uiux-advantages-container"></div>
+          </div>
+        </div>
+
+        <div class="tab-pane" id="tab-overview" role="tabpanel" aria-labelledby="tab-btn-overview" hidden>
+          <div class="detail-block">
+            <h2 class="section-label detail-block-label">Project Overview</h2>
+            <p class="overview-desc" id="overview-long-desc"></p>
+          </div>
+
+          <div class="detail-block">
+            <h2 class="section-label detail-block-label">Core Modules</h2>
+            <div class="modules-grid" id="key-modules-container"></div>
+          </div>
+        </div>
+
+        <div class="tab-pane" id="tab-tech-stack" role="tabpanel" aria-labelledby="tab-btn-stack" hidden>
+          <div class="detail-block">
+            <h2 class="section-label detail-block-label">Technology &amp; Infrastructure</h2>
+            <dl class="stack-list" id="stack-categories-container"></dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="detail-bottom-nav" aria-label="Case study pagination">
+      <button type="button" id="btn-bottom-prev" class="bottom-nav-btn prev">
+        <span class="bottom-nav-dir">← Previous</span>
+        <span class="bottom-nav-title" id="bottom-prev-title">Previous Project</span>
+      </button>
+
+      <button type="button" id="btn-bottom-next" class="bottom-nav-btn next">
+        <span class="bottom-nav-dir">Next →</span>
+        <span class="bottom-nav-title" id="bottom-next-title">Next Project</span>
+      </button>
+    </nav>
+
+    <section class="detail-cta-strip">
+      <p>Interested in similar architecture or full-stack AI engineering?</p>
+      <a href="index.html#contact" class="text-link">Get in touch →</a>
+    </section>
+  </main>
+
+  <Footer slot="footer" backHref="index.html#portfolio" backLabel="All work ↑" />
+
+  <div slot="after" id="toast-notify" class="toast-notify" role="status" aria-live="polite" hidden>
+    <span id="toast-message">Link copied to clipboard.</span>
+  </div>
+</BaseLayout>
+
+<script>
+  import { PROJECTS_DATA, PROJECT_IDS, type Project, type TechStack } from '../data/projects';
+
+  type HistoryMode = 'push' | 'replace' | 'none';
+
+  const hasProject = (id: string | null): id is string =>
+    typeof id === 'string' && Object.prototype.hasOwnProperty.call(PROJECTS_DATA, id);
+
+  const escapeHtml = (value: unknown): string =>
+    String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+  const getProjectIdFromUrl = (): string | null => {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('id') || params.get('project');
+  };
+
+  let currentProjectId: string = getProjectIdFromUrl() || 'veriknow';
+  if (!hasProject(currentProjectId)) {
+    currentProjectId = 'veriknow';
+  }
+
+  let resetTabToFirst = (): void => {};
+
+  function setProjectIdInUrl(id: string, historyMode: HistoryMode = 'push'): void {
+    if (historyMode === 'none') return;
+    const url = new URL(window.location.href);
+    url.searchParams.set('id', id);
+    if (historyMode === 'replace') {
+      window.history.replaceState({ projectId: id }, '', url.toString());
+    } else {
+      window.history.pushState({ projectId: id }, '', url.toString());
+    }
+  }
+
+  function getPrevAndNextProjectIds(): { prevId: string; nextId: string } {
+    const currentIndex = PROJECT_IDS.indexOf(currentProjectId);
+    const prevIndex = (currentIndex - 1 + PROJECT_IDS.length) % PROJECT_IDS.length;
+    const nextIndex = (currentIndex + 1) % PROJECT_IDS.length;
+    return {
+      prevId: PROJECT_IDS[prevIndex] ?? 'veriknow',
+      nextId: PROJECT_IDS[nextIndex] ?? 'veriknow',
+    };
+  }
+
+  function updateBottomNav(): void {
+    const { prevId, nextId } = getPrevAndNextProjectIds();
+    const prevProject = PROJECTS_DATA[prevId];
+    const nextProject = PROJECTS_DATA[nextId];
+
+    const prevTitle = document.getElementById('bottom-prev-title');
+    const nextTitle = document.getElementById('bottom-next-title');
+
+    if (prevTitle && prevProject) prevTitle.textContent = prevProject.title;
+    if (nextTitle && nextProject) nextTitle.textContent = nextProject.title;
+  }
+
+  function renderProjectDetails(
+    id: string,
+    options: { historyMode?: HistoryMode; scrollToTop?: boolean } = {}
+  ): void {
+    if (!hasProject(id)) return;
+    const project: Project | undefined = PROJECTS_DATA[id];
+    if (!project) return;
+
+    const { historyMode = 'push', scrollToTop = true } = options;
+
+    currentProjectId = id;
+    setProjectIdInUrl(id, historyMode);
+
+    const setText = (elId: string, value: string): void => {
+      const el = document.getElementById(elId);
+      if (el) el.textContent = value;
+    };
+
+    setText('page-title', `${project.title} — Case Study | Zin Oo`);
+    setText('detail-category-badge', project.categoryLabel);
+    setText('detail-role-badge', project.role);
+    setText('detail-year-badge', project.year);
+    setText('detail-title', project.title);
+    setText('detail-subtitle', project.subtitle);
+
+    const demoBtn = document.getElementById('detail-demo-btn');
+    if (demoBtn instanceof HTMLAnchorElement) {
+      if (project.demoUrl && project.demoUrl !== '#') {
+        demoBtn.href = project.demoUrl;
+        demoBtn.hidden = false;
+      } else {
+        demoBtn.hidden = true;
+      }
+    }
+
+    const repoBtn = document.getElementById('detail-repo-btn');
+    if (repoBtn instanceof HTMLAnchorElement) {
+      if (project.repoUrl) {
+        repoBtn.href = project.repoUrl;
+        repoBtn.hidden = false;
+      } else {
+        repoBtn.hidden = true;
+      }
+    }
+
+    const demoBanner = document.getElementById('detail-demo-access-banner');
+    if (demoBanner) {
+      if (project.demoAccess) {
+        demoBanner.innerHTML = `<strong>Demo &amp; Access:</strong> ${escapeHtml(project.demoAccess)}`;
+        demoBanner.hidden = false;
+      } else {
+        demoBanner.hidden = true;
+        demoBanner.textContent = '';
+      }
+    }
+
+    const displayUrl =
+      project.demoUrl && project.demoUrl.startsWith('http')
+        ? project.demoUrl
+        : `https://zinoo.pro/project-details.html?id=${project.id}`;
+    setText('detail-window-url', displayUrl);
+
+    const heroImg = document.getElementById('detail-hero-image');
+    if (heroImg instanceof HTMLImageElement) {
+      heroImg.src = project.image;
+      heroImg.alt = project.title;
+    }
+
+    const imgLink = document.getElementById('detail-image-link');
+    if (imgLink instanceof HTMLAnchorElement) {
+      imgLink.href = project.image;
+    }
+
+    const metricsGrid = document.getElementById('detail-metrics-grid');
+    if (metricsGrid && project.metrics) {
+      metricsGrid.innerHTML = project.metrics
+        .map(
+          (m) => `
+        <div class="metric-card">
+          <div class="metric-value">${escapeHtml(m.value)}</div>
+          <div class="metric-label">${escapeHtml(m.label)}</div>
+          <div class="metric-desc">${escapeHtml(m.desc)}</div>
+        </div>
+      `
+        )
+        .join('');
+    }
+
+    const briefGrid = document.getElementById('case-brief-grid');
+    if (briefGrid) {
+      if (project.problem && project.outcome) {
+        briefGrid.innerHTML = `
+          <div>
+            <h2 class="case-brief-label">Problem Statement</h2>
+            <p class="case-brief-text">${escapeHtml(project.problem)}</p>
+          </div>
+          <div>
+            <h2 class="case-brief-label">Production Outcome</h2>
+            <p class="case-brief-text">${escapeHtml(project.outcome)}</p>
+          </div>
+        `;
+        briefGrid.hidden = false;
+      } else {
+        briefGrid.hidden = true;
+        briefGrid.textContent = '';
+      }
+    }
+
+    const archFlowContainer = document.getElementById('arch-flow-container');
+    if (archFlowContainer) {
+      if (Array.isArray(project.architectureFlow) && project.architectureFlow.length > 0) {
+        const flowNodes = project.architectureFlow
+          .map(
+            (node, idx, arr) => `
+          <div class="arch-flow-node">
+            <div class="arch-flow-step">${escapeHtml(node.step)}</div>
+            <div class="arch-flow-name">${escapeHtml(node.name)}</div>
+            <div class="arch-flow-detail">${escapeHtml(node.detail)}</div>
+          </div>
+          ${idx < arr.length - 1 ? '<div class="arch-flow-arrow" aria-hidden="true">→</div>' : ''}
+        `
+          )
+          .join('');
+        archFlowContainer.innerHTML = `
+          <h2 class="section-label detail-block-label">System Architecture Flow</h2>
+          <div class="arch-flow-track">${flowNodes}</div>
+        `;
+        archFlowContainer.hidden = false;
+      } else {
+        archFlowContainer.hidden = true;
+        archFlowContainer.textContent = '';
+      }
+    }
+
+    const decisionsSection = document.getElementById('decisions-section');
+    const decisionsContainer = document.getElementById('decisions-container');
+    if (decisionsSection && decisionsContainer) {
+      if (Array.isArray(project.keyDecisions) && project.keyDecisions.length > 0) {
+        decisionsContainer.innerHTML = project.keyDecisions
+          .map(
+            (d) => `
+          <div class="decision-card">
+            <h3 class="decision-choice">${escapeHtml(d.choice)}</h3>
+            <p class="decision-rationale">${escapeHtml(d.rationale)}</p>
+          </div>
+        `
+          )
+          .join('');
+        decisionsSection.hidden = false;
+      } else {
+        decisionsSection.hidden = true;
+        decisionsContainer.textContent = '';
+      }
+    }
+
+    const techAdvContainer = document.getElementById('tech-advantages-container');
+    if (techAdvContainer && project.technicalAdvantages) {
+      techAdvContainer.innerHTML = project.technicalAdvantages
+        .map(
+          (adv, idx) => `
+        <div class="advantage-card">
+          <h3 class="advantage-title"><span class="advantage-index" aria-hidden="true">${String(idx + 1).padStart(2, '0')}</span> ${escapeHtml(adv.title)}</h3>
+          <p class="advantage-desc">${escapeHtml(adv.desc)}</p>
+        </div>
+      `
+        )
+        .join('');
+    }
+
+    const techArchCallout = document.getElementById('tech-architecture-callout');
+    if (techArchCallout && project.techStack) {
+      const archItems = project.techStack.architecture || [];
+      techArchCallout.textContent = archItems.join(' · ');
+    }
+
+    const uiuxAdvContainer = document.getElementById('uiux-advantages-container');
+    if (uiuxAdvContainer && project.uiUxAdvantages) {
+      uiuxAdvContainer.innerHTML = project.uiUxAdvantages
+        .map(
+          (adv, idx) => `
+        <div class="advantage-card">
+          <h3 class="advantage-title"><span class="advantage-index" aria-hidden="true">${String(idx + 1).padStart(2, '0')}</span> ${escapeHtml(adv.title)}</h3>
+          <p class="advantage-desc">${escapeHtml(adv.desc)}</p>
+        </div>
+      `
+        )
+        .join('');
+    }
+
+    setText('overview-long-desc', project.overview);
+
+    const keyModulesContainer = document.getElementById('key-modules-container');
+    if (keyModulesContainer && project.keyModules) {
+      keyModulesContainer.innerHTML = project.keyModules
+        .map(
+          (mod) => `
+        <div class="module-card">
+          <h3 class="module-name">${escapeHtml(mod.name)}</h3>
+          <p class="module-desc">${escapeHtml(mod.desc)}</p>
+        </div>
+      `
+        )
+        .join('');
+    }
+
+    const stackCategoriesContainer = document.getElementById('stack-categories-container');
+    if (stackCategoriesContainer && project.techStack) {
+      const categories: Array<{ key: keyof TechStack; title: string }> = [
+        { key: 'ai', title: 'AI & Retrieval' },
+        { key: 'frontend', title: 'Frontend' },
+        { key: 'backend', title: 'Backend' },
+        { key: 'coreEngine', title: 'Core Engine' },
+        { key: 'database', title: 'Data & Cache' },
+        { key: 'devops', title: 'DevOps & Cloud' },
+        { key: 'deployment', title: 'Deployment' },
+        { key: 'architecture', title: 'Patterns' },
+      ];
+
+      stackCategoriesContainer.innerHTML = categories
+        .filter((cat) => {
+          const items = project.techStack[cat.key];
+          return Array.isArray(items) && items.length > 0;
+        })
+        .map((cat) => {
+          const items = project.techStack[cat.key] ?? [];
+          return `
+          <div class="stack-row">
+            <dt>${escapeHtml(cat.title)}</dt>
+            <dd>${escapeHtml(items.join(' · '))}</dd>
+          </div>
+        `;
+        })
+        .join('');
+    }
+
+    updateBottomNav();
+
+    if (scrollToTop) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  function switchProject(newId: string): void {
+    if (hasProject(newId)) {
+      resetTabToFirst();
+      renderProjectDetails(newId);
+    }
+  }
+
+  function setupProjectSwitcher(): void {
+    const btnTopPrev = document.getElementById('btn-prev-project');
+    const btnTopNext = document.getElementById('btn-next-project');
+    const btnBottomPrev = document.getElementById('btn-bottom-prev');
+    const btnBottomNext = document.getElementById('btn-bottom-next');
+
+    const handlePrev = (): void => switchProject(getPrevAndNextProjectIds().prevId);
+    const handleNext = (): void => switchProject(getPrevAndNextProjectIds().nextId);
+
+    btnTopPrev?.addEventListener('click', handlePrev);
+    btnTopNext?.addEventListener('click', handleNext);
+    btnBottomPrev?.addEventListener('click', handlePrev);
+    btnBottomNext?.addEventListener('click', handleNext);
+  }
+
+  function setupKeyboardShortcuts(): void {
+    document.addEventListener('keydown', (e) => {
+      if (e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const activeTag = document.activeElement?.tagName ?? '';
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(activeTag)) return;
+      if (e.target instanceof Element && e.target.closest('[role="tablist"]')) return;
+
+      if (e.key === 'ArrowLeft') {
+        switchProject(getPrevAndNextProjectIds().prevId);
+      } else if (e.key === 'ArrowRight') {
+        switchProject(getPrevAndNextProjectIds().nextId);
+      }
+    });
+  }
+
+  function setupTabNavigation(): void {
+    const tabButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.tab-nav-btn'));
+    const tabPanes = Array.from(document.querySelectorAll<HTMLElement>('.tab-pane'));
+
+    function activateTab(btn: HTMLButtonElement): void {
+      const targetTabId = btn.getAttribute('data-tab');
+
+      tabButtons.forEach((b) => {
+        const isCurrent = b === btn;
+        b.classList.toggle('active', isCurrent);
+        b.setAttribute('aria-selected', String(isCurrent));
+        b.tabIndex = isCurrent ? 0 : -1;
+      });
+
+      tabPanes.forEach((pane) => {
+        const isTarget = pane.id === targetTabId;
+        pane.classList.toggle('active', isTarget);
+        pane.hidden = !isTarget;
+      });
+    }
+
+    resetTabToFirst = (): void => {
+      const first = tabButtons[0];
+      if (first) activateTab(first);
+    };
+
+    tabButtons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => activateTab(btn));
+
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          const next = tabButtons[(idx + 1) % tabButtons.length];
+          if (next) {
+            activateTab(next);
+            next.focus();
+          }
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const prev = tabButtons[(idx - 1 + tabButtons.length) % tabButtons.length];
+          if (prev) {
+            activateTab(prev);
+            prev.focus();
+          }
+        }
+      });
+    });
+  }
+
+  function setupShareButton(): void {
+    const shareBtn = document.getElementById('btn-share-project');
+    const shareText = document.getElementById('share-text');
+    const toast = document.getElementById('toast-notify');
+    const toastMsg = document.getElementById('toast-message');
+    let toastTimer: ReturnType<typeof setTimeout> | null = null;
+
+    if (!shareBtn) return;
+
+    shareBtn.addEventListener('click', async () => {
+      const shareUrl = window.location.href;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(shareUrl);
+        } else {
+          const tempInput = document.createElement('input');
+          tempInput.value = shareUrl;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+        }
+
+        if (shareText) shareText.textContent = 'Copied';
+        if (toast && toastMsg) {
+          toastMsg.textContent = 'Case study link copied.';
+          toast.hidden = false;
+        }
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          if (shareText) shareText.textContent = 'Copy link';
+          if (toast) toast.hidden = true;
+        }, 2400);
+      } catch (err) {
+        console.error('Failed to copy link', err);
+      }
+    });
+  }
+
+  window.addEventListener('popstate', () => {
+    const id = getProjectIdFromUrl() || 'veriknow';
+    if (hasProject(id)) {
+      currentProjectId = id;
+      renderProjectDetails(currentProjectId, { historyMode: 'none', scrollToTop: true });
+    }
+  });
+
+  renderProjectDetails(currentProjectId, { historyMode: 'replace', scrollToTop: false });
+  setupTabNavigation();
+  setupProjectSwitcher();
+  setupKeyboardShortcuts();
+  setupShareButton();
+</script>

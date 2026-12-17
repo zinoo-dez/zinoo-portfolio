@@ -1,0 +1,16 @@
+---
+interface Props {
+  backHref?: string;
+  backLabel?: string;
+}
+
+const { backHref = '#home', backLabel = 'Back to top ↑' } = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© 2026 Zin Oo</span>
+    <span>zinoo.pro</span>
+    <a href={backHref}>{backLabel}</a>
+  </div>
+</footer>

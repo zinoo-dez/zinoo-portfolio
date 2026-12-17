@@ -1,0 +1,36 @@
+---
+interface Props {
+  variant: 'home' | 'detail';
+}
+
+const { variant } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    {variant === 'home' ? (
+      <>
+        <a href="#home" class="wordmark">Zin Oo</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#portfolio">Work</a>
+          <a href="#resume">Experience</a>
+          <a href="#contact">Contact</a>
+          <a href="cv.html" target="_blank" rel="noopener noreferrer">CV ↗</a>
+        </nav>
+      </>
+    ) : (
+      <>
+        <div class="detail-header-left">
+          <a href="index.html#portfolio" class="text-link">← All work</a>
+          <span class="header-sep" aria-hidden="true">/</span>
+          <a href="index.html" class="wordmark">Zin Oo</a>
+        </div>
+
+        <div class="detail-header-actions">
+          <button type="button" id="btn-prev-project" class="btn-ghost" title="Previous Project (Arrow Left)">← Prev</button>
+          <button type="button" id="btn-next-project" class="btn-ghost" title="Next Project (Arrow Right)">Next →</button>
+        </div>
+      </>
+    )}
+  </div>
+</header>

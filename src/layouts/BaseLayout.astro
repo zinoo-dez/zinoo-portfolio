@@ -1,0 +1,54 @@
+---
+import '../styles/style.css';
+
+interface Props {
+  title: string;
+  description: string;
+  keywords?: string;
+  skipTarget?: string;
+  pageTitleId?: string;
+}
+
+const {
+  title,
+  description,
+  keywords,
+  skipTarget = '#main',
+  pageTitleId,
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content={description}>
+  {keywords && <meta name="keywords" content={keywords}>}
+  <title id={pageTitleId}>{title}</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <slot name="head" />
+</head>
+
+<body>
+  <a href={skipTarget} class="skip-link">Skip to content</a>
+
+  <slot name="header" />
+
+  <slot />
+
+  <slot name="footer" />
+
+  <slot name="after" />
+</body>
+
+</html>
