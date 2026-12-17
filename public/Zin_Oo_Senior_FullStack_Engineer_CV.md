@@ -1,6 +1,6 @@
 # Zin Oo
 
-**Senior Full-Stack & Applied AI Engineer · Solo 0-to-1 Builder**  
+**Senior Full-Stack & Applied AI Engineer**  
 Yangon, Myanmar · Open to Remote & Freelance (Worldwide / EMEA & US-East Overlap)  
 [zinoo.dev@gmail.com](mailto:zinoo.dev@gmail.com) · [zinoo.pro](https://zinoo.pro) · [linkedin.com/in/zinoo-dev](https://www.linkedin.com/in/zinoo-dev/) · [github.com/zinoo-dez](https://github.com/zinoo-dez)
 
