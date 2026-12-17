@@ -33,40 +33,6 @@
       border-radius: 4px;
     }
 
-    /* Print Action Bar (Hidden on print) */
-    .action-bar {
-      max-width: 820px;
-      margin: 0 auto 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 18px;
-      background: #1e293b;
-      color: #ffffff;
-      border-radius: 6px;
-    }
-
-    .action-bar span {
-      font-size: 13px;
-      font-weight: 500;
-    }
-
-    .print-btn {
-      background: #10b981;
-      color: #ffffff;
-      border: none;
-      padding: 8px 18px;
-      border-radius: 4px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .print-btn:hover {
-      background: #059669;
-    }
-
     /* Header */
     header {
       text-align: center;
@@ -220,10 +186,6 @@
         font-size: 9pt;
       }
 
-      .action-bar {
-        display: none !important;
-      }
-
       .cv-container {
         box-shadow: none;
         padding: 0;
@@ -254,12 +216,6 @@
 </head>
 
 <body>
-
-  <!-- Screen Top Bar -->
-  <div class="action-bar">
-    <span><b>ATS-Friendly 2-Page CV:</b> Text-selectable single-column format optimized for US/UK remote hiring.</span>
-    <button type="button" class="print-btn" onclick="window.print()">Print / Save as PDF</button>
-  </div>
 
   <main class="cv-container">
     <!-- Header -->
