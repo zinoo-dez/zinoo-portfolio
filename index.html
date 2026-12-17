@@ -4,963 +4,336 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark light">
+  <meta name="color-scheme" content="light">
   <meta name="description"
-    content="Zin Oo - Senior Full-Stack & AI Engineer building production Hybrid RAG platforms, bilingual Vision OCR grading systems, multimodal AI apps, and high-concurrency enterprise ERP/microservices.">
+    content="Zin Oo — Senior Full-Stack & Applied AI Engineer building Hybrid RAG platforms, bilingual Vision OCR systems, and high-concurrency enterprise ERP & microservices.">
   <meta name="keywords"
-    content="AI Engineer, Applied AI Engineer, LLM Engineer, RAG, pgvector, Gemini, Claude, OpenAI, OCR, Senior Full-Stack Engineer, Next.js, TypeScript, NestJS, Laravel, PostgreSQL, Redis">
-  <title>Zin Oo | Senior Full-Stack & AI Engineer Portfolio</title>
-  <!-- Favicon -->
+    content="Zin Oo, AI Engineer, Applied AI Engineer, Senior Full-Stack Engineer, Hybrid RAG, pgvector, TypeScript, Next.js, NestJS, Laravel, PostgreSQL, Redis">
+  <title>Zin Oo — Senior Full-Stack &amp; AI Engineer</title>
   <link rel="icon" type="image/png" href="images/favicon.png">
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet">
 
-  <!-- Line Awesome Icons CDN -->
-  <link rel="stylesheet"
-    href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
-
-  <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/project-details.css">
 </head>
 
 <body>
+  <a href="#main" class="skip-link">Skip to content</a>
 
-  <!-- Main Grid App Container -->
-  <div class="app-container">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="wordmark">Zin Oo</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#portfolio">Work</a>
+        <a href="#resume">Experience</a>
+        <a href="#contact">Contact</a>
+        <a href="cv.html" target="_blank" rel="noopener noreferrer">CV ↗</a>
+      </nav>
+    </div>
+  </header>
 
-    <!-- 1. LEFT STICKY PROFILE SIDEBAR -->
-    <aside class="left-sidebar">
-      <div class="sidebar-header">
-        <a href="/" class="sidebar-logo" aria-label="Go to top">
-          <i class="las la-code"></i> ZinOo<span>.</span>
-        </a>
-        <div class="status-badge">
-          <span class="status-dot"></span> Available
-        </div>
-      </div>
-
-      <div class="profile-img-wrap">
-        <img src="images/profile.jpg?v=20260816" alt="Zin Oo - Senior Full-Stack & AI Engineer" fetchpriority="high" width="176" height="176">
-      </div>
-
-      <div class="profile-details">
-        <p class="profile-name">Zin Oo</p>
-        <p class="profile-title">Senior Full-Stack & AI Engineer</p>
-        <p class="profile-location">
-          <i class="las la-map-marker-alt"></i> Yangon, Myanmar • Remote (EMEA / US Overlap)
+  <main id="main">
+    <section id="home" class="hero">
+      <div class="container">
+        <p class="eyebrow">Senior Full-Stack &amp; AI Engineer — Yangon · Remote (EMEA / US-East)</p>
+        <h1 class="hero-title">Production AI &amp; distributed systems, engineered <em>end-to-end</em>.</h1>
+        <p class="hero-lead">
+          Zin Oo — 8+ years shipping multi-tenant Hybrid RAG platforms, bilingual Vision OCR grading pipelines,
+          and high-concurrency enterprise ERP and microservices. Built to stay fast, observable, and reliable under production load.
         </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">Get in touch</a>
+          <a href="cv.html" target="_blank" rel="noopener noreferrer" class="text-link">Read 2-page CV ↗</a>
+        </div>
+        <ul class="hero-facts" aria-label="Key metrics">
+          <li>8+ years engineering</li>
+          <li aria-hidden="true">·</li>
+          <li>4 live AI systems</li>
+          <li aria-hidden="true">·</li>
+          <li>28+ shipped projects</li>
+        </ul>
+      </div>
+    </section>
 
-        <div class="social-links">
-          <a href="https://github.com/zinoo-dez" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub"><i
-              class="lab la-github"></i></a>
-          <a href="https://www.linkedin.com/in/zinoo-dev/" target="_blank" rel="noopener noreferrer" class="social-btn"
-            aria-label="LinkedIn"><i class="lab la-linkedin-in"></i></a>
-          <a href="https://x.com/ZinooDev" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Twitter"><i
-              class="lab la-twitter"></i></a>
-          <a href="https://t.me/zinoodev" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Telegram"><i
-              class="lab la-telegram-plane"></i></a>
+    <section id="portfolio" class="editorial-section">
+      <div class="container section-grid">
+        <h2 class="section-label">Selected Work</h2>
+
+        <div>
+          <ol class="work-list">
+            <li class="work-item">
+              <span class="work-index">01</span>
+              <div class="work-content">
+                <h3 class="work-title">VeriKnow — Enterprise Hybrid RAG Platform</h3>
+                <p class="work-summary">
+                  Multi-tenant knowledge assistant merging PostgreSQL pgvector and BM25 Reciprocal Rank Fusion with cross-encoder re-ranking, automated PII redaction, and clickable exact-page citations.
+                </p>
+                <p class="work-meta">&lt;800ms Redis semantic cache · 3-LLM failover · Next.js / TypeScript / pgvector</p>
+                <div class="work-links">
+                  <a href="project-details.html?id=veriknow" class="text-link" data-project-id="veriknow" aria-label="Case study: VeriKnow">Case study →</a>
+                  <a href="https://knowledgehelper.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-link" aria-label="Live app: VeriKnow">Live ↗</a>
+                  <a href="https://knowledgehelper.vercel.app/docs" target="_blank" rel="noopener noreferrer" class="text-link" aria-label="Docs: VeriKnow">Docs ↗</a>
+                </div>
+              </div>
+              <span class="work-year">2026</span>
+            </li>
+
+            <li class="work-item">
+              <span class="work-index">02</span>
+              <div class="work-content">
+                <h3 class="work-title">AI Examiner — Bilingual OCR &amp; Rubric Exam Grader</h3>
+                <p class="work-summary">
+                  Multi-tenant exam grading PWA combining Myanmar and English handwriting OCR, rubric-grounded LLM evaluation with confidence scores, offline mobile scanning, and a 1-click Human-in-the-Loop review copilot.
+                </p>
+                <p class="work-meta">10× faster grading · 10,000+ script batches · 99.9% SLA · Air-gap LLM option</p>
+                <div class="work-links">
+                  <a href="project-details.html?id=exam-mm" class="text-link" data-project-id="exam-mm" aria-label="Case study: AI Examiner">Case study →</a>
+                  <a href="https://exam-mm.com/" target="_blank" rel="noopener noreferrer" class="text-link" aria-label="Live app: AI Examiner">Live ↗</a>
+                </div>
+              </div>
+              <span class="work-year">2026</span>
+            </li>
+
+            <li class="work-item">
+              <span class="work-index">03</span>
+              <div class="work-content">
+                <h3 class="work-title">AI Writer Studio — Multimodal Burmese GenAI SaaS</h3>
+                <p class="work-summary">
+                  Zero-prompt generative studio converting simple product inputs into colloquial Burmese ad copy, 30-second video scripts, and simultaneous PNG/SVG banners with cardless KPay/Wave billing.
+                </p>
+                <p class="work-meta">5 structured workflows · Zero-auth simulator · Next.js PWA / TypeScript</p>
+                <div class="work-links">
+                  <a href="project-details.html?id=ai-writer-studio" class="text-link" data-project-id="ai-writer-studio" aria-label="Case study: AI Writer Studio">Case study →</a>
+                  <a href="https://ai-mm.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-link" aria-label="Live app: AI Writer Studio">Live ↗</a>
+                </div>
+              </div>
+              <span class="work-year">2026</span>
+            </li>
+
+            <li class="work-item">
+              <span class="work-index">04</span>
+              <div class="work-content">
+                <h3 class="work-title">Resonance — Audiophile Music Player &amp; Rust DSP</h3>
+                <p class="work-summary">
+                  Cross-platform audio player and mastering studio built on Tauri v2 and a wait-free Rust DSP core, supporting bit-perfect CoreAudio/WASAPI/Oboe output, DSD64–512, and vocal stem separation.
+                </p>
+                <p class="work-meta">Tauri v2 · Wait-free Rust DSP · React 19 · CoreAudio / WASAPI / Oboe</p>
+                <div class="work-links">
+                  <a href="project-details.html?id=resonance" class="text-link" data-project-id="resonance" aria-label="Case study: Resonance">Case study →</a>
+                  <a href="https://blob-music.vercel.app" target="_blank" rel="noopener noreferrer" class="text-link" aria-label="Live PWA: Resonance">Live PWA ↗</a>
+                  <a href="https://github.com/zinoo-dez/resonance" target="_blank" rel="noopener noreferrer" class="text-link" aria-label="GitHub: Resonance">GitHub ↗</a>
+                </div>
+              </div>
+              <span class="work-year">2026</span>
+            </li>
+          </ol>
+
+          <div class="stack-block" id="archive">
+            <div class="archive-header">
+              <h3 class="section-label stack-heading">Archive (09)</h3>
+              <div class="filter-bar" role="group" aria-label="Filter archived projects">
+                <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI</button>
+                <button type="button" class="filter-btn" data-filter="enterprise" aria-pressed="false">Enterprise</button>
+                <button type="button" class="filter-btn" data-filter="tools" aria-pressed="false">Tools</button>
+              </div>
+            </div>
+
+            <div class="archive-list">
+              <a href="project-details.html?id=enterprise-erp" class="archive-row" data-project-id="enterprise-erp" data-category="enterprise">
+                <span class="archive-title">Enterprise ERP &amp; Operations Platform</span>
+                <span class="archive-scope">Ledger · 500K+ vouchers/mo</span>
+                <span class="archive-year">2025 →</span>
+              </a>
+              <a href="project-details.html?id=billiards-erp" class="archive-row" data-project-id="billiards-erp" data-category="enterprise">
+                <span class="archive-title">Billiards Club ERP &amp; POS Suite</span>
+                <span class="archive-scope">Real-time WebSocket POS</span>
+                <span class="archive-year">2025 →</span>
+              </a>
+              <a href="project-details.html?id=shoppulse" class="archive-row" data-project-id="shoppulse" data-category="enterprise ai">
+                <span class="archive-title">ShopPulse Microservices Engine</span>
+                <span class="archive-scope">14 NestJS services · gRPC</span>
+                <span class="archive-year">2025 →</span>
+              </a>
+              <a href="project-details.html?id=ai-abc" class="archive-row" data-project-id="ai-abc" data-category="ai tools">
+                <span class="archive-title">Abc AI Engineering Hub</span>
+                <span class="archive-scope">Production LLMOps guide</span>
+                <span class="archive-year">2024 →</span>
+              </a>
+              <a href="project-details.html?id=gostep" class="archive-row" data-project-id="gostep" data-category="tools">
+                <span class="archive-title">GoStep System Design</span>
+                <span class="archive-scope">Distributed systems simulators</span>
+                <span class="archive-year">2024 →</span>
+              </a>
+              <a href="project-details.html?id=easygrpc" class="archive-row" data-project-id="easygrpc" data-category="tools">
+                <span class="archive-title">Easy gRPC Studio</span>
+                <span class="archive-scope">Visual Protobuf playground</span>
+                <span class="archive-year">2024 →</span>
+              </a>
+              <a href="project-details.html?id=easygraphql" class="archive-row" data-project-id="easygraphql" data-category="tools">
+                <span class="archive-title">Easy GraphQL Visualizer</span>
+                <span class="archive-scope">Schema graph &amp; query builder</span>
+                <span class="archive-year">2024 →</span>
+              </a>
+              <a href="project-details.html?id=freecountries" class="archive-row" data-project-id="freecountries" data-category="tools">
+                <span class="archive-title">Free Countries API</span>
+                <span class="archive-scope">Global dataset &amp; REST portal</span>
+                <span class="archive-year">2024 →</span>
+              </a>
+              <a href="project-details.html?id=learnprd" class="archive-row" data-project-id="learnprd" data-category="tools">
+                <span class="archive-title">Learn PRD</span>
+                <span class="archive-scope">Product specification standards</span>
+                <span class="archive-year">2024 →</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="sidebar-actions">
-        <a href="cv.html" target="_blank" rel="noopener noreferrer" class="sidebar-action-btn secondary">
-          <i class="las la-file-alt"></i> View / Print CV
-        </a>
-        <a href="#contact" class="sidebar-action-btn">
-          <i class="las la-paper-plane"></i> Hire Me!
-        </a>
+    <section id="resume" class="editorial-section">
+      <div class="container section-grid">
+        <h2 class="section-label">Experience</h2>
+
+        <div>
+          <ol class="exp-list">
+            <li class="exp-item">
+              <span class="exp-period">2023 – Present</span>
+              <div>
+                <h3 class="exp-role">Senior Full-Stack Software Engineer</h3>
+                <p class="exp-company">WTC Technology · Yangon</p>
+                <p class="exp-desc">
+                  Architected multi-tenant ERP, POS, and hospitality platforms in Next.js 15, TypeScript, Laravel 11, MySQL 8, and Redis. Cut ledger query latency &gt;79% (120ms → &lt;25ms) across 500K+ monthly vouchers, delivered &lt;100ms WebSocket POS sync, and accelerated CI/CD releases by 40%.
+                </p>
+              </div>
+            </li>
+
+            <li class="exp-item">
+              <span class="exp-period">2022 – 2023</span>
+              <div>
+                <h3 class="exp-role">Senior Full-Stack Consultant</h3>
+                <p class="exp-company">Independent Practice · Remote</p>
+                <p class="exp-desc">
+                  Delivered 6+ SaaS and marketplace platforms end-to-end across Next.js, NestJS, and Laravel. Reduced p95 API latency by 55% via SQL indexing and Redis read-through caching, and remediated OWASP Top 10 findings with automated regression suites.
+                </p>
+              </div>
+            </li>
+
+            <li class="exp-item">
+              <span class="exp-period">2020 – 2022</span>
+              <div>
+                <h3 class="exp-role">Software Developer &amp; Technical Instructor</h3>
+                <p class="exp-company">AIMT Institute · Yangon</p>
+                <p class="exp-desc">
+                  Led backend engineering for multi-vendor commerce, cloud POS, and LMS systems serving 5,000+ active users with pessimistic inventory locking, while mentoring 150+ developers in TypeScript, PHP, and relational modeling.
+                </p>
+              </div>
+            </li>
+
+            <li class="exp-item">
+              <span class="exp-period">2018 – 2020</span>
+              <div>
+                <h3 class="exp-role">Web Developer</h3>
+                <p class="exp-company">Fairway Technology · Yangon</p>
+                <p class="exp-desc">
+                  Built hospital management, recruitment, and real estate platforms in PHP, JavaScript, and MySQL achieving 90+ PageSpeed Core Web Vitals, alongside hardened Linux/Nginx server deployments.
+                </p>
+              </div>
+            </li>
+          </ol>
+
+          <p class="exp-note">Independent AI systems (VeriKnow, AI Examiner, AI Writer Studio, Resonance) detailed in Selected Work above.</p>
+
+          <div class="stack-block">
+            <h3 class="section-label stack-heading">Core Stack</h3>
+            <dl class="stack-list">
+              <div class="stack-row">
+                <dt>AI &amp; LLMs</dt>
+                <dd>Hybrid RAG (pgvector + BM25 RRF) · Cross-Encoder Reranking · Redis Semantic Cache · Gemini / Claude / GPT-4o Failover · Bilingual OCR · Zod Structured Outputs · LangSmith</dd>
+              </div>
+              <div class="stack-row">
+                <dt>Frontend</dt>
+                <dd>TypeScript (Strict) · React 19 · Next.js 15 &amp; 16 (App Router, RSC, PWA) · TanStack Query · Zustand · Tailwind CSS</dd>
+              </div>
+              <div class="stack-row">
+                <dt>Backend</dt>
+                <dd>Node.js · NestJS · Laravel 11 · Rust (Tauri v2 / DSP) · gRPC &amp; Protobuf · GraphQL · BullMQ · WebSockets</dd>
+              </div>
+              <div class="stack-row">
+                <dt>Data &amp; Cloud</dt>
+                <dd>PostgreSQL · MySQL 8 (Partitioning) · Redis · MongoDB · Elasticsearch · AWS · Docker · Kubernetes · GitHub Actions</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
       </div>
-    </aside>
+    </section>
 
-    <!-- 2. MAIN CONTENT AREA -->
-    <main class="main-content">
+    <section id="contact" class="editorial-section">
+      <div class="container section-grid">
+        <h2 class="section-label">Contact</h2>
 
-      <!-- SECTION: HERO (#home) -->
-      <section id="home" class="content-section hero-content scroll-anim">
-        <div class="section-tag">
-          <i class="las la-home"></i> Senior Full-Stack &amp; AI Engineer
-        </div>
-        <h1 class="hero-heading">
-          Building <span class="highlight">Production AI</span> &amp; Scalable SaaS Systems
-        </h1>
-        <p class="hero-subtext">
-          I'm <strong>Zin Oo</strong> — a <strong>Senior Full-Stack &amp; Applied AI Engineer</strong> (8+ yrs) shipping
-          multi-tenant <strong>Hybrid RAG platforms (pgvector + RRF)</strong>, <strong>bilingual Vision OCR grading systems</strong>,
-          <strong>multimodal AI SaaS</strong>, and high-concurrency enterprise ERP/microservices end-to-end.
-        </p>
-        <div class="hero-remote-badge">
-          <i class="las la-globe"></i> Open to Remote (Worldwide / EMEA &amp; US-East Overlap)
-        </div>
-        <div class="hero-cta-row">
-          <a href="#portfolio" class="hero-cta-btn primary">
-            <i class="las la-rocket"></i> Explore Live AI Systems
-          </a>
-          <a href="cv.html" target="_blank" rel="noopener noreferrer" class="hero-cta-btn secondary">
-            <i class="las la-file-alt"></i> View / Print 2-Page ATS CV
-          </a>
-        </div>
-
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-num" data-count="8">8+</div>
-            <div class="stat-label">Years Engineering</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-num" data-count="4">4+</div>
-            <div class="stat-label">Live AI Products</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-num" data-count="28">28+</div>
-            <div class="stat-label">Shipped Projects</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION: ABOUT (#about) -->
-      <section id="about" class="content-section scroll-anim">
-        <div class="section-tag">
-          <i class="lar la-user"></i> About Me
-        </div>
-        <h2 class="section-title">Engineering <span>Production AI</span> &amp; Resilient Full-Stack Systems</h2>
-
-        <div class="about-box">
-          <p class="about-text">
-            I bridge the gap between <strong>Applied AI Engineering</strong> and <strong>battle-tested systems architecture</strong>.
-            From building citation-verified Hybrid RAG engines with <code>pgvector</code>, Redis semantic caching, PII redaction, and 3-LLM circuit-breaker failover,
-            to shipping bilingual handwriting OCR exam graders and multimodal AI SaaS products—I build AI systems that are fast, observable, multi-tenant, and ready for real users.
+        <div>
+          <p class="contact-intro">
+            Available for remote Senior Full-Stack or Applied AI Engineer roles, and select architecture advisory.
           </p>
-          <div class="info-list">
-            <div class="info-item">
-              <span class="info-label">Specialization</span>
-              <span class="info-value">Applied AI Engineering (RAG, LLMs, OCR) &amp; Full-Stack</span>
-            </div>
-            <div class="info-item">
-              <span class="info-label">Experience</span>
-              <span class="info-value">8+ Years (Enterprise Full-Stack &amp; Production AI)</span>
-            </div>
-            <div class="info-item">
-              <span class="info-label">Core Ecosystems</span>
-              <span class="info-value">TypeScript / Next.js, Gemini &amp; Claude APIs, pgvector, NestJS &amp; Laravel</span>
-            </div>
-            <div class="info-item">
-              <span class="info-label">Target Roles</span>
-              <span class="info-value">AI Engineer / Applied AI / Senior Full-Stack (Remote — EMEA &amp; US Overlap)</span>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      <!-- SECTION: RESUME (#resume) -->
-      <section id="resume" class="content-section scroll-anim">
-        <div class="section-tag">
-          <i class="las la-briefcase"></i> Experience & Career History
-        </div>
-        <h2 class="section-title">Professional <span>Career Journey</span></h2>
-
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-date">2024 - PRESENT</div>
-            <h3 class="timeline-role">Applied AI Systems Engineer &amp; Indie AI Builder</h3>
-            <p class="timeline-company">Production AI Platforms • VeriKnow, AI Examiner, AI Writer Studio &amp; Abc AI</p>
-            <p class="timeline-desc">
-              Architected and launched 4 live production AI applications end-to-end: <strong>VeriKnow</strong> (multi-tenant Hybrid RAG with <strong>PostgreSQL pgvector + BM25 RRF</strong>, sub-800ms Redis semantic caching, PII redaction, and <strong>Gemini 2.0 / Claude 3.5 / GPT-4o</strong> failover), <strong>AI Examiner</strong> (bilingual handwriting OCR, rubric LLM grading &amp; offline PWA scanning for 10,000+ script batches), <strong>AI Writer Studio</strong> (2-in-1 multimodal Burmese copy &amp; banner SaaS), and <strong>Abc AI</strong> (LLMOps engineering hub).
-            </p>
+          <div class="contact-email-row">
+            <a href="mailto:zinoo.dev@gmail.com" class="contact-email">zinoo.dev@gmail.com</a>
+            <button type="button" id="copy-email-btn" class="btn-ghost">Copy</button>
+            <span id="copy-status" class="sr-only" role="status" aria-live="polite"></span>
           </div>
 
-          <div class="timeline-item">
-            <div class="timeline-date">2023 - PRESENT</div>
-            <h3 class="timeline-role">Senior Full-Stack Software Engineer</h3>
-            <p class="timeline-company">WTC Technology</p>
-            <p class="timeline-desc">
-              Architected and developed enterprise-grade POS, ERP systems, Travel platforms, Hotel Management Systems,
-              and specialized Billiards ERP software. Engineered high-concurrency web apps combining <strong>Laravel,
-                Filament Admin, Inertia.js, Alpine.js, React, Next.js, TypeScript, NestJS</strong> with <strong>MySQL,
-                PostgreSQL, MongoDB</strong>, and <strong>AWS cloud deployments</strong>.
-            </p>
+          <div class="contact-socials">
+            <a href="https://github.com/zinoo-dez" target="_blank" rel="noopener noreferrer" class="text-link">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/zinoo-dev/" target="_blank" rel="noopener noreferrer" class="text-link">LinkedIn ↗</a>
+            <a href="https://x.com/ZinooDev" target="_blank" rel="noopener noreferrer" class="text-link">X ↗</a>
+            <a href="https://t.me/zinoodev" target="_blank" rel="noopener noreferrer" class="text-link">Telegram ↗</a>
           </div>
-
-          <div class="timeline-item">
-            <div class="timeline-date">2022 - 2023</div>
-            <h3 class="timeline-role">Senior Full-Stack Consultant</h3>
-            <p class="timeline-company">Independent Practice • Remote Startups &amp; SMB Clients</p>
-            <p class="timeline-desc">
-              Delivered 6+ production SaaS and marketplace platforms end-to-end across <strong>Next.js, React, TypeScript,
-                NestJS, and Laravel</strong>, cutting p95 API latency by 55% via SQL indexing &amp; Redis caching and
-              remediating OWASP Top 10 findings with automated regression tests.
-            </p>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-date">2020 - 2022</div>
-            <h3 class="timeline-role">Software Developer & Technical Instructor</h3>
-            <p class="timeline-company">AIMT Institute</p>
-            <p class="timeline-desc">
-              Led software development for Multi-Vendor E-Commerce websites, POS systems, and Learning Management
-              Platforms. Mentored 150+ student developers, delivered technical instruction, and supervised real-world project
-              builds.
-            </p>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-date">2018 - 2020</div>
-            <h3 class="timeline-role">Web Developer</h3>
-            <p class="timeline-company">Fairway Technology</p>
-            <p class="timeline-desc">
-              Developed custom web applications using JavaScript, jQuery, PHP, and Laravel. Delivered end-to-end web
-              solutions including Hospital Management Systems, Job/Career Portals, and Real Estate Property platforms.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION: SERVICES (#services) -->
-      <section id="services" class="content-section scroll-anim">
-        <div class="section-tag">
-          <i class="las la-stream"></i> Core Competencies
-        </div>
-        <h2 class="section-title">AI &amp; Enterprise <span>Engineering Capabilities</span></h2>
-
-        <div class="services-grid">
-          <div class="service-card">
-            <div>
-              <div class="service-icon"><i class="las la-brain"></i></div>
-              <h3 class="service-title">Enterprise RAG &amp; LLM Orchestration</h3>
-              <p class="service-desc">
-                Production Hybrid RAG systems using PostgreSQL pgvector + BM25 RRF, cross-encoder re-ranking, Redis semantic
-                caching, strict clickable citations, PII redaction, LangSmith observability, and multi-LLM failover.
-              </p>
-            </div>
-            <span class="service-projects-count">Hybrid RAG • Multi-LLM • Evals</span>
-          </div>
-
-          <div class="service-card">
-            <div>
-              <div class="service-icon"><i class="las la-robot"></i></div>
-              <h3 class="service-title">Multimodal Vision, OCR &amp; AI Products</h3>
-              <p class="service-desc">
-                End-to-end applied AI applications including bilingual handwriting OCR pipelines, rubric-grounded LLM grading
-                with Human-in-the-Loop copilots, offline-first PWAs, and multimodal generative content studios.
-              </p>
-            </div>
-            <span class="service-projects-count">Vision OCR • HITL • GenAI SaaS</span>
-          </div>
-
-          <div class="service-card">
-            <div>
-              <div class="service-icon"><i class="las la-calculator"></i></div>
-              <h3 class="service-title">High-Concurrency ERP &amp; POS Systems</h3>
-              <p class="service-desc">
-                Mission-critical ERP accounting ledgers (500K+ monthly vouchers), real-time WebSocket POS platforms, and
-                multi-tenant approval engines engineered with Next.js 15, Laravel 11, partitioned MySQL, and Redis.
-              </p>
-            </div>
-            <span class="service-projects-count">ERP &amp; Real-Time POS</span>
-          </div>
-
-          <div class="service-card">
-            <div>
-              <div class="service-icon"><i class="las la-network-wired"></i></div>
-              <h3 class="service-title">Distributed Microservices &amp; Cloud</h3>
-              <p class="service-desc">
-                Event-driven B2B2C architectures across NestJS microservices, binary gRPC/Protobuf, BullMQ Saga orchestration,
-                Elasticsearch sub-20ms search clusters, Docker, Kubernetes, and AWS deployments.
-              </p>
-            </div>
-            <span class="service-projects-count">NestJS • gRPC • AWS / K8s</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION: SKILLS (#skills) -->
-      <section id="skills" class="content-section scroll-anim">
-        <div class="section-tag">
-          <i class="las la-shapes"></i> Technical Stack
-        </div>
-        <h2 class="section-title">My <span>AI &amp; Full-Stack Arsenal</span></h2>
-
-        <div class="skills-grid">
-          <div class="skill-card">
-            <div class="skill-icon"><i class="las la-brain"></i></div>
-            <div class="skill-name">LLM Engineering (Gemini / Claude / GPT-4o / Zod)</div>
-            <div class="skill-proof">4 Live AI Apps</div>
-          </div>
-
-          <div class="skill-card">
-            <div class="skill-icon"><i class="las la-project-diagram"></i></div>
-            <div class="skill-name">Hybrid RAG (pgvector / BM25 RRF / Rerank)</div>
-            <div class="skill-proof">Multi-Tenant RAG</div>
-          </div>
-
-          <div class="skill-card">
-            <div class="skill-icon"><i class="las la-eye"></i></div>
-            <div class="skill-name">Vision OCR, HITL Copilots &amp; LangSmith Evals</div>
-            <div class="skill-proof">10K+ Batch OCR</div>
-          </div>
-
-          <div class="skill-card">
-            <div class="skill-icon"><i class="las la-bolt"></i></div>
-            <div class="skill-name">Semantic Cache, Failover &amp; PII Guardrails</div>
-            <div class="skill-proof">&lt;800ms Cache</div>
-          </div>
-
-          <div class="skill-card">
-            <div class="skill-icon"><i class="lab la-react"></i></div>
-            <div class="skill-name">TypeScript / React / Next.js 15 &amp; 16 / PWA</div>
-            <div class="skill-proof">Strict TS • RSC</div>
-          </div>
-
-          <div class="skill-card">
-            <div class="skill-icon"><i class="lab la-node-js"></i></div>
-            <div class="skill-name">Node.js / NestJS / gRPC / GraphQL / BullMQ</div>
-            <div class="skill-proof">14 Microservices</div>
-          </div>
-
-          <div class="skill-card">
-            <div class="skill-icon"><i class="lab la-php"></i></div>
-            <div class="skill-name">PHP / Laravel 11 / Filament / Inertia</div>
-            <div class="skill-proof">500K+ Ledger/mo</div>
-          </div>
-
-          <div class="skill-card">
-            <div class="skill-icon"><i class="las la-database"></i></div>
-            <div class="skill-name">PostgreSQL / MySQL / Redis / AWS / Docker / CI</div>
-            <div class="skill-proof">8+ Yrs Production</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION: PORTFOLIO (#portfolio) -->
-      <section id="portfolio" class="content-section scroll-anim">
-        <div class="section-tag">
-          <i class="las la-grip-vertical"></i> Portfolio Works
-        </div>
-        <h2 class="section-title">Featured <span>AI &amp; Full-Stack Projects</span></h2>
-
-        <!-- Filter Controls -->
-        <div class="portfolio-filter" role="group" aria-label="Filter projects by category">
-          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Projects</button>
-          <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI &amp; LLM Systems</button>
-          <button type="button" class="filter-btn" data-filter="enterprise" aria-pressed="false">Enterprise &amp; Microservices</button>
-          <button type="button" class="filter-btn" data-filter="fullstack" aria-pressed="false">Full-Stack</button>
-          <button type="button" class="filter-btn" data-filter="backend" aria-pressed="false">Backend / API</button>
-          <button type="button" class="filter-btn" data-filter="community" aria-pressed="false">Public &amp; Learning Tools</button>
-        </div>
-
-        <div class="projects-grid">
-
-          <!-- AI Flagship 1: VeriKnow -->
-          <div class="project-card" data-category="ai enterprise fullstack backend">
-            <div class="project-thumb">
-              <img src="images/project_veriknow.png" alt="VeriKnow Citation-Verified Enterprise Hybrid RAG Platform" loading="lazy" decoding="async">
-              <div class="project-tags">
-                <span class="tag-pill badge-ai"><i class="las la-brain"></i> AI Flagship</span>
-                <span class="tag-pill">Hybrid RAG</span>
-                <span class="tag-pill">pgvector + RRF</span>
-                <span class="tag-pill">Gemini / Claude / GPT-4o</span>
-                <span class="tag-pill">Redis Cache</span>
-                <span class="tag-pill">LangSmith</span>
-              </div>
-            </div>
-            <div class="project-body">
-              <span class="project-community-meta"><i class="las la-shield-alt"></i> Enterprise Hybrid RAG Platform • Live Production</span>
-              <h3 class="project-title">VeriKnow — Citation-Verified Knowledge Assistant</h3>
-              <p class="project-desc">
-                Multi-tenant enterprise documentation &amp; team knowledge assistant powered by PostgreSQL <code>pgvector</code> + BM25 Reciprocal Rank Fusion hybrid search, cross-encoder re-ranking, sub-800ms Redis semantic caching, automated PII redaction, bilingual Myanmar syllable chunking, and 3-LLM circuit-breaker failover with clickable exact-page citations.
-              </p>
-              <div class="project-links">
-                <a href="project-details.html?id=veriknow" class="project-detail-btn" data-project-id="veriknow">
-                  <i class="las la-info-circle"></i> Details &amp; Architecture
-                </a>
-                <a href="https://knowledgehelper.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link-btn">
-                  <i class="las la-external-link-alt"></i> Live App
-                </a>
-                <a href="https://knowledgehelper.vercel.app/docs" target="_blank" rel="noopener noreferrer" class="project-link-btn">
-                  <i class="las la-book"></i> Docs
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- AI Flagship 2: AI Examiner -->
-          <div class="project-card" data-category="ai enterprise fullstack frontend">
-            <div class="project-thumb">
-              <img src="images/project_exam_mm.png" alt="AI Examiner Multi-Tenant AI Exam Grading Platform" loading="lazy" decoding="async">
-              <div class="project-tags">
-                <span class="tag-pill badge-ai"><i class="las la-brain"></i> AI Flagship</span>
-                <span class="tag-pill">Handwriting OCR</span>
-                <span class="tag-pill">Rubric LLM Grading</span>
-                <span class="tag-pill">HITL Copilot</span>
-                <span class="tag-pill">Offline PWA</span>
-                <span class="tag-pill">Next.js</span>
-              </div>
-            </div>
-            <div class="project-body">
-              <span class="project-community-meta"><i class="las la-graduation-cap"></i> Multi-Tenant AI EdTech &amp; OCR • Live Production</span>
-              <h3 class="project-title">AI Examiner — Bilingual OCR &amp; Rubric AI Exam Grader</h3>
-              <p class="project-desc">
-                Multi-tenant AI exam grading platform that grades scripts 10× faster (70–80% time saved) across 10,000+ paper batches. Combines bilingual Myanmar &amp; English handwriting OCR, rubric-grounded LLM evaluation with confidence scores, a 1-click Teacher Review Copilot, offline mobile scanning (&lt;200KB/page), bulk PDF report cards, and air-gap local LLM support.
-              </p>
-              <div class="project-links">
-                <a href="project-details.html?id=exam-mm" class="project-detail-btn" data-project-id="exam-mm">
-                  <i class="las la-info-circle"></i> Details &amp; Architecture
-                </a>
-                <a href="https://exam-mm.com/" target="_blank" rel="noopener noreferrer" class="project-link-btn">
-                  <i class="las la-external-link-alt"></i> Live App
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- AI Flagship 3: AI Writer Studio -->
-          <div class="project-card" data-category="ai fullstack frontend">
-            <div class="project-thumb">
-              <img src="images/project_ai_writer_studio.png" alt="AI Writer Studio Multimodal Myanmar SME AI Platform" loading="lazy" decoding="async">
-              <div class="project-tags">
-                <span class="tag-pill badge-ai"><i class="las la-magic"></i> AI Flagship</span>
-                <span class="tag-pill">Multimodal AI</span>
-                <span class="tag-pill">Burmese NLP</span>
-                <span class="tag-pill">Banner Studio</span>
-                <span class="tag-pill">Next.js PWA</span>
-                <span class="tag-pill">KPay / Wave</span>
-              </div>
-            </div>
-            <div class="project-body">
-              <span class="project-community-meta"><i class="las la-pen-nib"></i> Multimodal Generative AI SaaS • Live Production</span>
-              <h3 class="project-title">AI Writer Studio — Multimodal Ad Copy, Video Script &amp; Banner AI</h3>
-              <p class="project-desc">
-                2-in-1 multimodal generative AI studio built for Myanmar SMEs and creators. Turns simple product inputs into natural colloquial Burmese PAS/AIDA ad copy, viral 30-second TikTok scripts with 3-second hooks, and ready-to-post PNG/SVG ad banners—featuring a zero-auth vertical simulator and local KPay/Wave/AYA Pay pay-as-you-go billing.
-              </p>
-              <div class="project-links">
-                <a href="project-details.html?id=ai-writer-studio" class="project-detail-btn" data-project-id="ai-writer-studio">
-                  <i class="las la-info-circle"></i> Details &amp; Architecture
-                </a>
-                <a href="https://ai-mm.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link-btn">
-                  <i class="las la-external-link-alt"></i> Live App
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Systems & Audio Flagship: Resonance -->
-          <div class="project-card" data-category="ai fullstack backend frontend">
-            <div class="project-thumb">
-              <img src="images/project_resonance.png" alt="Resonance Cross-Platform Audiophile Music Player and Rust DSP Engine" loading="lazy" decoding="async">
-              <div class="project-tags">
-                <span class="tag-pill badge-ai"><i class="las la-wave-square"></i> Systems Flagship</span>
-                <span class="tag-pill">Tauri v2</span>
-                <span class="tag-pill">Rust DSP</span>
-                <span class="tag-pill">React 19</span>
-                <span class="tag-pill">CoreAudio / WASAPI</span>
-                <span class="tag-pill">AI Stems &amp; Karaoke</span>
-              </div>
-            </div>
-            <div class="project-body">
-              <span class="project-community-meta"><i class="las la-headphones"></i> Cross-Platform Audio &amp; DSP Engine • Live PWA + OSS</span>
-              <h3 class="project-title">Resonance — Audiophile Music Player &amp; Rust DSP Studio</h3>
-              <p class="project-desc">
-                Cross-platform music player and audio studio built with <strong>Tauri v2</strong>, a wait-free <strong>Rust</strong> audio/DSP engine, and <strong>React 19 + TypeScript</strong>. Features bit-perfect CoreAudio Hog / WASAPI Exclusive / Android Oboe output, Pure-Rust DSD64–512 &amp; CUE playback, 64-bit mastering EQ, two-tier AI/STFT vocal stem separation, Gemini synced lyrics, and a full Web/PWA mode.
-              </p>
-              <div class="project-links">
-                <a href="project-details.html?id=resonance" class="project-detail-btn" data-project-id="resonance">
-                  <i class="las la-info-circle"></i> Details &amp; Architecture
-                </a>
-                <a href="https://blob-music.vercel.app" target="_blank" rel="noopener noreferrer" class="project-link-btn">
-                  <i class="las la-external-link-alt"></i> Live PWA
-                </a>
-                <a href="https://github.com/zinoo-dez/resonance" target="_blank" rel="noopener noreferrer" class="project-link-btn">
-                  <i class="lab la-github"></i> GitHub
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Enterprise Project 1: Enterprise ERP & Business Operations Platform -->
-          <div class="project-card" data-category="enterprise fullstack backend frontend">
-            <div class="project-thumb">
-              <img src="images/project_enterprise_erp.png" alt="Enterprise ERP & Business Management Suite" loading="lazy" decoding="async">
-              <div class="project-tags">
-                <span class="tag-pill badge-public"><i class="las la-crown"></i> Enterprise ERP</span>
-                <span class="tag-pill">Next.js 15</span>
-                <span class="tag-pill">Laravel API</span>
-                <span class="tag-pill">MySQL & Redis</span>
-                <span class="tag-pill">TypeScript</span>
-                <span class="tag-pill">Tailwind CSS</span>
-              </div>
-            </div>
-            <div class="project-body">
-              <span class="project-community-meta"><i class="las la-building"></i> Enterprise Business Suite</span>
-              <h3 class="project-title">Enterprise ERP & Business Operations Platform</h3>
-              <p class="project-desc">
-                A robust, multi-module Enterprise Resource Planning (ERP) system integrating financial accounting &
-                treasury forecasting,
-                multi-warehouse supply chain inventory, procurement & purchase orders, manufacturing & production
-                planning (BOM), CRM pipelines,
-                HR payroll, and automated multi-tier approval workflows with real-time KPI analytics.
-              </p>
-              <div class="project-links">
-                <a href="project-details.html?id=enterprise-erp" class="project-detail-btn"
-                  data-project-id="enterprise-erp">
-                  <i class="las la-info-circle"></i> Details & Architecture
-                </a>
-                <a href="https://github.com/zinoo-dez" target="_blank" rel="noopener noreferrer"
-                  class="project-link-btn">
-                  <i class="lab la-github"></i> GitHub
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Enterprise Project 2: Billiards Club ERP & Management Suite -->
-          <div class="project-card" data-category="enterprise fullstack backend frontend">
-            <div class="project-thumb">
-              <img src="images/project_billiards_erp.png" alt="Billiards Club ERP & Operations Management Suite" loading="lazy" decoding="async">
-              <div class="project-tags">
-                <span class="tag-pill badge-public"><i class="las la-crown"></i> Enterprise ERP</span>
-                <span class="tag-pill">Next.js 15</span>
-                <span class="tag-pill">Laravel 11 API</span>
-                <span class="tag-pill">MySQL & Redis</span>
-                <span class="tag-pill">Real-Time POS</span>
-                <span class="tag-pill">TypeScript</span>
-                <span class="tag-pill">Tailwind CSS</span>
-              </div>
-            </div>
-            <div class="project-body">
-              <span class="project-community-meta"><i class="las la-trophy"></i> Enterprise Club Management</span>
-              <h3 class="project-title">Billiards Club ERP & Business Operations Suite</h3>
-              <p class="project-desc">
-                A mission-critical Enterprise Resource Planning & POS platform engineered for commercial billiard clubs
-                and entertainment venues.
-                Features real-time table state & session timers, automated tiered hourly billing, advanced reservation
-                scheduling calendar,
-                integrated HR attendance & payroll, CCTV security audit logging, and real-time revenue analytics
-                dashboards.
-              </p>
-              <div class="project-links">
-                <a href="project-details.html?id=billiards-erp" class="project-detail-btn"
-                  data-project-id="billiards-erp">
-                  <i class="las la-info-circle"></i> Details & Architecture
-                </a>
-                <a href="https://github.com/zinoo-dez" target="_blank" rel="noopener noreferrer"
-                  class="project-link-btn">
-                  <i class="lab la-github"></i> GitHub
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Enterprise Project 3: ShopPulse - Enterprise Microservices E-Commerce Engine -->
-          <div class="project-card" data-category="enterprise fullstack backend frontend ai">
-            <div class="project-thumb">
-              <img src="images/project_shoppulse.png" alt="ShopPulse Enterprise Microservices E-Commerce Engine" loading="lazy" decoding="async">
-              <div class="project-tags">
-                <span class="tag-pill badge-public"><i class="las la-crown"></i> Enterprise Microservices</span>
-                <span class="tag-pill">Next.js 15</span>
-                <span class="tag-pill">NestJS (14 Services)</span>
-                <span class="tag-pill">gRPC & Protobuf</span>
-                <span class="tag-pill">Redis & BullMQ</span>
-                <span class="tag-pill">PostgreSQL & MongoDB</span>
-                <span class="tag-pill">Elasticsearch</span>
-                <span class="tag-pill">Docker & K8s</span>
-              </div>
-            </div>
-            <div class="project-body">
-              <span class="project-community-meta"><i class="las la-shopping-bag"></i> Distributed B2B2C Marketplace
-                Architecture</span>
-              <h3 class="project-title">ShopPulse - Enterprise Microservices E-Commerce Engine</h3>
-              <p class="project-desc">
-                A distributed, event-driven B2B2C e-commerce platform orchestrated across 14 NestJS microservices with
-                gRPC streaming and BullMQ queues.
-                Features multi-tenant vendor storefronts, real-time inventory synchronization, sub-second checkout,
-                automated fraud velocity scoring,
-                OLS ML revenue forecasting, Elasticsearch faceted search, and live stock telemetry.
-              </p>
-              <div class="project-links">
-                <a href="project-details.html?id=shoppulse" class="project-detail-btn" data-project-id="shoppulse">
-                  <i class="las la-info-circle"></i> Details & Architecture
-                </a>
-                <a href="https://github.com/zinoo-dez" target="_blank" rel="noopener noreferrer"
-                  class="project-link-btn">
-                  <i class="lab la-github"></i> GitHub
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Public Project 1: Abc AI -->
-          <div class="project-card" data-category="community ai fullstack">
-            <div class="project-thumb">
-              <img src="images/project_ai_abc.png" alt="Abc AI Platform" loading="lazy" decoding="async">
-              <div class="project-tags">
-                <span class="tag-pill badge-public"><i class="las la-globe"></i> Public Tool</span>
-                <span class="tag-pill">Next.js 16</span>
-                <span class="tag-pill">AI Architecture</span>
-                <span class="tag-pill">LLMOps</span>
-              </div>
-            </div>
-            <div class="project-body">
-              <span class="project-community-meta"><i class="las la-graduation-cap"></i> Community Learning Hub</span>
-              <h3 class="project-title">Abc AI - Production-Grade AI Engineering Guide</h3>
-              <p class="project-desc">
-                An open-access AI engineering hub designed for developers to master production AI architectures,
-                including Web-scale Data Deduplication, QLoRA rank math, Multi-Agent Graphs, and high-throughput vLLM
-                serving.
-              </p>
-              <div class="project-links">
-                <a href="project-details.html?id=ai-abc" class="project-detail-btn" data-project-id="ai-abc">
-                  <i class="las la-info-circle"></i> Details & Architecture
-                </a>
-                <a href="https://ai-abc.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link-btn">
-                  <i class="las la-external-link-alt"></i> Live App
-                </a>
-                <a href="https://ai-abc.vercel.app/#modules" target="_blank" rel="noopener noreferrer"
-                  class="project-link-btn">
-                  <i class="las la-book-open"></i> Curriculum
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Public Project 2: GoStep -->
-          <div class="project-card" data-category="community backend fullstack">
-            <div class="project-thumb">
-              <img src="images/project_gostep.png" alt="GoStep Enterprise System Design" loading="lazy" decoding="async">
-              <div class="project-tags">
-                <span class="tag-pill badge-public"><i class="las la-globe"></i> Public Tool</span>
-                <span class="tag-pill">System Design</span>
-                <span class="tag-pill">Microservices</span>
-                <span class="tag-pill">Interactive Simulators</span>
-              </div>
-            </div>
-            <div class="project-body">
-              <span class="project-community-meta"><i class="las la-sitemap"></i> System Architecture Hub</span>
-              <h3 class="project-title">GoStep - Enterprise System Design & Microservices Platform</h3>
-              <p class="project-desc">
-                Master enterprise-scale system design with interactive simulators and real-world case studies. A
-                structured path from monolith to event-driven microservices.
-              </p>
-              <div class="project-links">
-                <a href="project-details.html?id=gostep" class="project-detail-btn" data-project-id="gostep">
-                  <i class="las la-info-circle"></i> Details &amp; Architecture
-                </a>
-                <a href="https://gostep.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link-btn">
-                  <i class="las la-external-link-alt"></i> Live App
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Public Project 3: Easy gRPC -->
-          <div class="project-card" data-category="community backend fullstack">
-            <div class="project-thumb">
-              <img src="images/project_easygrpc.png" alt="Easy gRPC Studio" loading="lazy" decoding="async">
-              <div class="project-tags">
-                <span class="tag-pill badge-public"><i class="las la-globe"></i> Public Tool</span>
-                <span class="tag-pill">gRPC</span>
-                <span class="tag-pill">Protobuf</span>
-                <span class="tag-pill">Microservices</span>
-              </div>
-            </div>
-            <div class="project-body">
-              <span class="project-community-meta"><i class="las la-tools"></i> Developer Tool &amp; API Studio</span>
-              <h3 class="project-title">Easy gRPC - Visual API Studio &amp; Testing Playground</h3>
-              <p class="project-desc">
-                A visual gRPC API builder and microservices testing playground enabling developers to craft Protobuf
-                schemas, test RPC calls, and inspect live responses effortlessly.
-              </p>
-              <div class="project-links">
-                <a href="project-details.html?id=easygrpc" class="project-detail-btn" data-project-id="easygrpc">
-                  <i class="las la-info-circle"></i> Details &amp; Architecture
-                </a>
-                <a href="https://easygrpc.vercel.app/" target="_blank" rel="noopener noreferrer"
-                  class="project-link-btn">
-                  <i class="las la-external-link-alt"></i> Live App
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Public Project 4: Free Countries API -->
-          <div class="project-card" data-category="community frontend backend">
-            <div class="project-thumb">
-              <img src="images/project_freecountries.png" alt="Free Countries API Explorer" loading="lazy" decoding="async">
-              <div class="project-tags">
-                <span class="tag-pill badge-public"><i class="las la-globe"></i> Public Tool</span>
-                <span class="tag-pill">REST API</span>
-                <span class="tag-pill">Global Data</span>
-                <span class="tag-pill">TypeScript</span>
-              </div>
-            </div>
-            <div class="project-body">
-              <span class="project-community-meta"><i class="las la-database"></i> Open Data &amp; REST Service</span>
-              <h3 class="project-title">Free Countries API &amp; Global Data Explorer</h3>
-              <p class="project-desc">
-                An open-source global country dataset and REST API portal featuring an interactive data explorer, flags,
-                population metrics, and capital city endpoints for developer integration.
-              </p>
-              <div class="project-links">
-                <a href="project-details.html?id=freecountries" class="project-detail-btn"
-                  data-project-id="freecountries">
-                  <i class="las la-info-circle"></i> Details &amp; Architecture
-                </a>
-                <a href="https://freecountries.vercel.app/?v=1" target="_blank" rel="noopener noreferrer"
-                  class="project-link-btn">
-                  <i class="las la-external-link-alt"></i> Live App
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Public Project 5: Easy GraphQL -->
-          <div class="project-card" data-category="community frontend backend">
-            <div class="project-thumb">
-              <img src="images/project_easygraphql.png" alt="Easy GraphQL Visualizer" loading="lazy" decoding="async">
-              <div class="project-tags">
-                <span class="tag-pill badge-public"><i class="las la-globe"></i> Public Tool</span>
-                <span class="tag-pill">GraphQL</span>
-                <span class="tag-pill">Schema Visualizer</span>
-                <span class="tag-pill">Playground</span>
-              </div>
-            </div>
-            <div class="project-body">
-              <span class="project-community-meta"><i class="las la-project-diagram"></i> Interactive GraphQL
-                Studio</span>
-              <h3 class="project-title">Easy GraphQL - Schema Visualizer &amp; Query Builder</h3>
-              <p class="project-desc">
-                An interactive GraphQL schema visualizer and query builder providing real-time schema node graphs,
-                mutation playgrounds, and visual relationship mapping.
-              </p>
-              <div class="project-links">
-                <a href="project-details.html?id=easygraphql" class="project-detail-btn" data-project-id="easygraphql">
-                  <i class="las la-info-circle"></i> Details &amp; Architecture
-                </a>
-                <a href="https://easygraphql.vercel.app/" target="_blank" rel="noopener noreferrer"
-                  class="project-link-btn">
-                  <i class="las la-external-link-alt"></i> Live App
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Public Project 6: Learn PRD -->
-          <div class="project-card" data-category="community fullstack frontend">
-            <div class="project-thumb">
-              <img src="images/project_learnprd.png" alt="Learn PRD Standards" loading="lazy" decoding="async">
-              <div class="project-tags">
-                <span class="tag-pill badge-public"><i class="las la-globe"></i> Public Tool</span>
-                <span class="tag-pill">PRD Standard</span>
-                <span class="tag-pill">Product Spec</span>
-                <span class="tag-pill">Dev Process</span>
-              </div>
-            </div>
-            <div class="project-body">
-              <span class="project-community-meta"><i class="las la-file-alt"></i> Product &amp; Dev Framework</span>
-              <h3 class="project-title">Learn PRD - Interactive Product Requirement Guide</h3>
-              <p class="project-desc">
-                An interactive Product Requirement Document (PRD) standards platform empowering developers and Product
-                Managers to master engineering specifications, user flows, and product checklists.
-              </p>
-              <div class="project-links">
-                <a href="project-details.html?id=learnprd" class="project-detail-btn" data-project-id="learnprd">
-                  <i class="las la-info-circle"></i> Details &amp; Architecture
-                </a>
-                <a href="https://learnprd.vercel.app/" target="_blank" rel="noopener noreferrer"
-                  class="project-link-btn">
-                  <i class="las la-external-link-alt"></i> Live App
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION: CONTACT (#contact) -->
-      <section id="contact" class="content-section scroll-anim">
-        <div class="section-tag">
-          <i class="las la-envelope"></i> Get In Touch
-        </div>
-        <h2 class="section-title">Let's Work <span>Together!</span></h2>
-
-        <div class="contact-box">
-          <p class="section-desc">
-            Hiring an <strong>AI Engineer</strong> or <strong>Senior Full-Stack Engineer</strong>, or planning a production RAG / AI application? Send a message and let's talk.
-          </p>
 
           <form id="contact-form" class="contact-form" novalidate>
-            <div id="form-alert" class="form-alert" role="status" aria-live="polite"></div>
+            <div id="form-alert" class="form-alert" role="status" aria-live="polite" hidden></div>
 
-            <div class="form-group">
-              <label for="full-name">Full Name <span>*</span></label>
-              <input type="text" id="full-name" name="name" class="form-control" placeholder="e.g. John Doe" autocomplete="name" required>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="full-name">Name *</label>
+                <input type="text" id="full-name" name="name" placeholder="Jane Doe" autocomplete="name" required>
+              </div>
+
+              <div class="field">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" inputmode="email" placeholder="jane@company.com" autocomplete="email" required>
+              </div>
             </div>
 
-            <div class="form-group">
-              <label for="email">Email Address <span>*</span></label>
-              <input type="email" id="email" name="email" class="form-control" placeholder="e.g. john@example.com" autocomplete="email"
-                required>
+            <div class="field">
+              <label for="message">Message *</label>
+              <textarea id="message" name="message" placeholder="Role, system scope, or timeline..." required></textarea>
             </div>
 
-            <div class="form-group">
-              <label for="phone">Phone Number</label>
-              <input type="tel" id="phone" name="phone" class="form-control" placeholder="+95 9..." autocomplete="tel">
+            <input type="text" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary submit-btn">Send message</button>
             </div>
-
-            <div class="form-group">
-              <label for="budget">Opportunity / Engagement</label>
-              <select id="budget" name="budget" class="form-control">
-                <option value="ai-engineer-role">Full-Time AI / Applied AI Engineer (Remote)</option>
-                <option value="fullstack-role">Full-Time Senior Full-Stack Engineer (Remote)</option>
-                <option value="ai-advisory">AI / RAG System Architecture Advisory</option>
-                <option value="enterprise-build">Production AI or Enterprise Platform Build</option>
-              </select>
-            </div>
-
-            <div class="form-group full-width">
-              <label for="message">Your Message <span>*</span></label>
-              <textarea id="message" name="message" class="form-control"
-                placeholder="Tell me about the AI Engineer / Full-Stack role or project scope..." required></textarea>
-            </div>
-
-            <!-- Honeypot spam filter (hidden from real users) -->
-            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-            <button type="submit" class="submit-btn">
-              <i class="las la-paper-plane"></i> Send Message
-            </button>
           </form>
         </div>
-      </section>
+      </div>
+    </section>
+  </main>
 
-    </main>
-
-    <!-- 3. RIGHT FLOATING NAVIGATION RAIL -->
-    <nav class="right-nav" aria-label="Main Navigation">
-      <div class="nav-item">
-        <a href="#home" class="nav-link active" data-tooltip="Home" aria-label="Home"><i class="las la-home"></i></a>
-      </div>
-      <div class="nav-item">
-        <a href="#about" class="nav-link" data-tooltip="About" aria-label="About"><i class="lar la-user"></i></a>
-      </div>
-      <div class="nav-item">
-        <a href="#resume" class="nav-link" data-tooltip="Resume" aria-label="Resume & Experience"><i
-            class="las la-briefcase"></i></a>
-      </div>
-      <div class="nav-item">
-        <a href="#services" class="nav-link" data-tooltip="Services" aria-label="Services"><i
-            class="las la-stream"></i></a>
-      </div>
-      <div class="nav-item">
-        <a href="#skills" class="nav-link" data-tooltip="Skills" aria-label="Skills & Stack"><i
-            class="las la-shapes"></i></a>
-      </div>
-      <div class="nav-item">
-        <a href="#portfolio" class="nav-link" data-tooltip="Portfolio" aria-label="Portfolio Projects"><i
-            class="las la-grip-vertical"></i></a>
-      </div>
-      <div class="nav-item">
-        <a href="#contact" class="nav-link" data-tooltip="Contact" aria-label="Contact Me"><i
-            class="las la-envelope"></i></a>
-      </div>
-    </nav>
-
-  </div>
-
-  <!-- 4. DYNAMIC COLOR SWITCHER WIDGET -->
-  <div class="color-switcher">
-    <button id="switcher-toggle" class="switcher-toggle" aria-label="Theme Settings">
-      <i class="las la-cog"></i>
-    </button>
-    <div id="switcher-panel" class="switcher-panel" role="region" aria-label="Theme Configuration">
-      <div class="switcher-title">Appearance</div>
-      <div class="mode-toggle">
-        <button id="mode-dark" class="mode-btn active" type="button"><i class="las la-moon"></i> Dark</button>
-        <button id="mode-light" class="mode-btn" type="button"><i class="las la-sun"></i> Light</button>
-      </div>
-      <div class="switcher-title" style="margin-top: 15px;">Theme Accent Color</div>
-      <div class="color-options" role="radiogroup" aria-label="Color Palette Selection">
-        <button type="button" class="color-dot active" data-color="green" style="background-color: #28e98c;"
-          title="Neon Emerald" aria-label="Neon Emerald theme"></button>
-        <button type="button" class="color-dot" data-color="blue" style="background-color: #3b82f6;"
-          title="Electric Blue" aria-label="Electric Blue theme"></button>
-        <button type="button" class="color-dot" data-color="violet" style="background-color: #a855f7;"
-          title="Radiant Violet" aria-label="Radiant Violet theme"></button>
-        <button type="button" class="color-dot" data-color="gold" style="background-color: #eab308;" title="Sun Gold"
-          aria-label="Sun Gold theme"></button>
-        <button type="button" class="color-dot" data-color="rose" style="background-color: #ff4757;" title="Coral Rose"
-          aria-label="Coral Rose theme"></button>
-        <button type="button" class="color-dot" data-color="cyan" style="background-color: #00f2fe;"
-          title="Vibrant Cyan" aria-label="Vibrant Cyan theme"></button>
-      </div>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Zin Oo</span>
+      <span>zinoo.pro</span>
+      <a href="#home">Back to top ↑</a>
     </div>
-  </div>
+  </footer>
 
-  <!-- 5. PROJECT QUICK-VIEW MODAL DIALOG -->
-  <div id="project-modal" class="project-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
-    <div class="project-modal-window">
-      <div class="modal-header-bar">
-        <div class="modal-badge-group">
-          <span class="category-pill" id="modal-category-badge"><i class="las la-tag"></i> Category</span>
-          <span class="year-pill" id="modal-year-badge"><i class="las la-calendar"></i> Year</span>
-        </div>
-        <button id="modal-close-btn" class="modal-close-btn" aria-label="Close modal">
-          <i class="las la-times"></i>
-        </button>
-      </div>
-
-      <div class="modal-body-content">
-        <h2 class="modal-title" id="modal-title">Project Title</h2>
-        <p class="modal-subtitle" id="modal-subtitle">Project Subtitle</p>
-
-        <!-- Quick Metrics in Modal -->
-        <div class="detail-metrics-grid" id="modal-metrics-grid" style="margin-bottom: 0;">
-          <!-- Dynamically populated -->
-        </div>
-
-        <!-- Technical Advantages Highlights -->
-        <div class="section-intro" style="margin-top: 15px; margin-bottom: 10px;">
-          <div class="intro-badge"><i class="las la-bolt"></i> Technical Strengths</div>
-        </div>
-        <div class="advantages-cards-grid" id="modal-tech-advantages" style="margin-bottom: 10px;">
-          <!-- Dynamically populated -->
-        </div>
-
-        <!-- UI/UX Advantages Highlights -->
-        <div class="section-intro" style="margin-top: 10px; margin-bottom: 10px;">
-          <div class="intro-badge"><i class="las la-palette"></i> UI/UX Advantages</div>
-        </div>
-        <div class="advantages-cards-grid" id="modal-uiux-advantages" style="margin-bottom: 10px;">
-          <!-- Dynamically populated -->
-        </div>
-      </div>
-
-      <div class="modal-footer-bar">
-        <div class="modal-footer-left">
-          <a href="#" id="modal-full-case-btn" class="action-btn primary-action modal-action">
-            <i class="las la-book-open"></i> <span>View Full Case Study</span>
-          </a>
-        </div>
-        <div class="modal-footer-right">
-          <a href="#" id="modal-demo-btn" target="_blank" rel="noopener noreferrer"
-            class="action-btn secondary-action modal-action">
-            <i class="las la-external-link-alt"></i> Live Demo
-          </a>
-          <a href="#" id="modal-repo-btn" target="_blank" rel="noopener noreferrer"
-            class="action-btn icon-action modal-action">
-            <i class="lab la-github"></i> Repo
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Custom Scripts -->
-  <script src="js/particles.js"></script>
-  <script src="js/projects-data.js"></script>
   <script src="js/app.js"></script>
 </body>
 

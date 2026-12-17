@@ -18,7 +18,7 @@ const assert = (cond, msg) => {
 };
 
 // 1. JS syntax validation via `node --check`
-for (const file of ['js/projects-data.js', 'js/app.js', 'js/project-details.js', 'js/particles.js']) {
+for (const file of ['js/projects-data.js', 'js/app.js', 'js/project-details.js']) {
   try {
     execFileSync(process.execPath, ['--check', path.join(root, file)], { stdio: 'pipe' });
   } catch (err) {
@@ -42,7 +42,6 @@ const cvHtml = read('cv.html');
 const cvMd = read('Zin_Oo_Senior_FullStack_Engineer_CV.md');
 const appJs = read('js/app.js');
 const detailsJs = read('js/project-details.js');
-const particlesJs = read('js/particles.js');
 
 const htmlProjectIds = [...indexHtml.matchAll(/data-project-id="([^"]+)"/g)].map((m) => m[1]);
 for (const id of htmlProjectIds) {
@@ -93,13 +92,17 @@ assert((detailsHtml.match(/<h1\b/g) || []).length === 1, 'project-details.html m
 assert((cvHtml.match(/<h1\b/g) || []).length === 1, 'cv.html must contain exactly one <h1>');
 
 // JS runtime & XSS guards
-assert(detailsJs.includes('escapeHtml(') && appJs.includes('escapeHtml('), 'Missing escapeHtml XSS guard in JS');
+assert(detailsJs.includes('escapeHtml('), 'Missing escapeHtml XSS guard in js/project-details.js');
 assert(detailsJs.includes("historyMode === 'none'"), 'Missing popstate history-loop fix in js/project-details.js');
 assert(detailsJs.includes('Object.prototype.hasOwnProperty.call'), 'Missing hasOwnProperty guard in js/project-details.js');
-assert(appJs.includes('Object.prototype.hasOwnProperty.call'), 'Missing hasOwnProperty guard in js/app.js');
+assert(!appJs.includes('innerHTML'), 'js/app.js must not use innerHTML (XSS guard)');
 assert(appJs.includes('createTextNode'), 'Contact form alert must use createTextNode (XSS guard)');
-assert(particlesJs.includes("document.getElementById('bg-canvas')"), 'particles.js must reuse existing #bg-canvas');
-assert(particlesJs.includes('dist > 0'), 'particles.js missing dist > 0 NaN guard');
+
+// Swiss Print Editorial hygiene checks
+assert(!indexHtml.includes('particles.js') && !detailsHtml.includes('particles.js'), 'Found deprecated particles.js reference');
+assert(!indexHtml.includes('line-awesome') && !detailsHtml.includes('line-awesome'), 'Found deprecated line-awesome CDN');
+assert(!indexHtml.includes('<select') && !detailsHtml.includes('<select'), 'Found deprecated native <select> element');
+assert(!indexHtml.includes('color-switcher') && !detailsHtml.includes('color-switcher'), 'Found deprecated color-switcher widget');
 
 // Accessibility checks
 assert(detailsHtml.includes('role="tablist"') && detailsHtml.includes('role="tabpanel"'), 'Missing ARIA tab roles in project-details.html');
