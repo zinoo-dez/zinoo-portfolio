@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>LinkedIn Banner Studio — Zin Oo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --ui-bg-light: #f1f5f9;
+      --ui-bg-dark: #090c12;
+      --ui-surface-light: #ffffff;
+      --ui-surface-dark: #111622;
+      --ui-text-light: #0f172a;
+      --ui-text-dark: #f8fafc;
+      --ui-muted-light: #475569;
+      --ui-muted-dark: #94a3b8;
+      --ui-border-light: rgba(15, 23, 42, 0.12);
+      --ui-border-dark: rgba(255, 255, 255, 0.1);
+      --ui-accent-light: #059669;
+      --ui-accent-dark: #28e98c;
+      --ui-accent-ink-light: #ffffff;
+      --ui-accent-ink-dark: #06130d;
+
+      --ui-bg: var(--ui-bg-light);
+      --ui-surface: var(--ui-surface-light);
+      --ui-text: var(--ui-text-light);
+      --ui-muted: var(--ui-muted-light);
+      --ui-border: var(--ui-border-light);
+      --ui-accent: var(--ui-accent-light);
+      --ui-accent-ink: var(--ui-accent-ink-light);
+
+      --scrollbar-thumb: #64748b;
+      --scrollbar-track: #e2e8f0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ui-bg: var(--ui-bg-dark);
+        --ui-surface: var(--ui-surface-dark);
+        --ui-text: var(--ui-text-dark);
+        --ui-muted: var(--ui-muted-dark);
+        --ui-border: var(--ui-border-dark);
+        --ui-accent: var(--ui-accent-dark);
+        --ui-accent-ink: var(--ui-accent-ink-dark);
+        --scrollbar-thumb: #475569;
+        --scrollbar-track: #0f172a;
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --ui-bg: light-dark(var(--ui-bg-light), var(--ui-bg-dark));
+        --ui-surface: light-dark(var(--ui-surface-light), var(--ui-surface-dark));
+        --ui-text: light-dark(var(--ui-text-light), var(--ui-text-dark));
+        --ui-muted: light-dark(var(--ui-muted-light), var(--ui-muted-dark));
+        --ui-border: light-dark(var(--ui-border-light), var(--ui-border-dark));
+        --ui-accent: light-dark(var(--ui-accent-light), var(--ui-accent-dark));
+        --ui-accent-ink: light-dark(var(--ui-accent-ink-light), var(--ui-accent-ink-dark));
+        --scrollbar-thumb: light-dark(#64748b, #475569);
+        --scrollbar-track: light-dark(#e2e8f0, #0f172a);
+      }
+    }
+
+    :root {
+      accent-color: var(--ui-accent);
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+
+    @supports not (scrollbar-color: auto) {
+      ::-webkit-scrollbar { width: 10px; height: 10px; }
+      ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 999px; }
+      ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+      background: var(--ui-bg);
+      color: var(--ui-text);
+      min-height: 100vh;
+      padding: 32px 24px 56px;
+      line-height: 1.5;
+    }
+
+    .studio-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .studio-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .studio-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .studio-sub {
+      color: var(--ui-muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--ui-surface);
+      border: 1px solid var(--ui-border);
+      border-radius: 14px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--ui-border);
+      background: transparent;
+      color: var(--ui-text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+    }
+
+    .btn:hover {
+      border-color: var(--ui-accent);
+      transform: translateY(-1px);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--ui-accent);
+      outline-offset: 2px;
+    }
+
+    .btn.active {
+      background: var(--ui-accent);
+      color: var(--ui-accent-ink);
+      border-color: var(--ui-accent);
+    }
+
+    .btn.primary {
+      background: var(--ui-accent);
+      color: var(--ui-accent-ink);
+      border-color: var(--ui-accent);
+    }
+
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Realistic LinkedIn Profile Card Preview */
+    .linkedin-card {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 48px -20px rgba(15, 23, 42, 0.2);
+    }
+
+    .banner-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 1;
+      background: #0b0f17;
+      overflow: hidden;
+    }
+
+    .banner-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Safe-zone guides */
+    .safe-guide {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 180ms ease;
+    }
+
+    .banner-stage.show-guides .safe-guide {
+      opacity: 1;
+    }
+
+    .guide-desktop {
+      position: absolute;
+      left: 1.5%;
+      bottom: 0;
+      width: 15.5%;
+      height: 55%;
+      border: 2px dashed #f59e0b;
+      border-bottom: none;
+      background: rgba(245, 158, 11, 0.14);
+      border-radius: 14px 14px 0 0;
+    }
+
+    .guide-mobile {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 22.5%;
+      height: 64%;
+      border-top: 2px dashed #ef4444;
+      border-right: 2px dashed #ef4444;
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    .guide-tag {
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+    }
+
+    .profile-body {
+      position: relative;
+      padding: 0 32px 26px;
+    }
+
+    .profile-avatar {
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      border: 4px solid #ffffff;
+      margin-top: -78px;
+      position: relative;
+      z-index: 5;
+      overflow: hidden;
+      background: #e2e8f0;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+    }
+
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-meta {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .profile-name {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    .profile-headline {
+      font-size: 0.95rem;
+      color: #334155;
+      margin-top: 4px;
+      max-width: 680px;
+    }
+
+    .profile-location {
+      font-size: 0.84rem;
+      color: #64748b;
+      margin-top: 6px;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .spec-card {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--ui-surface);
+      border: 1px solid var(--ui-border);
+    }
+
+    .spec-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ui-muted);
+    }
+
+    .spec-val {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (forced-colors: active) {
+      .toolbar, .spec-card, .btn, .linkedin-card {
+        border: 1px solid CanvasText;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="studio-shell">
+    <header class="studio-header">
+      <div>
+        <h1 class="studio-title">LinkedIn Banner Studio</h1>
+        <p class="studio-sub">Clean editorial 4:1 cover system (1584×396px · 2x Retina 3168×792px) with LinkedIn desktop &amp; mobile avatar safe zones.</p>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Banner controls">
+      <div class="btn-group" role="group" aria-label="Theme selection">
+        <button type="button" class="btn active" data-theme="obsidian" aria-pressed="true">
+          <span class="swatch" style="background:#0b0f17; border-color:#28e98c;"></span>
+          Obsidian (Portfolio Brand)
+        </button>
+        <button type="button" class="btn" data-theme="light" aria-pressed="false">
+          <span class="swatch" style="background:#f8fafc; border-color:#059669;"></span>
+          Porcelain Light
+        </button>
+        <button type="button" class="btn" data-theme="cobalt" aria-pressed="false">
+          <span class="swatch" style="background:#091120; border-color:#38bdf8;"></span>
+          Midnight Cobalt
+        </button>
+      </div>
+
+      <div class="btn-group">
+        <button type="button" class="btn" id="toggle-guides" aria-pressed="false">
+          Safe-Zone Guides
+        </button>
+        <a class="btn primary" id="download-2x" href="linkedin-banner-2x.png" download="Zin_Oo_LinkedIn_Banner_Obsidian_2x.png">
+          Download 2x Retina PNG
+        </a>
+        <a class="btn" id="download-1x" href="linkedin-banner.png" download="Zin_Oo_LinkedIn_Banner_Obsidian_1x.png">
+          1x (1584×396)
+        </a>
+      </div>
+    </section>
+
+    <section class="linkedin-card" aria-label="Live LinkedIn profile mockup">
+      <div class="banner-stage" id="banner-stage">
+        <img id="banner-preview" src="linkedin-banner-2x.png" alt="Zin Oo LinkedIn banner preview">
+        <div class="safe-guide" aria-hidden="true">
+          <div class="guide-mobile"><span class="guide-tag">Mobile Avatar Safe Zone</span></div>
+          <div class="guide-desktop"><span class="guide-tag">Desktop Avatar</span></div>
+        </div>
+      </div>
+
+      <div class="profile-body">
+        <div class="profile-avatar">
+          <img src="linkedin-profile-photo.jpg" alt="Zin Oo LinkedIn profile headshot">
+        </div>
+        <div class="profile-meta">
+          <div>
+            <div class="profile-name">Zin Oo</div>
+            <p class="profile-headline">Senior Full-Stack &amp; Applied AI Engineer | Hybrid RAG (pgvector), Vision OCR &amp; Scalable Cloud SaaS</p>
+            <p class="profile-location">Yangon, Myanmar &middot; Open to Remote (EMEA &amp; US Overlap) &middot; zinoo.pro</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="specs-grid" aria-label="Banner technical specifications">
+      <div class="spec-card">
+        <div class="spec-label">Dimensions</div>
+        <div class="spec-val">1584×396 (1x) · 3168×792 (2x)</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-label">Safe-Zone Margin</div>
+        <div class="spec-val">356px Left Clearance (0% Overlap)</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-label">Contrast Standard</div>
+        <div class="spec-val">WCAG AA+ Verified Across Themes</div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-label">Profile Photo Sync</div>
+        <div class="spec-val">800×800px Headshot Harmonized</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const THEMES = {
+      obsidian: {
+        preview: 'linkedin-banner-2x.png',
+        file2x: 'linkedin-banner-2x.png',
+        file1x: 'linkedin-banner.png',
+        name: 'Obsidian'
+      },
+      light: {
+        preview: 'linkedin-banner-light-2x.png',
+        file2x: 'linkedin-banner-light-2x.png',
+        file1x: 'linkedin-banner-light.png',
+        name: 'Porcelain_Light'
+      },
+      cobalt: {
+        preview: 'linkedin-banner-cobalt-2x.png',
+        file2x: 'linkedin-banner-cobalt-2x.png',
+        file1x: 'linkedin-banner-cobalt.png',
+        name: 'Midnight_Cobalt'
+      }
+    };
+
+    const previewImg = document.getElementById('banner-preview');
+    const dl2x = document.getElementById('download-2x');
+    const dl1x = document.getElementById('download-1x');
+    const stage = document.getElementById('banner-stage');
+    const guideBtn = document.getElementById('toggle-guides');
+    const toast = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('visible'), 2200);
+    }
+
+    document.querySelectorAll('[data-theme]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-theme');
+        const cfg = THEMES[key];
+        if (!cfg) return;
+
+        document.querySelectorAll('[data-theme]').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+
+        previewImg.src = cfg.preview;
+        dl2x.href = cfg.file2x;
+        dl2x.download = `Zin_Oo_LinkedIn_Banner_${cfg.name}_2x.png`;
+        dl1x.href = cfg.file1x;
+        dl1x.download = `Zin_Oo_LinkedIn_Banner_${cfg.name}_1x.png`;
+        showToast(`Switched preview to ${cfg.name.replace('_', ' ')}`);
+      });
+    });
+
+    guideBtn.addEventListener('click', () => {
+      const showing = stage.classList.toggle('show-guides');
+      guideBtn.classList.toggle('active', showing);
+      guideBtn.setAttribute('aria-pressed', String(showing));
+    });
+
+    [dl2x, dl1x].forEach((link) => {
+      link.addEventListener('click', () => showToast(`Downloading ${link.download}`));
+    });
+  </script>
+</body>
+</html>

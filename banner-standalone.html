@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1584, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <title>Zin Oo — LinkedIn Banner (1584×396)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0f17;
+      --bg-elevated: rgba(15, 22, 35, 0.78);
+      --bg-card-footer: rgba(255, 255, 255, 0.03);
+      --ink-primary: #f8fafc;
+      --ink-secondary: #cbd5e1;
+      --ink-muted: #94a3b8;
+      --accent: #28e98c;
+      --accent-2: #38bdf8;
+      --accent-soft: rgba(40, 233, 140, 0.12);
+      --accent-border: rgba(40, 233, 140, 0.34);
+      --accent-text: #34d399;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --grid-dot: rgba(255, 255, 255, 0.08);
+      --grid-line: rgba(255, 255, 255, 0.028);
+      --glow-a: rgba(40, 233, 140, 0.14);
+      --glow-b: rgba(56, 189, 248, 0.12);
+      --card-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, monospace;
+    }
+
+    /* THEME: Porcelain Swiss Light (pairs seamlessly with light-gray & sky-blue shirt avatar) */
+    body.theme-light {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --bg-elevated: rgba(255, 255, 255, 0.92);
+      --bg-card-footer: rgba(241, 245, 249, 0.85);
+      --ink-primary: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #475569;
+      --accent: #059669;
+      --accent-2: #0284c7;
+      --accent-soft: rgba(5, 150, 105, 0.09);
+      --accent-border: rgba(5, 150, 105, 0.32);
+      --accent-text: #047857;
+      --border-subtle: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --grid-dot: rgba(15, 23, 42, 0.085);
+      --grid-line: rgba(15, 23, 42, 0.032);
+      --glow-a: rgba(2, 132, 199, 0.09);
+      --glow-b: rgba(5, 150, 105, 0.07);
+      --card-shadow: 0 20px 44px -18px rgba(15, 23, 42, 0.11), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    /* THEME: Midnight Cobalt (Executive Deep Navy + Sky Blue matching headshot shirt) */
+    body.theme-cobalt {
+      color-scheme: dark;
+      --bg: #091120;
+      --bg-elevated: rgba(14, 24, 43, 0.82);
+      --bg-card-footer: rgba(56, 189, 248, 0.05);
+      --ink-primary: #f8fafc;
+      --ink-secondary: #cbd5e1;
+      --ink-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-border: rgba(56, 189, 248, 0.35);
+      --accent-text: #7dd3fc;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.22);
+      --grid-dot: rgba(148, 163, 184, 0.11);
+      --grid-line: rgba(148, 163, 184, 0.035);
+      --glow-a: rgba(56, 189, 248, 0.16);
+      --glow-b: rgba(99, 102, 241, 0.13);
+      --card-shadow: 0 24px 48px -18px rgba(2, 6, 23, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1584px;
+      height: 396px;
+      overflow: hidden;
+      background: var(--bg);
+      font-family: var(--font-sans);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: geometricPrecision;
+    }
+
+    .banner {
+      position: relative;
+      width: 1584px;
+      height: 396px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    /* Subtle architectural dot grid & hairline rules */
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle, var(--grid-dot) 1px, transparent 1px),
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 28px 28px, 112px 112px, 112px 112px;
+      mask-image: linear-gradient(105deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.9) 55%, rgba(0, 0, 0, 0.6) 100%);
+      -webkit-mask-image: linear-gradient(105deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.9) 55%, rgba(0, 0, 0, 0.6) 100%);
+      pointer-events: none;
+    }
+
+    /* Soft directional studio lighting */
+    .ambient-glow-1 {
+      position: absolute;
+      width: 760px;
+      height: 520px;
+      top: -210px;
+      right: 120px;
+      background: radial-gradient(ellipse at center, var(--glow-a) 0%, transparent 68%);
+      pointer-events: none;
+    }
+
+    .ambient-glow-2 {
+      position: absolute;
+      width: 620px;
+      height: 440px;
+      bottom: -220px;
+      left: 340px;
+      background: radial-gradient(ellipse at center, var(--glow-b) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Crisp top accent hairline */
+    .top-hairline {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent 5%, var(--accent) 38%, var(--accent-2) 72%, transparent 96%);
+      opacity: 0.92;
+    }
+
+    .bg-geometry {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    /* Top-Left Brand Monogram (100% clear of Desktop & Mobile LinkedIn avatars) */
+    .brand-mark {
+      position: absolute;
+      top: 42px;
+      left: 56px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-text);
+    }
+
+    .brand-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--ink-primary);
+    }
+
+    .brand-name span {
+      color: var(--accent);
+    }
+
+    .brand-domain {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--ink-muted);
+    }
+
+    /* Main Content Grid: Left safe zone reserved (356px for LinkedIn avatar), Editorial center + Proof panel right */
+    .canvas-grid {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 356px 1fr 414px;
+      align-items: center;
+      padding: 0 56px 0 0;
+    }
+
+    .editorial-col {
+      position: relative;
+      padding-left: 36px;
+      padding-right: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .editorial-col::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 1px;
+      background: linear-gradient(180deg, transparent 0%, var(--border-strong) 22%, var(--border-strong) 78%, transparent 100%);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      width: fit-content;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      flex-shrink: 0;
+    }
+
+    .eyebrow-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      line-height: 1;
+    }
+
+    .headline {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.09;
+      letter-spacing: -0.035em;
+      color: var(--ink-primary);
+    }
+
+    .headline .accent-word {
+      background: linear-gradient(95deg, var(--accent) 0%, var(--accent-2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 16.5px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle .sep {
+      color: var(--accent);
+      margin: 0 10px;
+      font-weight: 700;
+    }
+
+    .stack-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: -0.01em;
+    }
+
+    .stack-chip {
+      color: var(--ink-secondary);
+    }
+
+    .stack-divider {
+      color: var(--border-strong);
+      font-weight: 400;
+    }
+
+    /* Right Panel: Single Clean Architectural Proof Card */
+    .proof-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .proof-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 22px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .proof-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .proof-title svg {
+      width: 14px;
+      height: 14px;
+      color: var(--accent);
+    }
+
+    .remote-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .proof-metrics {
+      padding: 6px 22px;
+    }
+
+    .proof-row {
+      display: grid;
+      grid-template-columns: 98px 1fr;
+      align-items: baseline;
+      gap: 14px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .proof-row:last-child {
+      border-bottom: none;
+    }
+
+    .proof-num {
+      font-family: var(--font-mono);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .proof-num.accent {
+      color: var(--accent-text);
+    }
+
+    .proof-desc {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .proof-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .proof-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+
+    .proof-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 22px;
+      background: var(--bg-card-footer);
+      border-top: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+
+    .footer-link svg {
+      width: 14px;
+      height: 14px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .footer-link.muted {
+      color: var(--ink-muted);
+      font-weight: 500;
+      font-size: 11.5px;
+    }
+
+    @media (forced-colors: active) {
+      .proof-card,
+      .eyebrow,
+      .remote-tag,
+      .brand-icon {
+        border: 1px solid CanvasText;
+      }
+      .headline .accent-word {
+        background: none;
+        -webkit-text-fill-color: CanvasText;
+        color: CanvasText;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="banner" role="img" aria-label="Zin Oo — Senior Full-Stack and Applied AI Engineer LinkedIn Banner">
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="ambient-glow-1" aria-hidden="true"></div>
+    <div class="ambient-glow-2" aria-hidden="true"></div>
+    <div class="top-hairline" aria-hidden="true"></div>
+
+    <!-- Ultra-subtle architectural vector accent -->
+    <svg class="bg-geometry" viewBox="0 0 1584 396" fill="none" aria-hidden="true">
+      <circle cx="1440" cy="40" r="260" stroke="currentColor" stroke-opacity="0.045" stroke-width="1"/>
+      <circle cx="1440" cy="40" r="390" stroke="currentColor" stroke-opacity="0.03" stroke-width="1" stroke-dasharray="4 8"/>
+      <line x1="0" y1="352" x2="356" y2="352" stroke="currentColor" stroke-opacity="0.045" stroke-width="1"/>
+      <circle cx="356" cy="352" r="3" fill="currentColor" fill-opacity="0.16"/>
+    </svg>
+
+    <!-- Top-left Brand Signature (Safe above Desktop & Mobile LinkedIn avatar) -->
+    <div class="brand-mark">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 18 22 12 16 6"></polyline>
+          <polyline points="8 6 2 12 8 18"></polyline>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-name">ZinOo<span>.</span></div>
+        <div class="brand-domain">zinoo.pro</div>
+      </div>
+    </div>
+
+    <div class="canvas-grid">
+      <!-- Reserved Safe Space for LinkedIn Profile Picture (Desktop + Mobile) -->
+      <div aria-hidden="true"></div>
+
+      <!-- Center Editorial Focal Statement -->
+      <div class="editorial-col">
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span class="eyebrow-label">Senior Full-Stack &amp; Applied AI Engineer</span>
+        </div>
+
+        <h1 class="headline">
+          Building <span class="accent-word">Production AI</span><br>
+          &amp; Scalable Cloud Systems.
+        </h1>
+
+        <p class="subtitle">
+          Hybrid RAG<span class="sep">&middot;</span>Vision OCR<span class="sep">&middot;</span>Distributed SaaS
+        </p>
+
+        <div class="stack-line" aria-label="Core technologies">
+          <span class="stack-chip">Next.js</span>
+          <span class="stack-divider">/</span>
+          <span class="stack-chip">TypeScript</span>
+          <span class="stack-divider">/</span>
+          <span class="stack-chip">Node &amp; NestJS</span>
+          <span class="stack-divider">/</span>
+          <span class="stack-chip">Laravel</span>
+          <span class="stack-divider">/</span>
+          <span class="stack-chip">pgvector</span>
+          <span class="stack-divider">/</span>
+          <span class="stack-chip">AWS</span>
+        </div>
+      </div>
+
+      <!-- Right Architectural Proof Card -->
+      <aside class="proof-card" aria-label="Engineering highlights">
+        <div class="proof-header">
+          <span class="proof-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+              <path d="M2 17l10 5 10-5"></path>
+              <path d="M2 12l10 5 10-5"></path>
+            </svg>
+            Engineering Track
+          </span>
+          <span class="remote-tag">REMOTE · EMEA / US</span>
+        </div>
+
+        <div class="proof-metrics">
+          <div class="proof-row">
+            <span class="proof-num accent">8+ yrs</span>
+            <div class="proof-desc">
+              <span class="proof-label">Full-Stack &amp; Cloud Systems</span>
+              <span class="proof-sub">Enterprise ERP, POS &amp; Microservices</span>
+            </div>
+          </div>
+
+          <div class="proof-row">
+            <span class="proof-num">4 Live</span>
+            <div class="proof-desc">
+              <span class="proof-label">Production AI Products</span>
+              <span class="proof-sub">VeriKnow RAG · AI Examiner · Writer Studio</span>
+            </div>
+          </div>
+
+          <div class="proof-row">
+            <span class="proof-num">&lt;800ms</span>
+            <div class="proof-desc">
+              <span class="proof-label">Verified RAG &amp; OCR Scale</span>
+              <span class="proof-sub">Semantic Cache · 3-LLM Failover · 10K+ OCR</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="proof-footer">
+          <span class="footer-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            zinoo.pro
+          </span>
+          <span class="footer-link muted">
+            github.com/zinoo-dez
+          </span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>
