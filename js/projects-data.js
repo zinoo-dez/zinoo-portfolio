@@ -300,7 +300,7 @@ const PROJECTS_DATA = {
 
   "resonance": {
     id: "resonance",
-    title: "Resonance — Cross-Platform Audiophile Music Player & Rust DSP Engine",
+    title: "Blob — Cross-Platform Audiophile Music Player & Rust DSP Engine",
     subtitle: "Tauri v2 + Wait-Free Rust Audio/DSP Pipeline, DSD/CUE/HLS Playback, AI Karaoke Stem Studio & Web/PWA Streaming",
     category: "fullstack",
     categoryLabel: "Cross-Platform Systems & Audio DSP",

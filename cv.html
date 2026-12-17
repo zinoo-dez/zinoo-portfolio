@@ -4,9 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zin Oo - Senior Full-Stack &amp; AI Engineer CV</title>
+  <meta name="color-scheme" content="light">
+  <title>Zin Oo — CV</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* ATS-Optimized Clean Single-Column 2-Page Typography & Layout */
     *,
     *::before,
     *::after {
@@ -16,420 +20,384 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-size: 9.5pt;
-      line-height: 1.4;
-      color: #1a1a1a;
-      background-color: #f3f4f6;
-      padding: 24px 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 9.2pt;
+      line-height: 1.44;
+      color: #0B0B0C;
+      background-color: #F4F2ED;
+      padding: 28px 16px;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .cv-container {
-      max-width: 820px;
+    .cv-sheet {
+      max-width: 816px;
       margin: 0 auto;
-      background: #ffffff;
-      padding: 34px 44px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-      border-radius: 4px;
+      background-color: #FFFFFF;
+      border: 1px solid #D4D4CE;
+      padding: 40px 48px;
     }
 
-    /* Header */
-    header {
-      text-align: center;
-      margin-bottom: 14px;
-      border-bottom: 2px solid #0f172a;
-      padding-bottom: 11px;
-    }
-
-    h1.name {
-      font-size: 20pt;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      color: #0f172a;
-      text-transform: uppercase;
-      margin-bottom: 3px;
-    }
-
-    .headline {
-      font-size: 11pt;
-      font-weight: 700;
-      color: #1d4ed8;
-      margin-bottom: 6px;
-    }
-
-    .contact-info {
-      font-size: 9pt;
-      color: #334155;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .contact-info a {
-      color: #0f172a;
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .contact-info a:hover {
+    a {
+      color: #0B0B0C;
       text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-color: #A1A19A;
+    }
+
+    a:hover {
+      text-decoration-color: #0B0B0C;
+    }
+
+    /* Executive Left-Aligned Header */
+    header {
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px solid #0B0B0C;
+    }
+
+    h1 {
+      font-size: 20pt;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: #0B0B0C;
+    }
+
+    .role-line {
+      margin-top: 3px;
+      font-size: 10.2pt;
+      font-weight: 500;
+      color: #2E2E30;
+    }
+
+    .meta-line {
+      margin-top: 6px;
+      font-size: 8.8pt;
+      color: #5A5A5E;
+    }
+
+    .links-line {
+      margin-top: 3px;
+      font-size: 8.8pt;
+      color: #2E2E30;
     }
 
     /* Sections */
     section {
-      margin-bottom: 13px;
+      margin-top: 15px;
     }
 
-    section:last-child {
-      margin-bottom: 0;
-    }
-
-    h2.section-title {
-      font-size: 10.2pt;
-      font-weight: 800;
-      color: #0f172a;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      border-bottom: 1.5px solid #cbd5e1;
-      padding-bottom: 2px;
-      margin-bottom: 7px;
-    }
-
-    /* Text & Lists */
-    p.summary-text {
-      color: #334155;
-      font-size: 9.2pt;
-      line-height: 1.44;
-    }
-
-    .skill-category {
-      margin-bottom: 4px;
-      font-size: 9.1pt;
-      line-height: 1.4;
-      color: #334155;
-    }
-
-    .skill-category strong {
-      color: #0f172a;
+    h2 {
+      font-size: 8.5pt;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #0B0B0C;
+      padding-bottom: 3px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #D4D4CE;
     }
 
-    /* Work Experience & Projects */
-    .job-item,
-    .project-item {
-      margin-bottom: 9px;
+    p.summary {
+      color: #2E2E30;
     }
 
-    .job-item:last-child,
-    .project-item:last-child {
+    .skills-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .skill-row {
+      color: #2E2E30;
+    }
+
+    .skill-row strong {
+      font-weight: 600;
+      color: #0B0B0C;
+    }
+
+    /* Entries */
+    .entry {
+      margin-bottom: 10px;
+    }
+
+    .entry:last-child {
       margin-bottom: 0;
     }
 
-    .job-header,
-    .project-header {
+    .entry-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 12px;
-      margin-bottom: 1px;
     }
 
-    .job-role {
-      font-size: 9.6pt;
-      font-weight: 700;
-      color: #0f172a;
-    }
-
-    .job-company {
+    .entry-title {
+      font-size: 9.5pt;
       font-weight: 600;
-      color: #1d4ed8;
+      color: #0B0B0C;
     }
 
-    .job-date {
-      font-size: 8.6pt;
-      font-weight: 600;
-      color: #475569;
+    .entry-date {
+      font-size: 8.5pt;
+      font-weight: 500;
+      color: #5A5A5E;
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
 
-    .job-location {
-      font-size: 8.4pt;
-      color: #64748b;
-      margin-bottom: 3px;
-      font-style: italic;
+    .entry-sub {
+      font-size: 8.6pt;
+      color: #5A5A5E;
+      margin-top: 1px;
     }
 
     ul.bullets {
       list-style-type: disc;
-      padding-left: 16px;
-      margin-top: 2px;
+      padding-left: 15px;
+      margin-top: 4px;
     }
 
     ul.bullets li {
-      font-size: 9.1pt;
-      color: #334155;
+      color: #2E2E30;
+      margin-bottom: 2.5px;
+    }
+
+    ul.bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    .compact-list {
+      list-style-type: disc;
+      padding-left: 15px;
+    }
+
+    .compact-list li {
+      color: #2E2E30;
       margin-bottom: 3px;
-      line-height: 1.38;
     }
 
-    ul.bullets li strong,
-    ul.bullets li b {
-      color: #0f172a;
+    .compact-list strong {
+      font-weight: 600;
+      color: #0B0B0C;
     }
 
-    /* Print Settings for Strict 2-Page ATS PDF Generation */
-    @media print {
-      body {
-        background: none;
-        padding: 0;
-        font-size: 9pt;
+    @media (max-width: 600px) {
+      .cv-sheet {
+        padding: 24px 20px;
       }
 
-      .cv-container {
-        box-shadow: none;
+      .entry-head {
+        flex-direction: column;
+        gap: 1px;
+      }
+    }
+
+    @media print {
+      body {
+        background-color: #FFFFFF;
         padding: 0;
+        font-size: 9pt;
+        line-height: 1.42;
+      }
+
+      .cv-sheet {
         max-width: 100%;
-        margin: 0;
+        border: none;
+        padding: 0;
       }
 
       a {
-        text-decoration: none !important;
-        color: inherit !important;
+        text-decoration: none;
+        color: #0B0B0C;
       }
 
-      section {
-        page-break-inside: auto;
-      }
-
-      .job-item,
-      .project-item {
+      .entry {
+        break-inside: avoid;
         page-break-inside: avoid;
       }
 
+      h2 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
       @page {
-        margin: 0.44in 0.5in;
         size: letter;
+        margin: 0.48in 0.54in;
       }
     }
   </style>
 </head>
 
 <body>
-
-  <main class="cv-container">
-    <!-- Header -->
+  <main class="cv-sheet">
     <header>
-      <h1 class="name">Zin Oo</h1>
-      <div class="headline">Senior Full-Stack &amp; AI Engineer — Production RAG, LLM Systems &amp; Distributed SaaS</div>
-      <div class="contact-info">
-        <span>Yangon, Myanmar • Open to Remote (Worldwide / EMEA &amp; US-East Overlap)</span>
-        <span>•</span>
-        <span><a href="mailto:zinoo.dev@gmail.com">zinoo.dev@gmail.com</a></span>
-      </div>
-      <div class="contact-info" style="margin-top: 3px;">
-        <span>LinkedIn: <a href="https://www.linkedin.com/in/zinoo-dev/" target="_blank"
-            rel="noopener noreferrer">linkedin.com/in/zinoo-dev</a></span>
-        <span>•</span>
-        <span>GitHub: <a href="https://github.com/zinoo-dez" target="_blank"
-            rel="noopener noreferrer">github.com/zinoo-dez</a></span>
-        <span>•</span>
-        <span>Portfolio: <a href="https://zinoo.pro" target="_blank"
-            rel="noopener noreferrer">zinoo.pro</a></span>
-      </div>
+      <h1>Zin Oo</h1>
+      <p class="role-line">Senior Full-Stack &amp; Applied AI Engineer · Solo 0-to-1 Builder</p>
+      <p class="meta-line">Yangon, Myanmar · Open to Remote &amp; Freelance (Worldwide / EMEA &amp; US-East Overlap)</p>
+      <p class="links-line">
+        <a href="mailto:zinoo.dev@gmail.com">zinoo.dev@gmail.com</a> ·
+        <a href="https://zinoo.pro" target="_blank" rel="noopener noreferrer">zinoo.pro</a> ·
+        <a href="https://www.linkedin.com/in/zinoo-dev/" target="_blank" rel="noopener noreferrer">linkedin.com/in/zinoo-dev</a> ·
+        <a href="https://github.com/zinoo-dez" target="_blank" rel="noopener noreferrer">github.com/zinoo-dez</a>
+      </p>
     </header>
 
-    <!-- Professional Summary -->
     <section>
-      <h2 class="section-title">Professional Summary</h2>
-      <p class="summary-text">
-        Self-directed <b>Senior Full-Stack &amp; Applied AI Engineer</b> with <b>8+ years</b> shipping production
-        <b>Hybrid RAG platforms</b>, <b>bilingual Vision OCR grading systems</b>, <b>multimodal generative SaaS</b>, and
-        high-concurrency enterprise ERP/microservices. Proven track record architecting multi-tenant <b>PostgreSQL
-          pgvector + BM25 RRF</b> retrieval pipelines, sub-800ms <b>Redis semantic vector caches</b>, <b>3-LLM
-          circuit-breaker failover (Gemini 2.0, Claude 3.5, GPT-4o)</b>, and strict TypeScript/Laravel/NestJS systems
-        scaling to <b>500K+ monthly ledger vouchers</b> and <b>10,000+ exam paper batches</b>. Experienced leading
-        architecture, automated testing, CI/CD, and developer mentoring in remote-first workflows.
+      <h2>Summary</h2>
+      <p class="summary">
+        Independent Senior Full-Stack &amp; Applied AI Engineer with 8+ years of experience taking software from architecture
+        to live production solo. Delivered 5 live AI/systems products and 6+ freelance SaaS/marketplace platforms — spanning
+        Hybrid RAG (pgvector HNSW + BM25 RRF), bilingual Vision OCR, MCP/HITL workflows, multi-tenant ERP/POS, and cross-platform Rust/TypeScript apps.
       </p>
     </section>
 
-    <!-- Technical Skills -->
     <section>
-      <h2 class="section-title">Technical Skills</h2>
-      <div class="skill-category">
-        <strong>AI &amp; LLM Engineering:</strong> Hybrid RAG (PostgreSQL pgvector + BM25/tsvector RRF), Cross-Encoder
-        Re-Ranking, Redis Semantic Vector Cache, Multi-LLM Failover (Gemini 2.0 Flash, Claude 3.5 Sonnet, GPT-4o),
-        Structured Outputs (Zod / XML Boundaries), Bilingual Handwriting OCR, HITL Copilots, PII Redaction, LangSmith
-        Observability, On-Premise Local LLM Deployment
-      </div>
-      <div class="skill-category">
-        <strong>Languages &amp; Frontend:</strong> TypeScript (Strict), JavaScript (ES6+), PHP 8.x, SQL, React, Next.js
-        15 &amp; 16 (App Router, RSC, PWA), Tailwind CSS, TanStack Query, Zustand, Inertia.js
-      </div>
-      <div class="skill-category">
-        <strong>Backend &amp; Distributed Systems:</strong> Node.js, NestJS, Laravel 11, REST APIs, gRPC &amp; Protocol
-        Buffers, GraphQL, BullMQ (Saga Pattern), WebSockets (Redis Pub/Sub), Clerk RBAC, Multi-Tenant Isolation
-      </div>
-      <div class="skill-category">
-        <strong>Data, Cloud &amp; Quality:</strong> PostgreSQL (pgvector), MySQL 8 (Range Partitioning), MongoDB, Redis,
-        Elasticsearch, IndexedDB, AWS (EC2, S3, RDS), Vercel Edge, Docker, Kubernetes, GitHub Actions CI/CD,
-        Vitest/Jest, Playwright, PHPUnit, OWASP Top 10 Hardening
+      <h2>Core Skills</h2>
+      <div class="skills-list">
+        <p class="skill-row"><strong>AI &amp; LLMs:</strong> Hybrid RAG (pgvector HNSW, BM25 RRF), Cross-Encoder Reranking, Redis Semantic Cache, Multi-LLM Failover (Gemini, Claude, GPT-4o), MCP / HITL Workflows, Zod/XML Structured Outputs, Bilingual OCR, PII Redaction, Local/Air-Gap LLMs, LangSmith</p>
+        <p class="skill-row"><strong>Languages &amp; Frontend:</strong> TypeScript, JavaScript, Rust, PHP 8, SQL, React 19, Next.js 15/16 (App Router, RSC, PWA), Tailwind CSS, TanStack Query, Zustand</p>
+        <p class="skill-row"><strong>Backend &amp; Systems:</strong> Node.js, NestJS, Laravel 11, Tauri v2, gRPC/Protobuf, GraphQL, BullMQ, WebSockets, REST APIs, Multi-Tenant RBAC, Stripe / PayPal / KPay Webhooks</p>
+        <p class="skill-row"><strong>Data, Cloud &amp; Delivery:</strong> PostgreSQL, MySQL 8 (Partitioning), SQLite, Redis, Elasticsearch, AWS, Docker, Kubernetes, Vercel, GitHub Actions CI/CD, Vitest, PHPUnit, AI-Assisted Solo 0-to-1 &amp; Freelance Delivery</p>
       </div>
     </section>
 
-    <!-- Selected Production AI Systems -->
     <section>
-      <h2 class="section-title">Selected Production AI Systems (End-to-End Shipped)</h2>
+      <h2>Experience</h2>
 
-      <div class="project-item">
-        <div class="project-header">
-          <span class="job-role">VeriKnow — Citation-Verified Enterprise Hybrid RAG Platform (<a
-              href="https://knowledgehelper.vercel.app" target="_blank"
-              rel="noopener noreferrer">knowledgehelper.vercel.app</a>)</span>
-          <span class="job-date">2025 – Present</span>
+      <article class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Senior Full-Stack Software Engineer · WTC Technology</span>
+          <span class="entry-date">2023 – Present</span>
         </div>
-        <div class="job-location">Next.js, TypeScript, PostgreSQL pgvector + BM25 RRF, Redis Semantic Cache, Gemini 2.0
-          / Claude 3.5 / GPT-4o, Clerk RBAC, LangSmith</div>
+        <p class="entry-sub">Yangon, Myanmar</p>
         <ul class="bullets">
-          <li>Architected a multi-tenant Hybrid RAG retrieval engine merging dense <b>pgvector</b> embeddings and sparse
-            <b>tsvector BM25</b> via Reciprocal Rank Fusion + cross-encoder re-ranking, eliminating hallucinations with
-            Zod/XML-enforced clickable page citations and bilingual Myanmar syllable chunking.</li>
-          <li>Cut repeat-query inference cost and latency to <b>&lt;800ms</b> via a <b>Redis semantic vector cache
-              (&gt;0.96 cosine)</b>, backed by a <b>3-LLM circuit-breaker failover</b>, automated PII/secret redaction
-            (DataSanitizerService), Slack/Notion/Drive sync, and LangSmith telemetry.</li>
+          <li>Architected multi-tenant ERP, POS, and hospitality platforms (Next.js, TypeScript, Laravel 11, MySQL 8, Redis) with strict ACID locking across distributed warehouses.</li>
+          <li>Cut financial reporting query latency by &gt;79% (120ms to &lt;25ms) across 500K+ monthly ledger vouchers via MySQL 8 fiscal range partitioning and Redis caching.</li>
+          <li>Built real-time multi-counter POS table sync (&lt;100ms) using WebSockets, Redis Pub/Sub, and offline IndexedDB queuing with 0% billing downtime.</li>
+          <li>Automated Docker, GitHub Actions CI/CD, and PHPUnit/Vitest integration suites, increasing production release velocity by 40%.</li>
         </ul>
-      </div>
+      </article>
 
-      <div class="project-item">
-        <div class="project-header">
-          <span class="job-role">AI Examiner — Multi-Tenant Bilingual OCR &amp; Rubric Exam Grader (<a
-              href="https://exam-mm.com" target="_blank" rel="noopener noreferrer">exam-mm.com</a>)</span>
-          <span class="job-date">2025 – Present</span>
+      <article class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Senior Full-Stack Consultant · Independent Practice (Freelance)</span>
+          <span class="entry-date">2022 – 2023</span>
         </div>
-        <div class="job-location">Next.js PWA, TypeScript, Bilingual Handwriting OCR, Rubric LLM Grading, HITL Teacher
-          Copilot, IndexedDB, Air-Gap Local LLM</div>
+        <p class="entry-sub">Remote</p>
         <ul class="bullets">
-          <li>Engineered a high-throughput exam grading PWA processing <b>10,000+ scripts/batch</b> at <b>99.9% SLA</b>,
-            reducing teacher grading time by <b>70–80% (10× faster)</b> through Myanmar/English handwriting OCR,
-            rubric-grounded LLM scoring, and a 1-click Human-in-the-Loop override copilot with immutable audit logs.</li>
-          <li>Built offline-resilient mobile scanning compressing pages to <b>&lt;200KB</b> for low-connectivity
-            regions, automated class learning-gap heatmaps, bulk branded PDF report cards, and air-gapped on-premise LLM
-            deployment mode for examination boards.</li>
+          <li>Scoped, architected, and delivered 6+ production SaaS and marketplace platforms solo across Next.js, NestJS, and Laravel, owning database schemas, APIs, UI, and AWS/Vercel deployments.</li>
+          <li>Diagnosed and fixed client production bottlenecks, cutting p95 API latency by 55% via composite SQL indexing, N+1 query elimination, and Redis read-through caching.</li>
+          <li>Integrated Stripe, PayPal, and regional mobile payment gateways with idempotent webhooks; remediated OWASP Top 10 vulnerabilities with automated regression tests.</li>
         </ul>
-      </div>
+      </article>
 
-      <div class="project-item">
-        <div class="project-header">
-          <span class="job-role">AI Writer Studio — Multimodal Ad Copy, Video Script &amp; Banner AI (<a
-              href="https://ai-mm.vercel.app" target="_blank" rel="noopener noreferrer">ai-mm.vercel.app</a>)</span>
-          <span class="job-date">2025 – Present</span>
+      <article class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Software Developer &amp; Technical Instructor · AIMT Institute</span>
+          <span class="entry-date">2020 – 2022</span>
         </div>
-        <div class="job-location">Next.js PWA, TypeScript, Colloquial Burmese NLP Pipelines, PNG/SVG Banner Studio,
-          KPay / Wave / AYA Pay</div>
+        <p class="entry-sub">Yangon, Myanmar</p>
         <ul class="bullets">
-          <li>Shipped 5 zero-prompt generative workflows producing colloquial Burmese PAS/AIDA ad copy, 30s viral TikTok
-            scripts with 3-second retention hooks, and simultaneous PNG/SVG ad banners—paired with a zero-auth vertical
-            simulator and cardless local fintech pay-as-you-go billing (from 5,000 Ks).</li>
+          <li>Led backend engineering for multi-vendor e-commerce, cloud POS, and LMS platforms serving 5,000+ active users with pessimistic inventory locking.</li>
+          <li>Mentored 150+ developers in TypeScript, PHP, relational modeling, REST API design, and unit testing.</li>
         </ul>
-      </div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Web Developer · Fairway Technology</span>
+          <span class="entry-date">2018 – 2020</span>
+        </div>
+        <p class="entry-sub">Yangon, Myanmar</p>
+        <ul class="bullets">
+          <li>Built hospital management, recruitment, and real estate platforms (PHP, JavaScript, MySQL) achieving 90+ PageSpeed Core Web Vitals and hardened Linux/Nginx deployments.</li>
+        </ul>
+      </article>
     </section>
 
-    <!-- Professional Experience -->
     <section>
-      <h2 class="section-title">Professional Experience</h2>
+      <h2>Selected Solo Projects (Built &amp; Shipped End-to-End)</h2>
 
-      <div class="job-item">
-        <div class="job-header">
-          <span class="job-role">Senior Full-Stack Software Engineer <span class="job-company">| WTC
-              Technology</span></span>
-          <span class="job-date">2023 – Present</span>
+      <article class="entry">
+        <div class="entry-head">
+          <span class="entry-title">VeriKnow — Enterprise Hybrid RAG Platform</span>
+          <span class="entry-date">2025 – Present</span>
         </div>
-        <div class="job-location">Yangon, Myanmar • Enterprise ERP, POS &amp; Hospitality Platforms</div>
+        <p class="entry-sub">
+          <a href="https://knowledgehelper.vercel.app" target="_blank" rel="noopener noreferrer">knowledgehelper.vercel.app</a> ·
+          Next.js 15, NestJS, TypeScript, PostgreSQL pgvector (HNSW), BM25 RRF (k=60), Redis, MCP / HITL, LangSmith
+        </p>
         <ul class="bullets">
-          <li>Architected multi-tenant Enterprise ERP, POS, Hotel, and Billiards Venue platforms using <b>Next.js 15,
-              TypeScript, Laravel 11, MySQL 8, and Redis</b>, enforcing strict ACID row-level locking across distributed
-            warehouses.</li>
-          <li>Slashed financial reporting query latency by <b>&gt;79% (120ms → &lt;25ms)</b> across <b>500K+ monthly
-              general ledger vouchers</b> via fiscal range partitioning in MySQL 8 and multi-tier Redis caching.</li>
-          <li>Engineered real-time multi-counter POS table sync with <b>&lt;100ms latency</b> using WebSockets + Redis
-            Pub/Sub, plus offline IndexedDB queuing and ESC/POS thermal printing guaranteeing <b>0% billing
-              downtime</b> during outages.</li>
-          <li>Automated Docker containerization, GitHub Actions CI/CD, and integration test suites (PHPUnit/Vitest),
-            accelerating production release velocity by <b>40%</b> while lowering post-release regressions.</li>
+          <li>Solo-architected a multi-tenant 3-tier AI platform (OKF fast path, pgvector HNSW + BM25 RRF k=60 hybrid search, MCP/HITL review) with cross-encoder reranking, Zod/XML-enforced clickable page citations, and bilingual Myanmar syllable chunking.</li>
+          <li>Cut repeat-query latency to &lt;800ms via Redis semantic caching (&gt;0.96 cosine), backed by 3-LLM circuit-breaker failover (Gemini, Claude, GPT-4o + BYOK), PII/secret redaction (DataSanitizerService), Clerk RBAC org-ID isolation, and Slack/Notion/Drive sync.</li>
         </ul>
-      </div>
+      </article>
 
-      <div class="job-item">
-        <div class="job-header">
-          <span class="job-role">Senior Full-Stack Consultant <span class="job-company">| Independent Practice</span></span>
-          <span class="job-date">2022 – 2023</span>
+      <article class="entry">
+        <div class="entry-head">
+          <span class="entry-title">AI Examiner — Bilingual OCR &amp; Rubric Exam Grader</span>
+          <span class="entry-date">2025 – Present</span>
         </div>
-        <div class="job-location">Remote • Startups &amp; SMB Clients (Southeast Asia &amp; Global)</div>
+        <p class="entry-sub">
+          <a href="https://exam-mm.com" target="_blank" rel="noopener noreferrer">exam-mm.com</a> ·
+          Next.js PWA, TypeScript, Bilingual Handwriting OCR, Rubric LLM Grading, HITL Copilot, IndexedDB
+        </p>
         <ul class="bullets">
-          <li>Delivered <b>6+ production SaaS and marketplace platforms</b> end-to-end across Next.js, React, NestJS, and
-            Laravel, owning system architecture, schema design, and AWS/Vercel deployments autonomously.</li>
-          <li>Reduced p95 API response times by <b>55%</b> on high-traffic client storefronts via composite SQL
-            indexing, N+1 query elimination, and Redis read-through caching.</li>
-          <li>Integrated Stripe, PayPal, and regional mobile payment gateways with idempotent webhook verification and
-            remediated <b>OWASP Top 10</b> vulnerabilities verified through automated API regression tests.</li>
+          <li>Solo-built a multi-tenant grading PWA processing 10,000+ scripts/batch at 99.9% SLA, cutting teacher grading time by 70–80% (10x faster) across MCQs, short answers, and essays with confidence scores, reasoning, and a side-by-side HITL Teacher Review Copilot.</li>
+          <li>Added offline mobile scanning (auto-crop, &lt;200KB/page), learning-gap heatmaps, bulk PDF report cards, SSO/SAML, BYOK, and air-gapped on-premise local LLM deployment.</li>
         </ul>
-      </div>
+      </article>
 
-      <div class="job-item">
-        <div class="job-header">
-          <span class="job-role">Software Developer &amp; Technical Instructor <span class="job-company">| AIMT
-              Institute</span></span>
-          <span class="job-date">2020 – 2022</span>
+      <article class="entry">
+        <div class="entry-head">
+          <span class="entry-title">AI Writer Studio — Multimodal Generative AI SaaS</span>
+          <span class="entry-date">2025 – Present</span>
         </div>
-        <div class="job-location">Yangon, Myanmar</div>
+        <p class="entry-sub">
+          <a href="https://ai-mm.vercel.app" target="_blank" rel="noopener noreferrer">ai-mm.vercel.app</a> ·
+          Next.js PWA, TypeScript, Burmese NLP, PNG/SVG Banner Studio, REST API &amp; Webhooks, KPay / Wave / AYA Pay
+        </p>
         <ul class="bullets">
-          <li>Led backend engineering for Multi-Vendor E-Commerce, cloud POS, and LMS platforms serving <b>5,000+ active
-              users</b>, implementing pessimistic transaction locks that eliminated duplicate inventory deduction during
-            flash sales.</li>
-          <li>Mentored <b>150+ developers</b> in TypeScript/PHP, relational data modeling, REST API design, Git code
-            reviews, and unit testing practices, guiding capstone teams to production deployment.</li>
+          <li>Solo-built a zero-prompt Myanmar marketing AI studio with 5 workflows (ad copy, 30s video scripts, 6-style PNG/SVG banners, product reviews, strategy planner), Brand Tone Memory, and multi-format batch export (ZIP/PDF/HTML/Markdown/PNG/SVG).</li>
+          <li>Engineered an interactive zero-auth demo simulator, agency REST API &amp; webhooks, team seats, and cardless local KPay/Wave/AYA Pay pay-as-you-go billing.</li>
         </ul>
-      </div>
+      </article>
 
-      <div class="job-item">
-        <div class="job-header">
-          <span class="job-role">Web Developer <span class="job-company">| Fairway Technology</span></span>
-          <span class="job-date">2018 – 2020</span>
+      <article class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Blob — Cross-Platform Music Player &amp; Audio Studio</span>
+          <span class="entry-date">2025 – Present</span>
         </div>
-        <div class="job-location">Yangon, Myanmar</div>
+        <p class="entry-sub">
+          <a href="https://blob-downloads.netlify.app/" target="_blank" rel="noopener noreferrer">blob-downloads.netlify.app</a> ·
+          <a href="https://blob-music.vercel.app" target="_blank" rel="noopener noreferrer">blob-music.vercel.app</a> ·
+          <a href="https://github.com/zinoo-dez/resonance" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+          Tauri v2, Rust, React 19, TypeScript, SQLite (rusqlite), Symphonia, CPAL, RustFFT
+        </p>
         <ul class="bullets">
-          <li>Built Hospital Management, Recruitment, and Real Estate web platforms with PHP, JavaScript, and MySQL,
-            achieving <b>90+ Google PageSpeed Core Web Vitals</b> via custom lightweight architectures and hardening
-            Linux/Nginx servers with automated encrypted backups and SSL/TLS.</li>
+          <li>Solo-built (AI-assisted workflow) a cross-platform music player with a Rust-native DSP pipeline: multi-format decoding (symphonia), hot-switchable outputs (cpal), 10-band biquad EQ, pitch-preserving WSOLA speed (0.5x–2.0x), EBU R128 loudness (-18 LUFS), gapless/crossfade playback, and a 2048-pt FFT visualizer.</li>
+          <li>Engineered SQLite library indexing (rusqlite, lofty, notify), Karaoke Studio with YIN pitch guide and pre-save Float32 vocal mixing deck, plus GitHub Actions CI (cargo clippy, cargo test, Vitest) shipping v3.6.0 releases across macOS, Windows, Linux, Android, iOS, and Web PWA.</li>
         </ul>
-      </div>
+      </article>
     </section>
 
-    <!-- Selected Distributed Systems & Open-Access Engineering -->
     <section>
-      <h2 class="section-title">Selected Distributed Systems &amp; Open-Access Tools</h2>
-      <ul class="bullets">
-        <li><b>ShopPulse (14-Service Microservices E-Commerce Engine):</b> Orchestrated 14 NestJS microservices over
-          binary gRPC/Protobuf (<b>70% lower payload overhead</b> vs REST), BullMQ Saga compensating checkouts, and an
-          Elasticsearch cluster returning faceted search under <b>18ms</b>.</li>
-        <li><b>Abc AI &amp; Developer Engineering Suite (<a href="https://ai-abc.vercel.app" target="_blank"
-              rel="noopener noreferrer">ai-abc.vercel.app</a> • <a href="https://gostep.vercel.app" target="_blank"
-              rel="noopener noreferrer">gostep.vercel.app</a>):</b> Open-access LLMOps &amp; distributed systems
-          simulators (QLoRA math, multi-agent DAGs, sharding, gRPC/GraphQL playgrounds) deployed on Vercel Edge
-          (<b>&lt;45ms global TTFB</b>).</li>
+      <h2>Additional Systems &amp; AI Engineering</h2>
+      <ul class="compact-list">
+        <li><strong>Abc AI</strong> (<a href="https://ai-abc.vercel.app" target="_blank" rel="noopener noreferrer">ai-abc.vercel.app</a>): Authored and built a bilingual production AI engineering guide (8 modules, 31 deep topics: QLoRA, DPO, Hybrid RAG, GraphRAG, LangGraph agents, guardrails, vLLM/local inference) with Next.js 16 SSG, strict TypeScript, and Mermaid diagrams.</li>
+        <li><strong>ShopPulse:</strong> 14-service NestJS e-commerce engine over gRPC/Protobuf (70% lower payload overhead vs REST), BullMQ Saga checkouts, and Elasticsearch (&lt;18ms faceted search).</li>
+        <li><strong>GoStep</strong> (<a href="https://gostep.vercel.app" target="_blank" rel="noopener noreferrer">gostep.vercel.app</a>): Interactive distributed systems simulators deployed on Vercel Edge (&lt;45ms global TTFB).</li>
       </ul>
     </section>
 
-    <!-- Languages -->
     <section>
-      <h2 class="section-title">Languages</h2>
-      <div class="skill-category">
-        <strong>English:</strong> Professional Working Proficiency (Async &amp; Live Remote Collaboration) &nbsp;|&nbsp;
-        <strong>Burmese:</strong> Native
-      </div>
+      <h2>Languages</h2>
+      <p class="summary">English: Professional Working Proficiency (Async &amp; Live Remote) · Burmese: Native</p>
     </section>
   </main>
-
 </body>
 
 </html>
