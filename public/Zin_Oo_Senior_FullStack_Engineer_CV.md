@@ -1,78 +1,76 @@
-# Zin Oo
+# Zin Oo — Curriculum Vitae
+## Senior Applied AI & Full-Stack Engineer
 
-**Senior Full-Stack & Applied AI Engineer**  
-Yangon, Myanmar · Open to Remote & Freelance (Worldwide / EMEA & US-East Overlap)  
-[zinoo.dev@gmail.com](mailto:zinoo.dev@gmail.com) · [zinoo.pro](https://zinoo.pro) · [linkedin.com/in/zinoo-dev](https://www.linkedin.com/in/zinoo-dev/) · [github.com/zinoo-dez](https://github.com/zinoo-dez)
+Yangon, Myanmar (UTC+06:30) · Remote — EMEA & US-East overlap
+zinoo.dev@gmail.com · [zinoo.pro](https://zinoo.pro) · [GitHub](https://github.com/zinoo-dez) · [LinkedIn](https://www.linkedin.com/in/zinoo-dev/)
 
----
+## Profile
 
-## Summary
+Applied AI and full-stack engineer with 8+ years of experience taking products from architecture to live production. Specialises in Hybrid RAG platforms, bilingual Vision OCR pipelines, multi-tenant SaaS and cross-platform Rust/TypeScript applications. Also a software instructor and founder of WTC Technology's training programmes in Yangon, with a track record of explaining complex systems clearly to students, clients and stakeholders.
 
-Independent Senior Full-Stack & Applied AI Engineer with 8+ years of experience taking software from architecture to live production solo. Delivered 5 live AI/systems products and 6+ freelance SaaS/marketplace platforms — spanning Hybrid RAG (pgvector HNSW + BM25 RRF), bilingual Vision OCR, MCP/HITL workflows, multi-tenant ERP/POS, and cross-platform Rust/TypeScript apps.
+Open to remote Senior AI / Full-Stack roles and end-to-end product engagements (MVP to production).
 
-## Core Skills
+## Technical skills
 
-- **AI & LLMs:** Hybrid RAG (pgvector HNSW, BM25 RRF), Cross-Encoder Reranking, Redis Semantic Cache, Multi-LLM Failover (Gemini, Claude, GPT-4o), MCP / HITL Workflows, Zod/XML Structured Outputs, Bilingual OCR, PII Redaction, Local/Air-Gap LLMs, LangSmith
-- **Languages & Frontend:** TypeScript, JavaScript, Rust, PHP 8, SQL, React 19, Next.js 15/16 (App Router, RSC, PWA), Tailwind CSS, TanStack Query, Zustand
-- **Backend & Systems:** Node.js, NestJS, Laravel 11, Tauri v2, gRPC/Protobuf, GraphQL, BullMQ, WebSockets, REST APIs, Multi-Tenant RBAC, Stripe / PayPal / KPay Webhooks
-- **Data, Cloud & Delivery:** PostgreSQL, MySQL 8 (Partitioning), SQLite, Redis, Elasticsearch, AWS, Docker, Kubernetes, Vercel, GitHub Actions CI/CD, Vitest, PHPUnit, AI-Assisted Solo 0-to-1 & Freelance Delivery
+- **AI / LLMs:** Hybrid RAG (pgvector HNSW + BM25 reciprocal-rank fusion), cross-encoder reranking, Redis semantic caching, Gemini/Claude/GPT integration, circuit-breaker model failover, BYOK, MCP/agentic tooling, Vision OCR, LLM evaluation and guardrails
+- **Frontend:** Strict TypeScript, React 19, Next.js 15/16 (App Router, RSC, PWA), TanStack Query, Zustand, Tailwind CSS
+- **Backend:** Node.js, NestJS, Laravel 11, Rust/Tauri v2, gRPC/Protobuf, GraphQL, BullMQ, WebSockets, REST APIs
+- **Data:** PostgreSQL, MySQL 8, Redis, MongoDB, Elasticsearch
+- **Platform:** AWS, Docker, Kubernetes, CI/CD, observability and cost optimisation
 
-## Experience
+## Professional experience
 
-### Senior Full-Stack Software Engineer · WTC Technology
-_2023 – Present · Yangon, Myanmar_
-- Architected multi-tenant ERP, POS, and hospitality platforms (Next.js, TypeScript, Laravel 11, MySQL 8, Redis) with strict ACID locking across distributed warehouses.
-- Cut financial reporting query latency by >79% (120ms to <25ms) across 500K+ monthly ledger vouchers via MySQL 8 fiscal range partitioning and Redis caching.
-- Built real-time multi-counter POS table sync (<100ms) using WebSockets, Redis Pub/Sub, and offline IndexedDB queuing with 0% billing downtime.
-- Automated Docker, GitHub Actions CI/CD, and PHPUnit/Vitest integration suites, increasing production release velocity by 40%.
+### Senior Full-Stack Software Engineer — WTC Technology, Yangon
+**2023–Present**
+- Lead engineering for multi-tenant ERP, POS and hospitality platforms processing 500K+ monthly vouchers.
+- Reduced key API latencies by 55–79% through caching, query optimisation and architecture changes.
+- Design and ship applied-AI products (RAG, OCR grading, GenAI SaaS) alongside client platforms.
+- Teach web development and applied AI; mentor junior developers and students.
 
-### Senior Full-Stack Consultant · Independent Practice (Freelance)
-_2022 – 2023 · Remote_
-- Scoped, architected, and delivered 6+ production SaaS and marketplace platforms solo across Next.js, NestJS, and Laravel, owning database schemas, APIs, UI, and AWS/Vercel deployments.
-- Diagnosed and fixed client production bottlenecks, cutting p95 API latency by 55% via composite SQL indexing, N+1 query elimination, and Redis read-through caching.
-- Integrated Stripe, PayPal, and regional mobile payment gateways with idempotent webhooks; remediated OWASP Top 10 vulnerabilities with automated regression tests.
+### Senior Full-Stack Consultant — Independent / Remote
+**2022–2023**
+- Delivered 6+ SaaS and marketplace platforms end to end for remote clients, from discovery and architecture to deployment and handover.
 
-### Software Developer & Technical Instructor · AIMT Institute
-_2020 – 2022 · Yangon, Myanmar_
-- Led backend engineering for multi-vendor e-commerce, cloud POS, and LMS platforms serving 5,000+ active users with pessimistic inventory locking.
-- Mentored 150+ developers in TypeScript, PHP, relational modeling, REST API design, and unit testing.
+### Software Developer & Technical Instructor — AIMT Institute, Yangon
+**2020–2022**
+- Built commerce, POS and learning-management systems used by 5,000+ active learners.
+- Designed and taught project-based software development courses.
 
-### Web Developer · Fairway Technology
-_2018 – 2020 · Yangon, Myanmar_
-- Built hospital management, recruitment, and real estate platforms (PHP, JavaScript, MySQL) achieving 90+ PageSpeed Core Web Vitals and hardened Linux/Nginx deployments.
+### Web Developer — Fairway Technology, Yangon
+**2018–2020**
+- Built and maintained hospital, recruitment and real-estate web systems.
 
-## Selected Solo Projects (Built & Shipped End-to-End)
+## Selected products
 
 ### VeriKnow — Enterprise Hybrid RAG Platform
-_2025 – Present · [knowledgehelper.vercel.app](https://knowledgehelper.vercel.app)_  
-_Next.js 15, NestJS, TypeScript, PostgreSQL pgvector (HNSW), BM25 RRF (k=60), Redis, MCP / HITL, LangSmith_
-- Solo-architected a multi-tenant 3-tier AI platform (OKF fast path, pgvector HNSW + BM25 RRF k=60 hybrid search, MCP/HITL review) with cross-encoder reranking, Zod/XML-enforced clickable page citations, and bilingual Myanmar syllable chunking.
-- Cut repeat-query latency to <800ms via Redis semantic caching (>0.96 cosine), backed by 3-LLM circuit-breaker failover (Gemini, Claude, GPT-4o + BYOK), PII/secret redaction (DataSanitizerService), Clerk RBAC org-ID isolation, and Slack/Notion/Drive sync.
+[Live](https://knowledgehelper.vercel.app/) · Multi-tenant, citation-verified knowledge assistant combining pgvector HNSW vector search, BM25 reciprocal-rank fusion, cross-encoder reranking, Redis semantic caching, three-LLM failover and BYOK. Sub-800ms cached responses.
 
 ### AI Examiner — Bilingual OCR & Rubric Exam Grader
-_2025 – Present · [exam-mm.com](https://exam-mm.com)_  
-_Next.js PWA, TypeScript, Bilingual Handwriting OCR, Rubric LLM Grading, HITL Copilot, IndexedDB_
-- Solo-built a multi-tenant grading PWA processing 10,000+ scripts/batch at 99.9% SLA, cutting teacher grading time by 70–80% (10x faster) across MCQs, short answers, and essays with confidence scores, reasoning, and a side-by-side HITL Teacher Review Copilot.
-- Added offline mobile scanning (auto-crop, <200KB/page), learning-gap heatmaps, bulk PDF report cards, SSO/SAML, BYOK, and air-gapped on-premise local LLM deployment.
+[Live](https://exam-mm.com/) · Myanmar/English handwriting OCR with rubric-grounded LLM grading for MCQs, short answers and essays, including small offline scans and an air-gapped deployment option.
 
-### AI Writer Studio — Multimodal Generative AI SaaS
-_2025 – Present · [ai-mm.vercel.app](https://ai-mm.vercel.app)_  
-_Next.js PWA, TypeScript, Burmese NLP, PNG/SVG Banner Studio, REST API & Webhooks, KPay / Wave / AYA Pay_
-- Solo-built a zero-prompt Myanmar marketing AI studio with 5 workflows (ad copy, 30s video scripts, 6-style PNG/SVG banners, product reviews, strategy planner), Brand Tone Memory, and multi-format batch export (ZIP/PDF/HTML/Markdown/PNG/SVG).
-- Engineered an interactive zero-auth demo simulator, agency REST API & webhooks, team seats, and cardless local KPay/Wave/AYA Pay pay-as-you-go billing.
+### AI Writer Studio — Multimodal Burmese GenAI SaaS
+[Live](https://ai-mm.vercel.app/) · Myanmar-first, zero-prompt studio with five creator/SME workflows, brand-tone memory, API/webhooks and Myanmar payment methods.
 
-### Blob — Cross-Platform Music Player & Audio Studio
-_2025 – Present · [blob-downloads.netlify.app](https://blob-downloads.netlify.app/) · [blob-music.vercel.app](https://blob-music.vercel.app) · [GitHub](https://github.com/zinoo-dez/resonance)_  
-_Tauri v2, Rust, React 19, TypeScript, SQLite (rusqlite), Symphonia, CPAL, RustFFT_
-- Solo-built (AI-assisted workflow) a cross-platform music player with a Rust-native DSP pipeline: multi-format decoding (`symphonia`), hot-switchable outputs (`cpal`), 10-band biquad EQ, pitch-preserving WSOLA speed (0.5x–2.0x), EBU R128 loudness (-18 LUFS), gapless/crossfade playback, and a 2048-pt FFT visualizer.
-- Engineered SQLite library indexing (`rusqlite`, `lofty`, `notify`), Karaoke Studio with YIN pitch guide and pre-save Float32 vocal mixing deck, plus GitHub Actions CI (`cargo clippy`, `cargo test`, Vitest) shipping v3.6.0 releases across macOS, Windows, Linux, Android, iOS, and Web PWA.
+### Blob — Cross-Platform Music Player & Rust DSP
+[Live PWA](https://blob-music.vercel.app/) · Tauri v2, Rust and React 19 audio studio with DSP, equalisation and visualisers across desktop, mobile and PWA.
 
-## Additional Systems & AI Engineering
+### Abc AI — AI Learning Hub
+[Live](https://ai-abc.vercel.app/) · 8 modules and 31 topics covering RAG, agents, evaluation, safety and production AI.
 
-- **Abc AI** ([ai-abc.vercel.app](https://ai-abc.vercel.app)): Authored and built a bilingual production AI engineering guide (8 modules, 31 deep topics: QLoRA, DPO, Hybrid RAG, GraphRAG, LangGraph agents, guardrails, vLLM/local inference) with Next.js 16 SSG, strict TypeScript, and Mermaid diagrams.
-- **ShopPulse:** 14-service NestJS e-commerce engine over gRPC/Protobuf (70% lower payload overhead vs REST), BullMQ Saga checkouts, and Elasticsearch (<18ms faceted search).
-- **GoStep** ([gostep.vercel.app](https://gostep.vercel.app)): Interactive distributed systems simulators deployed on Vercel Edge (<45ms global TTFB).
+### Enterprise systems (private client work)
+Multi-tenant ERP and ledger platforms, billiards-club ERP/POS, and ShopPulse, a 14-service NestJS/gRPC microservices platform with real-time POS. Architecture details available on request.
+
+## Teaching & community
+
+- Founder/instructor, WTC Technology training programmes (web development and applied AI), Yangon.
+- Former Technical Instructor, AIMT Institute.
+- Maintains public teaching repositories for students alongside production product work.
 
 ## Languages
 
-English: Professional Working Proficiency (Async & Live Remote) · Burmese: Native
+- Burmese — native
+- English — professional working proficiency
+
+## Availability
+
+Remote, based in Yangon (UTC+06:30), with overlap for EMEA and US-East working hours. Open to senior AI/full-stack employment and end-to-end product engagements.
