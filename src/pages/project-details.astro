@@ -260,7 +260,7 @@ if (!defaultProject) {
 
     const repoBtn = document.getElementById('detail-repo-btn');
     if (repoBtn instanceof HTMLAnchorElement) {
-      if (project.repoUrl) {
+      if (project.repoUrl && project.repoUrl !== 'https://github.com/zinoo-dez') {
         repoBtn.href = project.repoUrl;
         repoBtn.hidden = false;
       } else {
