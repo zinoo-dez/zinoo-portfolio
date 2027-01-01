@@ -707,7 +707,7 @@
     "role": "Lead Full-Stack Architect & Core Developer",
     "overview": "A mission-critical, enterprise-grade ERP system built for large-scale operations. It unifies financial accounting & treasury forecasting, multi-warehouse supply chain inventory, procurement & purchase orders, manufacturing/production planning (BOM), CRM pipelines, HR payroll, and multi-tier approval workflows with real-time analytics into a centralized high-throughput platform.",
     "problem": "Legacy monolithic accounting & inventory tools slowed past 120ms+ on monthly general ledger queries and suffered concurrent stock overselling across distributed warehouses.",
-    "outcome": "Slashed financial reporting latency by >79% (<25ms) across 500K+ monthly ledger vouchers with 100% ACID transactional integrity and automated multi-tier RBAC approvals.",
+    "outcome": "Slashed financial reporting latency by >79% (<25ms) across 100K+ monthly ledger vouchers with 100% ACID transactional integrity and automated multi-tier RBAC approvals.",
     "demoAccess": "Private enterprise deployment (NDA). Architecture deep-dive, partitioned SQL schema strategies, and system specs are documented below.",
     "architectureFlow": [
       {
@@ -728,7 +728,7 @@
       {
         "step": "04 • Storage",
         "name": "Partitioned MySQL 8",
-        "detail": "Fiscal-month range partitioning serving 500K+ vouchers in <25ms"
+        "detail": "Fiscal-month range partitioning serving 100K+ vouchers in <25ms"
       }
     ],
     "keyDecisions": [
@@ -744,7 +744,7 @@
     "metrics": [
       {
         "label": "Ledger Volume",
-        "value": "500K+/mo",
+        "value": "100K+/mo",
         "desc": "Automated journal reconciliations"
       },
       {

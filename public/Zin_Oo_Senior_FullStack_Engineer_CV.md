@@ -22,7 +22,7 @@ Open to remote Senior AI / Full-Stack roles and end-to-end product engagements (
 
 ### Senior Full-Stack Software Engineer — WTC Technology, Yangon
 **2023–Present**
-- Lead engineering for multi-tenant ERP, POS and hospitality platforms processing 500K+ monthly vouchers.
+- Lead engineering for multi-tenant ERP, POS and hospitality platforms processing 100K+ monthly vouchers.
 - Reduced key API latencies by 55–79% through caching, query optimisation and architecture changes.
 - Design and ship applied-AI products (RAG, OCR grading, GenAI SaaS) alongside client platforms.
 - Teach web development and applied AI; mentor junior developers and students.
