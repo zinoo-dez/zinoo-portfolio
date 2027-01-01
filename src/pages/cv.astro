@@ -276,7 +276,7 @@
         <p class="entry-sub">Yangon, Myanmar</p>
         <ul class="bullets">
           <li>Architected multi-tenant ERP, POS, and hospitality platforms (Next.js, TypeScript, Laravel 11, MySQL 8, Redis) with strict ACID locking across distributed warehouses.</li>
-          <li>Cut financial reporting query latency by &gt;79% (120ms to &lt;25ms) across 100K+ monthly ledger vouchers via MySQL 8 fiscal range partitioning and Redis caching.</li>
+          <li>Cut financial reporting query latency by &gt;79% (120ms to &lt;25ms) in local benchmarks against a 100K+ voucher dataset via MySQL 8 fiscal range partitioning and Redis caching.</li>
           <li>Built real-time multi-counter POS table sync (&lt;100ms) using WebSockets, Redis Pub/Sub, and offline IndexedDB queuing with 0% billing downtime.</li>
           <li>Automated Docker, GitHub Actions CI/CD, and PHPUnit/Vitest integration suites, increasing production release velocity by 40%.</li>
         </ul>
@@ -290,7 +290,7 @@
         <p class="entry-sub">Remote</p>
         <ul class="bullets">
           <li>Scoped, architected, and delivered 6+ production SaaS and marketplace platforms across Next.js, NestJS, and Laravel, owning database schemas, APIs, UI, and AWS/Vercel deployments.</li>
-          <li>Diagnosed and fixed client production bottlenecks, cutting p95 API latency by 55% via composite SQL indexing, N+1 query elimination, and Redis read-through caching.</li>
+          <li>Diagnosed and fixed client production bottlenecks, cutting p95 API latency by 55% in local benchmarks via composite SQL indexing, N+1 query elimination, and Redis read-through caching.</li>
           <li>Integrated Stripe, PayPal, and regional mobile payment gateways with idempotent webhooks; remediated OWASP Top 10 vulnerabilities with automated regression tests.</li>
         </ul>
       </article>
@@ -347,7 +347,7 @@
           Next.js PWA, TypeScript, Bilingual Handwriting OCR, Rubric LLM Grading, HITL Copilot, IndexedDB
         </p>
         <ul class="bullets">
-          <li>Built a multi-tenant grading PWA processing 10,000+ scripts/batch at 99.9% SLA, cutting teacher grading time by 70–80% (10x faster) across MCQs, short answers, and essays with confidence scores, reasoning, and a side-by-side HITL Teacher Review Copilot.</li>
+          <li>Built a multi-tenant grading PWA with a batch pipeline tested on 10,000+ script batches, cutting teacher grading time by 70–80% (10x faster) in local testing across MCQs, short answers, and essays with confidence scores, reasoning, and a side-by-side HITL Teacher Review Copilot.</li>
           <li>Added offline mobile scanning (auto-crop, &lt;200KB/page), learning-gap heatmaps, bulk PDF report cards, SSO/SAML, BYOK, and air-gapped on-premise local LLM deployment.</li>
         </ul>
       </article>

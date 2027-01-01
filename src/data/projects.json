@@ -191,9 +191,9 @@
     "demoUrl": "https://exam-mm.com/",
     "year": "2025 - 2026",
     "role": "Creator & Lead AI / Full-Stack Architect",
-    "overview": "A multi-tenant AI exam grading and assessment PWA engineered for Myanmar schools, tuition centers, and state examination boards. Combines bilingual Myanmar & English handwriting OCR, rubric-grounded LLM evaluation with explainable reasoning, a human-in-the-loop teacher review copilot, offline-capable mobile scanning (<200KB compressed per page), batch processing for 10,000+ scripts, and air-gapped on-premise local LLM deployment support.",
+    "overview": "A multi-tenant AI exam grading and assessment PWA engineered for Myanmar schools, tuition centers, and state examination boards. Combines bilingual Myanmar & English handwriting OCR, rubric-grounded LLM evaluation with explainable reasoning, a human-in-the-loop teacher review copilot, offline-capable mobile scanning (<200KB compressed per page), a batch pipeline tested with 10,000+ script batches, and air-gapped on-premise local LLM deployment support.",
     "problem": "Teachers spend days manually marking stacks of handwritten Burmese & English exam scripts with inconsistent rubric application, while schools in low-connectivity areas cannot upload heavy multi-megabyte scans reliably.",
-    "outcome": "Cut grading turnaround by 70–80% (10× faster) across 10,000+ script batches at 99.9% SLA, while keeping educators in full control via 1-click overrides, audit logs, and <200KB offline mobile scans.",
+    "outcome": "In local testing, cut grading turnaround by 70–80% (10× faster) with a batch pipeline tested on 10,000+ script batches, while keeping educators in full control via 1-click overrides, audit logs, and <200KB offline mobile scans.",
     "demoAccess": "Interactive bilingual showcase & sample grading preview available live at exam-mm.com. Air-gapped local LLM & school admin walkthrough available on request.",
     "architectureFlow": [
       {
@@ -236,7 +236,7 @@
       {
         "label": "Batch Scale",
         "value": "10,000+",
-        "desc": "Exam papers processed per batch"
+        "desc": "Script batch size in local pipeline testing"
       },
       {
         "label": "Offline Capture",
@@ -301,7 +301,7 @@
       },
       {
         "title": "Enterprise Multi-Tenancy & Air-Gap On-Premise Local LLM Support",
-        "desc": "Scales from 100 pages/month starter tiers to 10,000+ script institutional batches with dedicated database isolation, SSO, and air-gapped local LLM deployment options for state examination boards.",
+        "desc": "Designed to scale from 100 pages/month starter tiers to institutional batches, with the batch pipeline tested on 10,000+ script batches, with dedicated database isolation, SSO, and air-gapped local LLM deployment options for state examination boards.",
         "icon": "las la-university"
       }
     ],
@@ -707,7 +707,7 @@
     "role": "Lead Full-Stack Architect & Core Developer",
     "overview": "A mission-critical, enterprise-grade ERP system built for large-scale operations. It unifies financial accounting & treasury forecasting, multi-warehouse supply chain inventory, procurement & purchase orders, manufacturing/production planning (BOM), CRM pipelines, HR payroll, and multi-tier approval workflows with real-time analytics into a centralized high-throughput platform.",
     "problem": "Legacy monolithic accounting & inventory tools slowed past 120ms+ on monthly general ledger queries and suffered concurrent stock overselling across distributed warehouses.",
-    "outcome": "Slashed financial reporting latency by >79% (<25ms) across 100K+ monthly ledger vouchers with 100% ACID transactional integrity and automated multi-tier RBAC approvals.",
+    "outcome": "In local benchmarks, slashed financial reporting latency by >79% (<25ms) against a 100K+ voucher dataset with 100% ACID transactional integrity and automated multi-tier RBAC approvals.",
     "demoAccess": "Private enterprise deployment (NDA). Architecture deep-dive, partitioned SQL schema strategies, and system specs are documented below.",
     "architectureFlow": [
       {
@@ -728,7 +728,7 @@
       {
         "step": "04 • Storage",
         "name": "Partitioned MySQL 8",
-        "detail": "Fiscal-month range partitioning serving 100K+ vouchers in <25ms"
+        "detail": "Fiscal-month range partitioning benchmarked against a 100K+ voucher dataset (<25ms locally)"
       }
     ],
     "keyDecisions": [
@@ -743,9 +743,9 @@
     ],
     "metrics": [
       {
-        "label": "Ledger Volume",
-        "value": "100K+/mo",
-        "desc": "Automated journal reconciliations"
+        "label": "Benchmark Dataset",
+        "value": "100K+",
+        "desc": "Vouchers in local benchmark dataset"
       },
       {
         "label": "Query Latency",
